@@ -1,0 +1,24 @@
+{
+ "name": "ES Ustası: Güneydoğu",
+ "short_name": "ES Güneydoğu",
+ "description": "Petrol bazlı çamur (OBM) sondaj oyunu",
+ "lang": "tr",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f47a2c",
+ "theme_color": "#f47a2c",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
