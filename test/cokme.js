@@ -1,9 +1,9 @@
 const{chromium}=require('playwright');
 (async()=>{const b=await chromium.launch(),e=[];
 await Promise.all([['desk',{width:1200,height:850},0,null],['phone',{width:390,height:844},1,'s']].map(async([n,v,fi,dir])=>{const p=await b.newPage({viewport:v});p.setDefaultTimeout(5000);p.on('pageerror',x=>e.push(n+': '+x.stack));
-await p.goto('file://'+require('path').resolve(__dirname,'../index.html'));await p.click(`#pf [data-i="${fi}"]`);await p.click('#next');await p.click('#spud');
+await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'#atla');await p.click(`#pf [data-i="${fi}"]`);await p.click('#next');await p.click('#spud');await p.evaluate(()=>{Math.random=()=>.5;s.res=mud(600,9,.79);s.die=400;s.brine=200;s.spud=true;s.tested=true;s.bop=true;ui()});
 // casing altında, ağırlık programın 0,3 ppg altında, 24 saate az kala
-await p.evaluate(dir=>{const F=FIELDS[s.fi];s.cased=F.kop;s.dir=dir;s.d=F.kop+(dir?800:330);s.md=mdAt(s,s.d);s.a=mud(800,prog(s).mw[0]-.25);s.low=11;s.cost=1000;ui()},dir);
+await p.evaluate(dir=>{const F=FIELDS[s.fi];s.cased=F.kop;s.dir=dir;s.d=F.kop+(dir?800:330);s.md=mdAt(s,s.d);s.a=mud(800,prog(s).mw[0]-.25);s.low=5.6;s.cost=1000;ui()},dir);
 await p.click('#drill');let i=0;while(i++<60&&!await p.evaluate(()=>s.phase==='collapsed')){await p.waitForTimeout(150);await p.evaluate(()=>{if(!running&&!s.phase&&!$('dlg').open){s.stuck=null;$('drill').click()}})}
 console.log(n,await p.evaluate(()=>s.phase+' '+s.t.toFixed(1)+' | '+s.log.slice(0,3).map(l=>l.x).join(' || ')));
 await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(1300);await p.screenshot({path:require('os').tmpdir()+'/'+n+'k0.png'});await p.waitForTimeout(4200);await p.screenshot({path:require('os').tmpdir()+'/'+n+'k1.png'});

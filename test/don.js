@@ -1,6 +1,6 @@
 const{chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();await Promise.all([['desk',1100,900,6],['phone',390,844,0]].map(async([n,w,h,f])=>{const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:n==='desk'?1.2:1.6}),e=[];p.on('pageerror',x=>e.push(x.message));p.setDefaultTimeout(6000);
-await p.goto('file://'+require('path').resolve(__dirname,'../index.html'));await p.click(`#pf button:nth-child(${f+1})`);await p.click('#next');await p.click('#spud');
+await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'#atla');await p.click(`#pf button:nth-child(${f+1})`);await p.click('#next');await p.click('#spud');await p.evaluate(()=>{s.res=mud(600,9,.79);s.die=400;s.brine=200;s.spud=true;s.tested=true;s.bop=true;ui()});
 await p.evaluate(()=>{prepare(s);while(wxOf(s,s.t)!=='don')s.t+=1;s.jobs.find(j=>j.k==='mix').left=3;s.d=100;s.t+=1;ui()});await p.click('#drill');await p.waitForTimeout(900);
 const st=()=>p.evaluate(()=>JSON.stringify({don:s.frozen,t:+s.t.toFixed(1),cost:Math.round(s.cost),run:running,jobs:s.jobs.map(j=>j.k+j.left),bar:can(s,'bar'),yedek:!!s.res,crew:crew.m,cb:$('cbtn').hidden?'-':$('cbtn').textContent,msg}));
 console.log(n,await st());await p.waitForTimeout(900);await p.screenshot({path:require('os').tmpdir()+'/'+`d-${n}-0.png`});

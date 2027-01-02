@@ -48,6 +48,10 @@ const TALK={
  stuck:[[['c',['Takım sıkıştı! Ne yapıyoruz?','Takım sıkıştı! Son metrelerde ne oldu?','Takım sıkıştı! Bunun hesabını kim verecek?']],['f','Önce belirtilere bakalım, sonra yöntem seçelim.']],
   [['c','Jar mı vuralım, sirkülasyon mu?'],['f','Dönüş var mı, tork ne diyor? Ona göre karar.']],
   [['c',['Kule bekliyor, hadi bir yol bulalım.','Her saat kule kirası yazıyor!','Senin çamurun yüzünden oldu bu!']],['f','Tartışmayı bırakalım, diziyi kurtaralım!']]],
+ spud:[[['c','Bütün tanklar yarıyı geçsin, spud vereyim.'],['f','Dizel, brine ve yedek çamuru tamamlıyorum.']],[['c','Kimyasal stokları tamam mı?'],['f','Sahayı kontrol ediyorum, eksikleri sipariş ederim.']]],
+ spill:[[['c','Tank taştı, bütün saha battı!'],['f','Pompaları durdurdum, temizliğe başlıyoruz.']]],
+ blow:[[['c','Blowout! Herkes sahadan uzaklaşsın!'],['f','Kuyu kontrolden çıktı, tahliye edin!']]],
+ nobop:[[['c','Kuyu akıyor ve BOP yok!'],['f','Barit basıyoruz, ağırlığı yükselteceğiz!']],[['c','Tank seviyesi durmadan yükseliyor!'],['f','Öldürme ağırlığına çıkmamız lazım!']]],
  kick:[[['c','Akış var! Kuyu kick yapıyor!'],['f','Kuyuyu hemen kapatalım!']],[['c','Tank seviyesi yükseliyor, çabuk!'],['f','Barit hazır, ekibi topluyorum.']]],
  shut:[[['c','Kuyu kapalı. Basınçlar ne diyor?'],['f','Öldürme ağırlığını hesaplıyorum.']],[['c',['Sakin olalım, hallederiz.','Hesabı bir daha kontrol et.','Yanlış hesapla bir daha uğraşmam!']],['f','Rakamlar elimde, ağır çamuru hazırlıyoruz.']]],
  loss:[[['c','Tank düşüyor, çamur nereye gidiyor?'],['f','Formasyona kaçıyor, önlem alıyorum.']],[['c',['Dizel yetecek mi bize?','Kaçan çamurun maliyeti ne kadar?','Varil varil para kaybediyoruz!']],['f','Kaçağı keselim, sonra hacmi tamamlarız.']]],
@@ -55,14 +59,23 @@ const TALK={
  thaw:[[['c','Usta işe koyuldu, az kaldı.'],['f','Hat açılınca çamura devam ederiz.']]],
  low:[[['c','Çamur ağırlığı programın altında!'],['f','Barit basalım, yoksa kuyu üstümüze gelir.']],[['c',['Vaktimiz var mı?','Kaç saatimiz kaldı?','Bunu nasıl gözden kaçırdın?']],['f','Süre işliyor, hemen müdahale etmeliyiz.']]],
  cav:[[['c','Elekte iri parçalar var, kuyu dökülüyor!'],['f','Cidar yıkılıyor, çamura bakıyorum.']]],
+ pack:[[['c','Dönüş kesildi, SPP fırladı! Ne oluyor?'],['f','Pack-off! Kesinti diziyi sardı. Güçlü sirkülasyon ya da hi-vis açar.']],[['f','Hızlı gidip az debi verince kesinti yukarı çıkamadı.'],['c','Önce dolaşımı geri alın!']]],
+ clean:[[['f','Debi bu hıza yetmiyor, kesinti dipte kalıyor.'],['f','Böyle giderse pack-off olur. Sirkülasyon ya da hi-vis düşünelim.']],[['c','Elekte kesinti azaldı, nereye gidiyor?'],['f','Kuyuda birikiyor. Debiyi artırabilir ya da yavaşlayabiliriz.']]],
+ rheo:[[['c','SPP neden bu kadar yükseldi?'],['f','Reoloji arttı. Debiyi düşürsek SPP iner ama temizlik zayıflar.']],[['f','Yeni çamur verirsek reoloji düşer, ağırlık da iner.'],['f','Dizel de inceltir ama OWR yükselir.']],[['f','Santrifüj ince katıyı alır, biraz barit de gider.'],['c','Karar senin, hangisini yapıyoruz?']]],
+ rloss:[[['c','Kaçak var! Tank seviyesi düşüyor!'],['f','ECD formasyonu çatlattı, çamur çok kalın. Hi-vis basmayı keselim.']],[['f','SPP ve ECD inmeli: debi, yeni çamur, dizel, santrifüj.'],['c','Her birinin bedeli var, iyi seç.']]],
+ prep:[[['f','Kuyu casinge hazır değil, tork ve kesinti var.'],['f','En az 2 sirkülasyon, 2 kez de diziyi çekip tarayalım.']],[['c','Casing ekibi bekliyor, ne zaman ineriz?'],['f','Kuyu temizlenmeden inersek boru yarı yolda oturur.']]],
+ rall:[[['f','Boru söküldü, kuyu bu haliyle casing almaz.'],['f','Baştan sona reaming yapıp casingi yeniden deneyelim.']],[['c','20.000 dolar gitti, bir daha olmasın!'],['f','Kuyuyu baştan sona tarayınca boru rahat iner.']]],
+ doubt:[[['f','Elekte hâlâ malzeme var, kuyu temizliğinden emin değilim.'],['f','Bir tur daha sirkülasyon ya da hi-vis düşünelim.']],[['c','Yeterince temizlemedik mi?'],['f','Şüpheliyim. Boru oturursa 12 saat kaybederiz.']]],
  drag:[[['c','Tork yükseliyor, dizi zor dönüyor.'],['f','Kuyu daralıyor olabilir, diziyi çalıştıralım.']]],
  coll:[[['c',['Kuyu çöktü! Ne yapacağız?','Kuyu çöktü! Kurtarma planın ne?','Kuyu çöktü! Sana kaç kere söyledim!']],['f','Vakit kaybetmeyelim, kurtarmaya geçelim.']],[['c','Dizi göçüğün altında kaldı!'],['f','Ekibi topla, yöntemi seçiyoruz.']]],
  win:[[['c','Hedefteyiz, tebrikler ekip!'],['f','Ellerinize sağlık, çaylar benden.']]],
  end:[[['c','Bu kuyu bizden gitti...'],['f','Çıkan dersleri rapora yazacağım.']]],idle:[null]};
-const moodOf=s=>s.over?(s.over==='td'?'win':'end'):s.phase==='collapsed'?'coll':s.kick?(s.shut?'shut':'kick'):s.stuck?'stuck':s.frozen?(s.jobs.some(j=>j.k==='thaw')?'thaw':'frost'):s.low>0?'low':s.loss>3?'loss':s.caving>25?'cav':s.drag>65?'drag':running?'drill':'idle';
-const ALERT=new Set(['frost','thaw','stuck','kick','shut','loss','low','cav','drag','coll']);
-let crew={m:'',t:0,n:0};const crewReset=()=>{crew={m:'',t:0,n:0}};
-const DOOR=[40,18,68,45,40,33,68],RHAT=['#46b83f','#ffffff','#d3122a'];
+const moodOf=s=>anim?.k==='spill'?'spill':s.over?(s.over==='td'?'win':s.over==='blowout'?'blow':'end'):s.phase==='collapsed'?'coll':s.kick?(s.shut?'shut':s.bop?'kick':'nobop'):s.stuck?(s.stuck==='pack'?'pack':'stuck'):s.frozen?(s.jobs.some(j=>j.k==='thaw')?'thaw':'frost'):s.low>0?'low':s.phase==='casing'&&s.reamAll?'rall':s.phase==='casing'&&prepLeft(s)?'prep':s.phase==='casing'&&casingRisk(s)?'doubt':s.loss>3?(props(s.a).thick>3?'rloss':'loss'):s.caving>25?'cav':s.drag>65?'drag':s.spud&&!s.phase&&props(s.a).thick>3?'rheo':s.cut>30||(running&&s.rop===2&&s.flow===0)?'clean':!s.spud?'spud':running?'drill':'idle';
+const ALERT=new Set(['spill','blow','nobop','frost','thaw','stuck','kick','shut','loss','low','cav','drag','coll','pack','clean','rheo','rloss','prep','doubt','rall']);
+let crew={m:'',t:0,n:0},said=null;const crewReset=()=>{crew={m:'',t:0,n:0};said=null};
+// mühendisin yapılan işlemin sonucunu söylediği tek seferlik söz
+const say=t=>{said={t,end:T+8}};
+const DOOR=[40,18,68,45,40,56,68],RHAT=['#46b83f','#ffffff','#d3122a'];
 // küçük insan figürü: x ayak ortası, taban y=0, d yön, w yürüme fazı (null = duruyor), up kol sallama
 const man=(x,o)=>{const{d=1,w=null,up=0,hat='#ffd23e',coat='#2f6fa8',a=1,cup}=o;if(a<=0)return;g.save();g.globalAlpha=a;g.translate(x,0);g.scale(d,1);
  const l=w===null?1.5:Math.sin(w)*6,b=w===null?0:Math.abs(Math.cos(w))*1.5;g.translate(0,-b);
@@ -92,15 +105,16 @@ const crewDraw=(dt,sy,base,cx,small)=>{const r=cx-40,k=Math.min((r-6)/156,(base-
   man(cX,{d:t>11?-1:1,w:cw&&mvv?T*8:null,cup:!cw,up:speak==='c'?T*4:0,hat,coat:'#f4f4f4',a:t>12.6?(13-t)/.4:Math.min(1,t/.4)});
   man(fX,{d:t>11?1:-1,w:fw&&mvv?T*8:null,up:speak==='f'?T*4:0,hat:'#ffd23e',coat:'#e8641b',a:t<.6?0:t>12.2?(12.6-t)/.4:Math.min(1,(t-.6)/.4)})}
  g.restore();
+ if(said&&T<said.end){if(!(small&&anim&&A[anim.k]&&anim.k!=='hv'))bubble('f',said.t,cx,small,false);return}
  if(pair&&!(small&&anim&&A[anim.k])){const l=hot?(t<4.2?0:1):t>2.5&&t<6.5?0:t>=6.5&&t<10.5?1:-1;if(l>=0){const[w,x]=pair[l];bubble(w,Array.isArray(x)?x[s.ri]:x,cx,small,hot)}}};
 // donan hatlar ve makinist: tamir ilerledikçe buz çözülür
 let tp=0;
-const lines=(dt,sy,lx,ax,aw,rx,th2,small)=>{const j=s.jobs.find(x=>x.k==='thaw'),want=j?1-j.left/THAW.sec:0;tp=!j?0:still.matches?want:Math.min(1,want+.2,Math.max(tp,want)+dt/THAW.sec);
- const y=sy-6,x1=rx+44;line([[lx,y],[lx+80,y]],INK,6);line([[lx,y],[lx+80,y]],'#8b949b',3.4);line([[ax-4,y],[x1,y]],INK,6);line([[ax-4,y],[x1,y]],'#8b949b',3.4);
- for(const x of[lx+18,lx+62,ax+aw*.3,ax+aw*.7,rx+19])box(x-3,y-5,6,10,'#c0392b',1);
+const lines=(dt,sy,lx,ax,aw,rx,th2,small,rw=38)=>{const j=s.jobs.find(x=>x.k==='thaw'),want=j?1-j.left/THAW.sec:0;tp=!j?0:still.matches?want:Math.min(1,want+.2,Math.max(tp,want)+dt/THAW.sec);
+ const y=sy-6,x1=rx+rw+6;line([[lx,y],[lx+80,y]],INK,6);line([[lx,y],[lx+80,y]],'#8b949b',3.4);line([[ax-4,y],[x1,y]],INK,6);line([[ax-4,y],[x1,y]],'#8b949b',3.4);
+ for(const x of[lx+18,lx+62,ax+aw*.3,ax+aw*.7,rx+rw/2])box(x-3,y-5,6,10,'#c0392b',1);
  if(!s.frozen)return;const fx=x1-(x1-ax+4)*tp,ice=(a,b)=>{if(b-a<2)return;line([[a,y],[b,y]],'#eafaff',9);line([[a,y-1],[b,y-1]],'#9fdcf7',4);for(let x=a+3,i=0;x<b-2;x+=7,i++)poly([[x-2.5,y+3],[x+2.5,y+3],[x,y+8+i%3*3]],'#d8f4ff')};
  ice(ax-4,fx);ice(lx,lx+80*(1-tp));
- const tops=[[lx,36,th2*.8],[lx+44,36,th2*.8],[ax,aw,th2],[rx,38,th2*.8]];g.globalAlpha=1-tp*.8;for(const[x,w,h]of tops){line([[x-2,sy-h],[x+w+2,sy-h]],'#fff',4);for(let i=0;i<w-3;i+=8)poly([[x+i,sy-h+1],[x+i+6,sy-h+1],[x+i+3,sy-h+7+i%5*2]],'#e6f8ff')}g.globalAlpha=1;
+ const tops=[[lx,36,th2*.8],[lx+44,36,th2*.8],[ax,aw,th2],[rx,rw,th2*.8]];g.globalAlpha=1-tp*.8;for(const[x,w,h]of tops){line([[x-2,sy-h],[x+w+2,sy-h]],'#fff',4);for(let i=0;i<w-3;i+=8)poly([[x+i,sy-h+1],[x+i+6,sy-h+1],[x+i+3,sy-h+7+i%5*2]],'#e6f8ff')}g.globalAlpha=1;
  const by=sy-th2*.62,tx=!j?ax+aw/2:fx>ax+aw*.5?ax+22:ax+aw-20;g.font='700 12px Barlow,sans-serif';const t=j?`%${Math.round(tp*100)}`:'HATLAR DONDU',w=g.measureText(t).width+12;box(tx-w/2,by-10,w,18,'#fff',5,'#0a7ea8');txt(t,tx,by+3,'#005c78','center',700);
  if(j){// makinist: buhar hortumu, anahtar, alet çantası
   const k=small?.95:1.25,x=Math.max(ax+4,fx+9*k),a=still.matches?0:Math.sin(T*16);
@@ -111,10 +125,64 @@ const lines=(dt,sy,lx,ax,aw,rx,th2,small)=>{const j=s.jobs.find(x=>x.k==='thaw')
 // kule tipi: double direk kısa, stand direk uzun; top drive raylı gövde, kelly dört köşe boru ve döner masa
 const RIGCOL=['#7a5a3c','#6b4d6e','#2f6d72','#1f5a94','#a3231f'];
 const mastH=sy=>(sy-14)*(rigOf(s).st===3?1:.77);
-const hoist=(x,sy,th,hook,rig,turning)=>{const c=RIGCOL[rigIdx(s)];
+const hoist=(x,sy,th,hook,rig,turning,trip)=>{const c=RIGCOL[rigIdx(s)];
  for(let i=0;i<(rig.st===3?5:3);i++)line([[x-27+i*3,sy-9],[x-15+i*1.7,sy-9-(th-9)*.56]],'#aeb8c0',1.6);
  if(rig.td)for(const o of[-6.5,6.5])line([[x+o,sy-th+3],[x+o,sy-14]],'#8b949b',1.6);
  line([[x-2,sy-th],[x-2,hook]],STEEL,1.4);line([[x+2,sy-th],[x+2,hook]],STEEL,1.4);
  if(rig.td){rect(x-2.5,hook+20,5,Math.max(0,sy-9-hook-20),'#cfd4d8');box(x-9,hook-2,18,20,c,2);rect(x-6,hook+1,12,4,'#ffd23e');rect(x-4,hook+18,8,5,'#cfd4d8');if(turning)for(let i=-4;i<5;i+=4)rect(x+((i+rot*5+12)%10)-5,hook+19,1.6,3,INK)}
+ else if(trip){// manevra: kelly kenarda, dizi elevatörle çekilip indirilir
+  box(x+14,sy-9-(th-9)*.5,6,(th-9)*.5,'#c9a24a',0);box(x-7,hook-2,14,9,'#d3122a',1);box(x-5,hook+8,10,5,'#555',1);rect(x-2.5,hook+13,5,Math.max(0,sy-9-hook-13),'#cfd4d8');for(let y=hook+22;y<sy-12;y+=16)rect(x-4,y,8,4,'#8b949b')}
  else{box(x-6,hook-2,12,8,'#d3122a',1);rect(x-3,hook+6,6,5,'#555');box(x-3.5,hook+11,7,Math.max(2,sy-12-hook-11),'#c9a24a',0);if(turning)line([[x+Math.sin(rot*2)*3,hook+12],[x+Math.sin(rot*2)*3,sy-13]],'#7d5f1d',1.4);
   box(x-13,sy-14,26,5,'#3b444b',1);if(turning)for(let i=0;i<3;i++)rect(x-12+((i*9+rot*6)%24),sy-13,3,3,'#ffd23e')}};
+// kimyasal sahası: her kimyasalın yığını stokla büyür, küçülür
+const CHL={bar:'B',p:'P',s:'S',l:'K',g:'O',c:'L'};
+const yard=(x,w,sy,th)=>{if(w<30)return;const n=6,cw=w/n,H2=th*.8;
+ // çatılı hangar: oluklu arka duvar, kemer çatı, tabela, önü açık
+ const wt=sy-H2-13,ar=17,L=x-3,R=x+w+3,mid=x+w/2;rect(L,wt,R-L,sy-wt,'#8d979c');for(let a=L+4;a<R;a+=6)rect(a,wt,1.5,sy-wt,'#7b858a');
+ const gr=g.createLinearGradient(0,wt,0,wt+22);gr.addColorStop(0,'#0007');gr.addColorStop(1,'#0000');g.fillStyle=gr;g.fillRect(L,wt,R-L,22);
+ rect(L,sy-3,R-L,3,'#7b5a3a');for(const a of[L-1,R-3]){rect(a,wt,4,sy-wt,'#c9530f');line([[a,wt],[a,sy]],INK,1)}
+ g.beginPath();g.moveTo(L-4,wt+2);g.quadraticCurveTo(mid,wt-ar*2,R+4,wt+2);g.closePath();g.fillStyle='#e8641b';g.fill();g.save();g.clip();for(let a=L;a<R+4;a+=8)rect(a,wt-ar*2,2,ar*2+2,'#c9530f');g.restore();g.strokeStyle=INK;g.lineWidth=2;g.stroke();
+ g.font='700 10px Barlow,sans-serif';{const q=g.measureText('KİMYASAL').width+8;box(mid-q/2,wt-11,q,12,'#fff',2)}g.textAlign='center';g.fillStyle=INK;g.fillText('KİMYASAL',mid,wt-1.6);
+ Object.keys(STK).forEach((k,i)=>{const X=x+i*cw,q=s.stk[k]/STK[k].max,rows=8,full=q*rows,rh=(H2-8)/rows;
+  for(let r=0;r<Math.ceil(full);r++){const y=sy-3-(r+1)*rh,a=Math.min(1,full-r);if(k==='p'||k==='s'){box(X+1.2,y+rh*(1-a),cw-2.4,rh*a,CHC[k],1);line([[X+1.5,y+rh*.5],[X+cw-1.5,y+rh*.5]],'#0004',1)}else box(X+.8+(r%2)*.8,y+rh*(1-a),cw-2.4,rh*a,CHC[k],k==='bar'?1:2)}
+  if(s.stk[k]<STK[k].u&&Math.sin(T*6)>0)txt('!',X+cw/2,sy-8,'#d3122a','center',700);
+  g.font='700 10px Barlow,sans-serif';g.textAlign='center';g.fillStyle='#fff';g.fillText(CHL[k],X+cw/2,sy-H2+1)});};
+// malzeme araçları: kamyonet, kamyon, tır
+const cargo=(x,y,c,dir,v,full)=>{const L=[16,30,52][v];g.save();g.translate(x,y);g.scale(dir,1);
+ rect(-L/2-2,-8,L+18,3,'#222');box(L/2+2,-21,13,14,['#3f7fc0','#e8641b','#1f7a5a'][v],2);rect(L/2+8,-18,5,6,'#cdeeff');box(-L/2-2,-12,L+2,5,'#8b949b',1);
+ if(full)for(let r=0;r<(v?2:1);r++)for(let i=0;i<Math.floor(L/8);i++)box(-L/2+i*8,-18-r*6,7,6,c,1);
+ for(const a of v===2?[-L/2+5,-L/2+15,L/2-6,L/2+9]:[-L/2+4,L/2+9]){dot(a,-3,4.2,'#111');const r=x*.22*dir;dot(a+Math.cos(r)*2,-3+Math.sin(r)*2,1.2,'#ddd')}g.restore()};
+// geliş: döner masadan taşan akış; blowout: kuleyi aşan fışkırma ve masaya yağan çamur
+const gush=(x,sy,b)=>{const tt=still.matches?1:T,hgt=b?mastH(sy)*(.55+.5*b)+Math.sin(tt*9)*4:8+Math.min(30,s.gain*.35),n=b?90:22,sp=b?46+60*b:14;
+ const pool=b?30+Math.min(90,sp):10+s.gain*.25;g.fillStyle='#2b140a';g.beginPath();g.ellipse(x,sy-9,pool,b?5:3,0,0,7);g.fill();
+ if(b){for(const[w,c]of[[20,'#2b140a'],[12,'#5a2f16'],[5,'#8a5a2e']])line([[x+Math.sin(tt*13)*2,sy-8],[x+Math.sin(tt*11)*3,sy-hgt*.6],[x+Math.sin(tt*9)*5,sy-hgt]],c,w*(.7+.3*b));
+  for(let i=0;i<7;i++){g.globalAlpha=.55;dot(x+Math.sin(tt*3+i*2)*18,sy-hgt+Math.cos(tt*4+i)*8,10+i%3*4,i%2?'#2b140a':'#6b4a35')}g.globalAlpha=1}
+ for(let i=0;i<n;i++){const q=(tt*(b?.9:1.3)+i/n)%1,a=(i*.618%1-.5)*2,X=x+a*sp*q,Y=sy-9-hgt*(4*q*(1-q))*(b?1:.9)*(.6+.4*(i*.382%1));dot(X,Y,b?2+i%3:1.8,i%3?'#3a1b0c':'#7a4a22')}
+ if(b)for(let i=0;i<10;i++)rect(x-38+i*8,sy-9,3,3+((tt*14+i*5)%9),'#2b140a')};
+// taşma: çamur tanktan akar, sahaya yayılır; İSG uzmanı gelir, sondajı durdurur, tutanak tutar
+const spillScene=(a,k,sy,tk,small)=>{if(!tk)return;const[x,w,h]=tk,c={'Dizel tankı':'#d9a21b','Brine tankı':'#4fd0ea'}[a.c.name]||'#6b3413',f=Math.min(1,k*2.2),fl=k<.55;
+ for(const o of[x-2,x+w-3]){rect(o,sy-h,5,h*Math.min(1,k*5),c);if(fl)for(let i=0;i<6;i++){const q=(T*1.5+i/6)%1;dot(o+2+Math.sin(i*3)*5*q,sy-h+h*q,2.4,c)}}rect(x-2,sy-h-3,w+4,4,c);
+ g.fillStyle=c;g.beginPath();g.ellipse(x+w/2,sy+1,(w*.5+10)+f*(small?50:85),3+f*(small?4:6),0,0,7);g.fill();for(let i=0;i<9;i++)dot(x+w/2+Math.sin(i*2.4)*(w*.5+f*(small?55:95)),sy+2+i%3*2,2+f*3,c);
+ const K2=small?.95:1.3,to=x+w/2,from=W+12,X=k<.38?from+(to-from)*k/.38:to,wk=k<.38&&!still.matches;
+ g.save();g.translate(X,sy);g.scale(K2,K2);man(0,{d:-1,w:wk?T*13:null,up:k>.38&&k<.62?1.5:0,hat:'#ffffff',coat:'#39a845'});if(k>.62){box(-15,-24,9,12,'#fff',1);line([[-13,-21+((T*6)%7)],[-9,-21+((T*6)%7)]],INK,1)}
+ if(k>.38&&k<.62){line([[-11,-28],[-11,-36]],INK,2);g.fillStyle='#d3122a';g.beginPath();for(let i=0;i<8;i++){const an=Math.PI/8+i*Math.PI/4;g.lineTo(-11+Math.cos(an)*9,-43+Math.sin(an)*9)}g.closePath();g.fill();g.font='700 7px Barlow,sans-serif';g.textAlign='center';g.fillStyle='#fff';g.fillText('DUR',-11,-40.5)}g.restore();
+ if(k>.38){const t=k<.62?'İSG: SONDAJ DURDURULDU':'TUTANAK · CEZA '+money(fineOf(a.c.name));g.font='700 12px Barlow,sans-serif';const tw=g.measureText(t).width+12,bx=lim(X-tw/2,4,W-tw-4);box(bx,sy+14,tw,18,'#fff',5,'#d3122a');txt(t,bx+tw/2,sy+27,'#b00d22','center',700)}};
+// BOP kesiti: annular, çift ram, choke/kill hatları; shut 0 açık, 1 kapalı
+const bopH=small=>small?36:54;
+const bopDraw=(x,sy,shut,small,k)=>{const z=small?.72:1.06;let y=sy+3;if(k!=null){const q=Math.min(1,k/.7);y-=(1-q*q*(3-2*q))*(small?75:125)}
+ const steel=(X,Y,w,h,r=0)=>{const d=g.createLinearGradient(X,0,X+w,0);for(const[o,c]of[[0,'#3c464d'],[.28,'#aab4ba'],[.55,'#7a868e'],[1,'#2b3439']])d.addColorStop(o,c);box(X,Y,w,h,d,r)};
+ const red=(X,Y,w,h,r=0)=>{const d=g.createLinearGradient(X,0,X+w,0);for(const[o,c]of[[0,'#6d0f19'],[.3,'#cf3038'],[.6,'#a81c28'],[1,'#560a13']])d.addColorStop(o,c);box(X,Y,w,h,d,r)};
+ g.save();g.translate(x,y);g.scale(z,z);if(k!=null&&k<.7)line([[-13,3],[0,-24],[13,3]],'#333',1.3);
+ // choke ve kill hatları
+ for(const d of[-1,1]){steel(d>0?13:-31,40.5,18,4);steel(d*24-3,38,6,9,1);rect(d*24-1,35,2,3,'#1f0f09');rect(d*24-4,34,8,1.8,'#a81c28')}
+ // annular
+ steel(-17,0,34,3.5,1);red(-15,3.5,30,13,4);steel(-17,16.5,34,3.5,1);
+ // ram gövdeleri, bonnet ve hidrolik silindirler
+ for(const Y of[20,29]){red(-15,Y,30,8.5,1);for(const d of[-1,1]){steel(d>0?15:-19,Y+.6,4,7.3);steel(d>0?19:-29,Y+1.8,10,5,1.5);const r=6*(1-shut);rect(d>0?29:-29-r,Y+3.5,r,1.7,'#dfe5e8')}}
+ steel(-17,37.5,34,3);steel(-11,40.5,22,6);steel(-17,46.5,34,3.5,1);
+ for(const Y of[1.7,18.2,39,48.2])for(const a of[-14,-8,8,14])dot(a,Y,.9,'#1f0f09');
+ // iç kesit: kuyu boşluğu, dizi, annular paker ve ram blokları
+ rect(-6.5,0,13,50,'#120c09');rect(-2.5,-2,5,54,'#c3cace');rect(-2.5,-2,1.3,54,'#7d878d');
+ for(const d of[-1,1]){const a=4*shut;g.fillStyle='#2f6f8f';g.beginPath();g.moveTo(d*6.5,5);g.lineTo(d*(5.5-a*.75),8);g.lineTo(d*(5.5-a*.75),13);g.lineTo(d*6.5,15.5);g.closePath();g.fill();
+  for(const Y of[21.5,30.5]){const e=6.5-4*shut,f=d>0?e:-6.5;rect(f,Y,Math.max(.8,6.5-e),5.5,shut>.5?'#f2b705':'#d8a100')}}
+ g.restore()};

@@ -5,12 +5,12 @@ h1,h2,h3,.n{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height
 h1{font-size:34px}h2{font-size:25px}h3{font-size:19px;margin:6px 0}p{margin:6px 0}
 .w{max-width:1240px;margin:auto;padding:12px}
 header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}
-header div{display:flex;gap:8px}
+header .hb{display:flex;gap:6px}
 button{font:600 15px/1.2 Barlow,system-ui,sans-serif;min-height:44px;border-radius:8px;border:2px solid #1f0f09;background:#fff;color:#1f0f09;padding:6px 10px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid #005c78;outline-offset:2px}
 #done button{width:100%;font-size:17px}#done button.ready,#cbtn{background:#005c78;border-color:#fff;color:#fff;animation:pulse 1s infinite alternate}#cbtn{position:absolute;right:8px;bottom:8px;font-size:17px;box-shadow:0 2px 10px #0008}@keyframes pulse{to{background:#0a9bc4}}@media(prefers-reduced-motion:reduce){#done button.ready,#cbtn{animation:none}}button.go{background:#1f0f09;color:#fff}button.alarm{background:#d3122a;color:#fff}
 button small{display:block;font-weight:500;font-size:13px}
-.card{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px}
+.card{background:#e8dbc7;border-radius:12px;padding:12px;margin-bottom:10px}
 .pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-bottom:12px}
 .pick{gap:14px 12px;margin:8px 0 20px}#pf{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}#pk{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}#rn{font-weight:600;min-height:24px;margin-bottom:12px}.fit{font:700 13px/1 Barlow,sans-serif;display:inline-block;padding:4px 8px;border-radius:99px;color:#fff;background:#005c78;vertical-align:2px}.fit.rec{background:#0a6b35}.fit.risk{background:#8a4b00}.fit.no{background:#a80f22}.pick button:disabled{opacity:1;filter:grayscale(.85);cursor:not-allowed}.pick button:disabled .ic{opacity:.6}#pr{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .pick button{position:relative;display:flex;align-items:center;gap:12px;text-align:left;font-size:17px;padding:10px 12px;border:0;border-radius:20px;background:linear-gradient(#ffffffb3,#fff0 45%),var(--c);box-shadow:inset 0 2px 0 #fff,inset 0 -3px 5px #0000001f,0 7px 0 var(--e),0 11px 12px #0004;transition:transform .12s,box-shadow .12s}
@@ -20,44 +20,65 @@ button small{display:block;font-weight:500;font-size:13px}
 .pick button[aria-pressed=true]::after{content:"✓";position:absolute;right:-6px;top:-10px;width:28px;height:28px;border-radius:50%;background:#1f0f09;color:#fff;font-size:17px;line-height:28px;text-align:center;box-shadow:0 0 0 3px #fff}
 #spud,#resume,#next,#back{border:0;border-radius:16px;font-size:19px;min-height:54px;padding:10px 24px;margin:0 6px 10px 0;box-shadow:inset 0 2px 0 #ffffff80,0 6px 0 #003647,0 10px 10px #0004;background:#005c78;color:#fff}#spud:active,#resume:active,#next:active,#back:active{transform:translateY(4px);box-shadow:0 2px 0 #003647}
 .pick button:focus-visible{outline-offset:6px}@media(prefers-reduced-motion:reduce){.pick button,.pick .ic{transition:none}}
-#game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:10px;align-items:start}
+#game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
 [hidden]{display:none!important}
-#left{position:sticky;top:8px}#budget{grid-column:1/-1;margin:0}#budget b{font:700 21px "Barlow Condensed",sans-serif}#budget .bb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:13px;line-height:1.2}#budget .bar{height:10px;background:#f1dfd4;border-radius:5px;overflow:hidden;margin-top:6px}#budget .bar i{display:block;height:100%;background:#0092b3}#budget .over i{background:#d3122a}#budget .over .left b{color:#d3122a}
-canvas{display:block;width:100%;height:620px;border-radius:12px;background:#9ed4ee}
+#scene{position:relative}
+canvas{display:block;width:100%;height:clamp(300px,calc(100dvh - 318px),620px);border-radius:12px;background:#9ed4ee}
 .g{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.s{border:2px solid #e5d5ca;border-radius:8px;padding:4px 7px;font-size:13px;line-height:1.25}.s b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif}
-.s.bad{background:#ffd3d3;border-color:#d3122a}.s.ok{background:#dcf3f8}.s.old b{opacity:.45}
-.tk{display:grid;grid-template-columns:92px 1fr 92px;gap:8px;align-items:center;font-size:14px;margin:4px 0}.tk span{height:14px;background:#f1dfd4;border-radius:4px;overflow:hidden;position:relative}.tk i{display:block;height:100%;background:#94501f}.tk em{position:absolute;top:0;bottom:0;width:3px;background:#d3122a}
-#log{max-height:170px;overflow:auto;font-size:14px}#log p{margin:3px 0;border-bottom:1px solid #f1dfd4;padding-bottom:3px}#log .r{color:#b00d22;font-weight:600}
+.s{background:#f4ecdf;border:2px solid #c9b69c;border-radius:8px;padding:4px 7px;font-size:13px;line-height:1.25}.s b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.s.bad{background:#ffd3d3;border-color:#d3122a}.s.ok{background:#cfe6e4}.s.old b{opacity:.45}
+.tk{display:grid;grid-template-columns:92px 1fr 92px;gap:8px;align-items:center;font-size:14px;margin:4px 0}.tk span{height:14px;background:#cfbea6;border-radius:4px;overflow:hidden;position:relative}.tk i{display:block;height:100%;background:#94501f}.tk em{position:absolute;top:0;bottom:0;width:3px;background:#d3122a}
+#log{max-height:170px;overflow:auto;font-size:14px}#log p{margin:3px 0;border-bottom:1px solid #cfbea6;padding-bottom:3px}#log .r{color:#b00d22;font-weight:600}
 #msg{font-weight:600;min-height:44px}
-dialog{border:3px solid #1f0f09;border-radius:16px;padding:18px;width:min(560px,calc(100vw - 24px));max-height:88vh;color:#1f0f09;background:#fff}dialog::backdrop{background:#1f0f09b0}
+dialog{border:3px solid #1f0f09;border-radius:16px;padding:18px;width:min(560px,calc(100vw - 24px));max-height:88vh;color:#1f0f09;background:#f0e6d6}dialog::backdrop{background:#1f0f09b0}
 dialog .r{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-summary{cursor:pointer;font-weight:600;min-height:32px}table.pg td{text-align:left!important;padding:4px 4px}table{width:100%;border-collapse:collapse;font-size:15px}td{padding:3px 0;border-bottom:1px solid #f1dfd4}td+td{text-align:right}
-@media(max-width:760px){#game{grid-template-columns:minmax(0,1fr)}#left{top:env(safe-area-inset-top);z-index:3}canvas{height:256px}#msg{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:4;background:#1f0f09;color:#fff;border-radius:10px;padding:8px 12px;margin:0;font-size:14px;min-height:0;pointer-events:none}#msg:empty{display:none}#right{padding-bottom:80px}h1{font-size:25px}.w{padding:8px}#budget .bb{grid-template-columns:repeat(2,minmax(0,1fr))}.g4{grid-template-columns:repeat(3,minmax(0,1fr))}.s b{font-size:19px}}
+#chem{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 2px 8px;margin-bottom:6px;scroll-snap-type:x proximity}.ch{background:#f4ecdf;flex:0 0 214px;scroll-snap-align:start;border:2px solid #c9b69c;border-radius:10px;padding:6px 8px}.ch.low{border-color:#d3122a;background:#fff1f0}.ch b{display:flex;align-items:center;gap:6px;font-size:15px;white-space:nowrap}.ch b i{width:14px;height:14px;border:1.5px solid #1f0f09;border-radius:3px}.lv{height:8px;background:#cfbea6;border-radius:4px;overflow:hidden;margin:5px 0 2px}.lv i{display:block;height:100%;background:#0092b3}.ch.low .lv i{background:#d3122a}.ch .q{font-size:13px;display:block;margin-bottom:4px}.ch>button{width:100%}.ch .v{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}.ch .v button{padding:3px 2px;font-size:14px}.ch .v small{font-size:11px;line-height:1.15}#wait{margin:4px 0;font-size:14px;font-weight:600;color:#8a3d00}#wait:empty{display:none}button.due{border-color:#d3122a;background:#fff1f0}#last{font-weight:400;display:inline-block;max-width:calc(100% - 130px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+#game{gap:6px}#game .card{padding:8px 10px;margin-bottom:6px;border-radius:10px}#game p{margin:3px 0}#game h2{font-size:21px}#game .g{gap:5px}#game .g button{padding:4px 8px}#game small{line-height:1.25}header{margin-bottom:6px}
+summary{cursor:pointer;font-weight:600;min-height:32px}table.pg td{text-align:left!important;padding:4px 4px}table{width:100%;border-collapse:collapse;font-size:15px}td{padding:3px 0;border-bottom:1px solid #cfbea6}td+td{text-align:right}
+
+/* dar başlık: bütçe tek satır */
+header{flex-wrap:nowrap}header .hb button{min-height:40px;padding:4px 10px}#budget{flex:1;background:#e8dbc7;border-radius:10px;padding:3px 10px 5px;max-width:760px}#budget .bb{display:flex;justify-content:space-between;gap:4px 12px;font-size:13px;line-height:1.25;white-space:nowrap}#budget b{font:700 17px "Barlow Condensed",sans-serif}#budget .bar{height:5px;background:#cfbea6;border-radius:3px;overflow:hidden;margin-top:2px}#budget .bar i{display:block;height:100%;background:#0092b3}#budget .over i{background:#d3122a}#budget .over .left b{color:#d3122a}
+body.play h1{font-size:22px;white-space:nowrap}body.play .w{padding:6px 10px}
+/* dar kartlar */
+#game #scene{margin-bottom:6px}#form{font-size:14px;line-height:1.3}#game .g:not(#stats){grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}#game button{font-size:14px}#msg{font-size:14px;line-height:1.3;min-height:37px}
+#stats{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:4px!important}#stats .s{padding:1px 6px 2px;font-size:12px;line-height:1.15;border-width:1.5px}#stats .s b{font-size:18px;line-height:1.1}
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.pr div{background:#f4ecdf;border:1.5px solid #c9b69c;border-radius:8px;padding:2px 7px;font-size:12px;line-height:1.25}.pr b{display:block;font:700 17px/1.15 "Barlow Condensed",sans-serif}.pr .no{background:#ffd3d3;border-color:#d3122a}.pr .ok{background:#cfe6e4}#game h3{font-size:17px;margin:2px 0 4px}#game h3 small{font:500 12px Barlow,sans-serif}#c3 summary{min-height:0;font-size:13px;margin-top:5px}.tk{margin:2px 0;font-size:13px}#game .tk{margin:2px 0}
+.ch .lv{margin:3px 0 1px}.ch .q{margin-bottom:3px}#game .ch>button{min-height:38px}#game .ch .v small{font-size:11px}#game #add button,#game #tact button{min-height:40px}
+/* telefon yatay */
+@media(max-height:500px) and (min-width:600px){body.play h1{display:none}body.play .w{padding:4px 6px}header{margin-bottom:4px}header .hb button{min-height:36px;font-size:13px}#budget{max-width:none}canvas{height:clamp(240px,calc(100dvh - 56px),400px)}#game .g:not(#stats){grid-template-columns:repeat(3,minmax(0,1fr))}#game button{font-size:13px;padding:3px 5px}#game button small{font-size:11.5px}#title{font-size:19px!important}#game h2{font-size:19px}#form{font-size:13px}#game .card{padding:6px 8px}.ch{flex-basis:196px}}
+/* telefon dikey */
+@media(max-width:599px){#game{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-bottom:70px}#left,#right{display:contents}#scene{order:1;position:sticky!important;top:env(safe-area-inset-top);z-index:3}#c2{order:2}#c3{order:3}#c4{order:4}#c5{order:5}#c6{order:6}#c7{order:7}canvas{height:256px}header{flex-wrap:wrap}body.play h1{display:none}body.play .w{padding:6px 8px}#budget{order:2;flex-basis:100%}body.play header .hb{width:100%}body.play header .hb button{flex:1;min-height:36px}#budget .bb{font-size:12px;gap:2px 6px}#budget b{font-size:15px;display:block}#game .g:not(#stats){grid-template-columns:repeat(3,minmax(0,1fr))}#msg{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:4;background:#1f0f09;color:#fff;border-radius:10px;padding:8px 12px;margin:0!important;min-height:0;pointer-events:none}#msg:empty{display:none}h1{font-size:25px}.w{padding:8px}}
+html.intro{overflow:hidden;background:#050a18}#intro{position:fixed;inset:0;z-index:50;background:#050a18;overflow:hidden;transition:opacity .45s;color:#fff}#intro.out{opacity:0;pointer-events:none}#icv{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:none}
+#ittl{position:absolute;left:16px;right:16px;top:calc(7% + env(safe-area-inset-top));text-align:center;text-shadow:0 2px 14px #0009}#ittl b{display:block;font:700 clamp(40px,7.5vw,84px)/1 "Barlow Condensed",sans-serif}#ittl span{font:600 clamp(16px,2.1vw,22px)/1.3 Barlow,sans-serif}
+#iskip{position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));background:#0009;color:#fff;border:1.5px solid #fff9}#intro.end #iskip{right:auto;left:50%;top:auto;bottom:calc(7% + env(safe-area-inset-bottom));transform:translateX(-50%);background:#e8641b;border-color:#fff;font-size:20px;min-height:54px;padding:10px 34px}@media(max-height:500px){#ittl b{font-size:38px}#ittl span{font-size:15px}}
+.lgb svg{display:block;width:100%;height:auto;overflow:visible}.lgs svg{display:block;height:34px;width:auto}header h1{display:flex;align-items:center;gap:8px}.emb{width:36px;height:36px;border-radius:9px;display:block}header h1{flex:none}body:not(.play) header{display:none}.lgb.home{width:min(300px,64vw);margin:6px auto 8px}#replay{display:block;margin:10px auto 12px}
+#ittl .lgb{width:min(430px,76vw);margin:0 auto 10px;filter:drop-shadow(0 8px 18px #0008)}@media(max-height:500px){.lgb.home{width:190px}#ittl{top:3%}#ittl .lgb{width:200px;margin-bottom:4px}}
 </style></head><body>
+<div id="intro" role="dialog" aria-label="Açılış animasyonu"><canvas id="icv" aria-hidden="true"></canvas><div id="ittl" hidden style="opacity:0"><div class="lgb" data-logo="big"></div><span>Bir kuyu kurtuldu. Sıradaki kuyu sende.</span></div><button id="iskip">Geç ›</button></div>
 <div class="w">
-<header><h1>ES Ustası: Güneydoğu</h1><div><button id="snd" aria-pressed="true">Ses açık</button><button id="menu">Yeni kuyu</button></div></header>
+<header><h1><img class="emb" data-emblem alt="Spud: Güneydoğu"></h1><div id="budget" hidden></div><div class="hb"><button id="snd" aria-pressed="true">Ses açık</button><button id="menu">Yeni kuyu</button></div></header>
 <section id="setup">
+<button id="replay" type="button">▶ İntroyu izle</button>
 <div class="card" id="p1"><h2>1. Saha</h2><div class="pick" id="pf"></div><h2>2. Şirket temsilcisi</h2><div class="pick" id="pr"></div>
 <button class="go" id="next">Kule seçimine geç →</button> <button id="resume" hidden>Kaldığım kuyuya dön</button>
-<p><b>Amaç:</b> Hedef derinliğe kuyuyu çökertmeden, kick yemeden ve bütçe içinde ulaş. Çamur ağırlığını formasyon penceresinde, ES'i sınırın üstünde, reolojiyi temizleme aralığında ve aktif tankı 300 bbl üstünde tut.</p>
+<p><b>Amaç:</b> Hedef derinliğe kuyuyu çökertmeden, kick yemeden ve bütçe içinde ulaş. Bir kuyu günü 60 saniye sürer. Kule boşuna durursa saat başı $2.000 NPT yazılır, her gün en az bir çamur testi gerekir. Çamur ağırlığını formasyon penceresinde, ES'i sınırın üstünde, reolojiyi temizleme aralığında ve aktif tankı 300 bbl üstünde tut.</p>
 <p><small>Sahalar, formasyon derinlikleri, basınçlar, dozlar ve fiyatlar oyun için temsilidir; gerçek kuyu verisi değildir.</small></p></div>
 <div class="card" id="p2" hidden><h2>3. Müteahhidin kuleleri</h2><p id="rt"></p><div class="pick" id="pk"></div><p id="rn" aria-live="polite"></p><button id="back">← Geri</button> <button class="go" id="spud">Kuyuya başla</button>
 <p><small>Top drive en gelişmiş model: dizi döndürülerek çekilebilir (backream). Kelly eski modeldir, backream yapamaz. Stand kule üçlü, double kule ikili boru dizer. Kule özellikleri ve kiraları temsilidir.</small></p></div>
 </section>
 <main id="game" hidden>
-<div id="budget" class="card"></div>
-<div id="left"><canvas id="cv" role="img" aria-label="Sondaj kulesi ve yer altı kesiti"></canvas><button id="cbtn" hidden></button></div>
+<div id="left"><div id="scene"><canvas id="cv" role="img" aria-label="Sondaj kulesi ve yer altı kesiti"></canvas><button id="cbtn" hidden></button></div>
+<div class="card" id="c4"><div class="g g4" id="stats"></div></div>
+<div class="card" id="c6"><h3>Tanklar</h3><div id="tanks"></div><div class="g" id="tact"></div></div>
+</div>
 <div id="right">
-<div class="card"><h2 id="title"></h2><p id="form"></p>
-<div class="g"><button class="go" id="drill"></button><button id="rop"></button><button id="flow"></button><button id="ream">Geri tarama<small>Tork düşür · 2 saat</small></button><button id="steer" hidden>Yönü düzelt<small>Plana dön · 2 saat · $5.000</small></button><button id="test">Çamur testi<small>ES, OWR, YP · 15 dk</small></button><button id="shear">Shear / sirkülasyon<small>Karıştır, kuyuyu temizle · 1 saat</small></button></div>
-<div id="done" style="margin-top:6px"></div><div id="emer" class="g" style="margin-top:6px"></div><p id="msg" aria-live="polite"></p></div>
-<div class="card"><div id="prog"></div><details><summary>Tüm aralıkların programı</summary><div id="all"></div></details></div>
-<div class="card"><div class="g g4" id="stats"></div></div>
-<div class="card"><h3>Aktif sisteme ilave</h3><div class="g" id="add"></div></div>
-<div class="card"><h3>Tanklar</h3><div id="tanks"></div><div class="g" id="tact"></div></div>
-<div class="card"><h3>Kuyu günlüğü</h3><div id="log"></div></div>
+<div class="card" id="c2"><h2 id="title"></h2><p id="form"></p>
+<div class="g"><button class="go" id="drill"></button><button id="rop"></button><button id="flow"></button><button id="ream">Geri tarama<small>Tork düşür · 2 saat</small></button><button id="steer" hidden>Yönü düzelt<small>Plana dön · 2 saat · $5.000</small></button><button id="test"></button><button id="shear">Shear / sirkülasyon<small>Kuyuyu temizle · 1 saat</small></button><button id="hivis"></button><button id="bop" hidden>BOP tak<small>$5.000 · 4 saat</small></button></div>
+<p id="wait"></p><div id="done" style="margin-top:6px"></div><div id="emer" class="g" style="margin-top:6px"></div><p id="msg" aria-live="polite"></p></div>
+<div class="card" id="c3"><div id="prog"></div><details><summary>Tüm aralıkların programı</summary><div id="all"></div></details></div>
+<div class="card" id="c5"><h3>Aktif sisteme ilave</h3><div id="chem" tabindex="0" aria-label="Kimyasal stokları, yana kaydır"></div><div class="g" id="add"></div></div>
+<div class="card" id="c7"><details id="logd"><summary>Kuyu günlüğü <small id="last"></small></summary><div id="log"></div></details></div>
 </div></main>
 </div>
 <dialog id="dlg"><h2 id="dt"></h2><div id="db"></div><div class="r" id="dr"></div></dialog>

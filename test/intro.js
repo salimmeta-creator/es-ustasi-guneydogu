@@ -1,0 +1,5 @@
+// açılış animasyonu: kareler, atlama, sonda giriş düğmesi
+const{chromium}=require('playwright'),O=require('os').tmpdir()+'/i-';(async()=>{const b=await chromium.launch();await Promise.all([['d',1280,720],['p',390,844],['y',932,380]].map(async([n,w,h])=>{const p=await b.newPage({viewport:{width:w,height:h}}),e=[];p.on('pageerror',x=>e.push(x.message));const u='file://'+require('path').resolve(__dirname,'../index.html');
+await p.goto(u);for(const t of n==='y'?[12.1,30.9]:[2,7.5,9.8,12.2,13.55,15.9,18.2,19.6,22.9,25.9,30.9]){await p.evaluate(t=>introAt(t),t);await p.waitForTimeout(120);await p.screenshot({path:O+n+t+'.png'})}
+await p.waitForTimeout(700);console.log(n,await p.textContent('#iskip'));await p.click('#iskip');await p.waitForTimeout(700);console.log(n,'kapandı',await p.evaluate(()=>!document.getElementById('intro')&&!document.documentElement.classList.contains('intro')));await p.click('#next');
+await p.goto('about:blank');await p.goto(u);await p.waitForTimeout(900);await p.keyboard.press('Escape');await p.waitForTimeout(700);console.log(n,'Esc',await p.evaluate(()=>!document.getElementById('intro')),e)}));await b.close()})();

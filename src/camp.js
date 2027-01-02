@@ -57,7 +57,16 @@ const cabins={
   win(18,-34,32,20);bed(24,-17);bed(38-5,-17);box(58,-35,20,29,'#1f7a5a',2);box(62,-31,12,9,'#ffe9a3',1);dot(74,-17,1.6,'#ffd45e');win(86,-34,30,20);box(92,-24,16,9,'#22313c',1);
   box(54,-6,28,3,'#d3122a');for(const x of[52,84]){line([[x,-6],[x,-14]],INK,1.5);dot(x,-16,3,'#ffd45e')}
   for(const x of[5,14])flower(x,-6,'#ff5a7a');dish(116,-60);klima(124,-20);dfe(68,-54,0,'#ffd45e',INK,16)}};
-const CABIN=[()=>cabins.normal('#f08a1c','#c0651a'),cabins.worn,cabins.nice,cabins.bad,()=>cabins.normal('#3f7fc0','#2a5a90'),cabins.hot,cabins.best];
+// şirket arabası: beyaz çift kabin pikap, burnu solda (58 x 31 birim)
+const pickup=()=>{g.fillStyle='#0003';g.beginPath();g.ellipse(29,0,30,2.6,0,0,7);g.fill();
+ poly([[2,-7],[2,-15],[5,-17],[16,-19],[22,-29],[40,-29],[43,-18],[57,-18],[57,-7]],'#fbfbf8',INK);
+ poly([[18.5,-19],[23.5,-27],[29.5,-27],[29.5,-19]],'#9fd0e6',INK);poly([[32,-19],[32,-27],[38.5,-27],[40.5,-19]],'#9fd0e6',INK);line([[22,-20],[25.5,-26]],'#fff',1.4);
+ rect(3,-11,53.5,2.6,'#e8641b');line([[30.8,-19],[30.8,-7.5]],INK,1);line([[43,-18],[43,-7.5]],INK,1);line([[43,-21],[56,-21],[56,-18]],INK,1.5);
+ rect(26.5,-16.5,3,1.2,INK);rect(38,-16.5,3,1.2,INK);box(2,-15.5,3.4,3.4,'#ffe27a',0);rect(55,-15.5,1.8,4,'#d3122a');box(0,-8.5,6,3,'#4c555b',1);box(54,-8.5,5,3,'#4c555b',1);
+ box(29,-31.5,5,2.6,'#ff9c1c',1);g.font='700 7px "Barlow Condensed",sans-serif';g.textAlign='center';g.fillStyle='#005c78';g.fillText('DFE',36.8,-12);
+ for(const x of[13,47]){dot(x,-5,6,INK);dot(x,-5,2.9,'#c9d0d4');dot(x,-5,1,INK)}for(const[x,y]of[[8,-8],[20,-9],[52,-9]])dot(x,y,1,'#b5774a');
+ GLOW.push([g.getTransform(),1,-16,4,4,'#fff2b0'])};
+const CABIN=[()=>cabins.normal('#f08a1c','#c0651a'),cabins.worn,cabins.nice,cabins.bad,()=>cabins.normal('#3f7fc0','#2a5a90'),()=>{g.save();g.translate(37,0);g.scale(.78,.93);cabins.hot();g.restore();pickup()},cabins.best];
 const HILL=['#d9a94e','#c98e5e','#8fbf5a','#7f9a78','#b9a3c9','#b5734f','#dfeaf5'];
 const camp=(fi,sy,base,cx)=>{const r=cx-40,k=Math.min((r-6)/156,(base-3)/94);g.fillStyle=HILL[fi];g.beginPath();g.moveTo(0,sy);g.lineTo(0,base);g.lineTo(r,base);g.quadraticCurveTo(r+14,base+4,cx-6,sy);g.closePath();g.fill();line([[0,base],[r,base]],'#0003',2);
  g.save();g.translate(Math.max(3,(r-156*k)/2),base);g.scale(k,k);CABIN[fi]();g.restore()};

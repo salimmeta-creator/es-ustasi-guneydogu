@@ -1,4 +1,4 @@
-# ES Ustası: Güneydoğu
+# Spud: Güneydoğu
 
 Petrol bazlı çamur (OBM) ile sondaj oyunu. Saha, şirket temsilcisi ve kule seç; hedef derinliğe kadar çamur ağırlığını, ES'i, OWR'ı, reolojiyi ve tank seviyelerini yönet.
 
@@ -22,6 +22,8 @@ Kaynaklar `src/` içindedir. Değişiklikten sonra:
 ```
 sh build.sh             # index.html dosyasını üretir
 node test/bot.js v      # otomatik oyuncu: v dik, s eğimli, h yatay
+node test/hivis.js      # SPP, hi-vis, kaçak ve pack-off zinciri (hivis-ui.js: tarayıcıda)
+node test/hazirlik.js   # casing öncesi kuyu hazırlığı
 node test/kule.js       # tarayıcı testi (Playwright gerekir)
 ```
 
@@ -31,6 +33,8 @@ node test/kule.js       # tarayıcı testi (Playwright gerekir)
 | `src/ui.js` | Arayüz ve kuyu sahnesi |
 | `src/env.js` | Hava, gece-gündüz, kamp ekibi, kule çizimi |
 | `src/camp.js` | Mühendis barakaları |
+| `src/logo.js` | Logo, `src/logo.py` ile üretilir |
 | `src/icons.js` | Saha, temsilci ve kule simgeleri |
+| `src/intro.js` | Açılış animasyonu (`index.html#atla` ile atlanır) |
 
 Yazı tipi: Barlow (SIL Open Font License, `fonts/LICENSE`).

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><title>ES Ustası: Güneydoğu</title>
+<html lang="tr"><head><meta charset="utf-8"><title>Spud: Güneydoğu</title>
 <meta name="claude:search" content="Türkçe sondaj ve petrol bazlı çamur (OBM) simülasyon oyunu. Saha ve temsilci seçilir, çamur ağırlığı, ES, reoloji ve tanklar yönetilerek hedef derinliğe inilir.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f47a2c">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ES Ustası">
+<meta name="apple-mobile-web-app-title" content="Spud">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>
 @font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(fonts/barlow-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
@@ -26,12 +26,12 @@ h1,h2,h3,.n{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height
 h1{font-size:34px}h2{font-size:25px}h3{font-size:19px;margin:6px 0}p{margin:6px 0}
 .w{max-width:1240px;margin:auto;padding:12px}
 header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}
-header div{display:flex;gap:8px}
+header .hb{display:flex;gap:6px}
 button{font:600 15px/1.2 Barlow,system-ui,sans-serif;min-height:44px;border-radius:8px;border:2px solid #1f0f09;background:#fff;color:#1f0f09;padding:6px 10px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid #005c78;outline-offset:2px}
 #done button{width:100%;font-size:17px}#done button.ready,#cbtn{background:#005c78;border-color:#fff;color:#fff;animation:pulse 1s infinite alternate}#cbtn{position:absolute;right:8px;bottom:8px;font-size:17px;box-shadow:0 2px 10px #0008}@keyframes pulse{to{background:#0a9bc4}}@media(prefers-reduced-motion:reduce){#done button.ready,#cbtn{animation:none}}button.go{background:#1f0f09;color:#fff}button.alarm{background:#d3122a;color:#fff}
 button small{display:block;font-weight:500;font-size:13px}
-.card{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px}
+.card{background:#e8dbc7;border-radius:12px;padding:12px;margin-bottom:10px}
 .pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-bottom:12px}
 .pick{gap:14px 12px;margin:8px 0 20px}#pf{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}#pk{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}#rn{font-weight:600;min-height:24px;margin-bottom:12px}.fit{font:700 13px/1 Barlow,sans-serif;display:inline-block;padding:4px 8px;border-radius:99px;color:#fff;background:#005c78;vertical-align:2px}.fit.rec{background:#0a6b35}.fit.risk{background:#8a4b00}.fit.no{background:#a80f22}.pick button:disabled{opacity:1;filter:grayscale(.85);cursor:not-allowed}.pick button:disabled .ic{opacity:.6}#pr{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .pick button{position:relative;display:flex;align-items:center;gap:12px;text-align:left;font-size:17px;padding:10px 12px;border:0;border-radius:20px;background:linear-gradient(#ffffffb3,#fff0 45%),var(--c);box-shadow:inset 0 2px 0 #fff,inset 0 -3px 5px #0000001f,0 7px 0 var(--e),0 11px 12px #0004;transition:transform .12s,box-shadow .12s}
@@ -41,44 +41,65 @@ button small{display:block;font-weight:500;font-size:13px}
 .pick button[aria-pressed=true]::after{content:"✓";position:absolute;right:-6px;top:-10px;width:28px;height:28px;border-radius:50%;background:#1f0f09;color:#fff;font-size:17px;line-height:28px;text-align:center;box-shadow:0 0 0 3px #fff}
 #spud,#resume,#next,#back{border:0;border-radius:16px;font-size:19px;min-height:54px;padding:10px 24px;margin:0 6px 10px 0;box-shadow:inset 0 2px 0 #ffffff80,0 6px 0 #003647,0 10px 10px #0004;background:#005c78;color:#fff}#spud:active,#resume:active,#next:active,#back:active{transform:translateY(4px);box-shadow:0 2px 0 #003647}
 .pick button:focus-visible{outline-offset:6px}@media(prefers-reduced-motion:reduce){.pick button,.pick .ic{transition:none}}
-#game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:10px;align-items:start}
+#game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
 [hidden]{display:none!important}
-#left{position:sticky;top:8px}#budget{grid-column:1/-1;margin:0}#budget b{font:700 21px "Barlow Condensed",sans-serif}#budget .bb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:13px;line-height:1.2}#budget .bar{height:10px;background:#f1dfd4;border-radius:5px;overflow:hidden;margin-top:6px}#budget .bar i{display:block;height:100%;background:#0092b3}#budget .over i{background:#d3122a}#budget .over .left b{color:#d3122a}
-canvas{display:block;width:100%;height:620px;border-radius:12px;background:#9ed4ee}
+#scene{position:relative}
+canvas{display:block;width:100%;height:clamp(300px,calc(100dvh - 318px),620px);border-radius:12px;background:#9ed4ee}
 .g{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.s{border:2px solid #e5d5ca;border-radius:8px;padding:4px 7px;font-size:13px;line-height:1.25}.s b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif}
-.s.bad{background:#ffd3d3;border-color:#d3122a}.s.ok{background:#dcf3f8}.s.old b{opacity:.45}
-.tk{display:grid;grid-template-columns:92px 1fr 92px;gap:8px;align-items:center;font-size:14px;margin:4px 0}.tk span{height:14px;background:#f1dfd4;border-radius:4px;overflow:hidden;position:relative}.tk i{display:block;height:100%;background:#94501f}.tk em{position:absolute;top:0;bottom:0;width:3px;background:#d3122a}
-#log{max-height:170px;overflow:auto;font-size:14px}#log p{margin:3px 0;border-bottom:1px solid #f1dfd4;padding-bottom:3px}#log .r{color:#b00d22;font-weight:600}
+.s{background:#f4ecdf;border:2px solid #c9b69c;border-radius:8px;padding:4px 7px;font-size:13px;line-height:1.25}.s b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.s.bad{background:#ffd3d3;border-color:#d3122a}.s.ok{background:#cfe6e4}.s.old b{opacity:.45}
+.tk{display:grid;grid-template-columns:92px 1fr 92px;gap:8px;align-items:center;font-size:14px;margin:4px 0}.tk span{height:14px;background:#cfbea6;border-radius:4px;overflow:hidden;position:relative}.tk i{display:block;height:100%;background:#94501f}.tk em{position:absolute;top:0;bottom:0;width:3px;background:#d3122a}
+#log{max-height:170px;overflow:auto;font-size:14px}#log p{margin:3px 0;border-bottom:1px solid #cfbea6;padding-bottom:3px}#log .r{color:#b00d22;font-weight:600}
 #msg{font-weight:600;min-height:44px}
-dialog{border:3px solid #1f0f09;border-radius:16px;padding:18px;width:min(560px,calc(100vw - 24px));max-height:88vh;color:#1f0f09;background:#fff}dialog::backdrop{background:#1f0f09b0}
+dialog{border:3px solid #1f0f09;border-radius:16px;padding:18px;width:min(560px,calc(100vw - 24px));max-height:88vh;color:#1f0f09;background:#f0e6d6}dialog::backdrop{background:#1f0f09b0}
 dialog .r{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-summary{cursor:pointer;font-weight:600;min-height:32px}table.pg td{text-align:left!important;padding:4px 4px}table{width:100%;border-collapse:collapse;font-size:15px}td{padding:3px 0;border-bottom:1px solid #f1dfd4}td+td{text-align:right}
-@media(max-width:760px){#game{grid-template-columns:minmax(0,1fr)}#left{top:env(safe-area-inset-top);z-index:3}canvas{height:256px}#msg{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:4;background:#1f0f09;color:#fff;border-radius:10px;padding:8px 12px;margin:0;font-size:14px;min-height:0;pointer-events:none}#msg:empty{display:none}#right{padding-bottom:80px}h1{font-size:25px}.w{padding:8px}#budget .bb{grid-template-columns:repeat(2,minmax(0,1fr))}.g4{grid-template-columns:repeat(3,minmax(0,1fr))}.s b{font-size:19px}}
+#chem{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 2px 8px;margin-bottom:6px;scroll-snap-type:x proximity}.ch{background:#f4ecdf;flex:0 0 214px;scroll-snap-align:start;border:2px solid #c9b69c;border-radius:10px;padding:6px 8px}.ch.low{border-color:#d3122a;background:#fff1f0}.ch b{display:flex;align-items:center;gap:6px;font-size:15px;white-space:nowrap}.ch b i{width:14px;height:14px;border:1.5px solid #1f0f09;border-radius:3px}.lv{height:8px;background:#cfbea6;border-radius:4px;overflow:hidden;margin:5px 0 2px}.lv i{display:block;height:100%;background:#0092b3}.ch.low .lv i{background:#d3122a}.ch .q{font-size:13px;display:block;margin-bottom:4px}.ch>button{width:100%}.ch .v{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}.ch .v button{padding:3px 2px;font-size:14px}.ch .v small{font-size:11px;line-height:1.15}#wait{margin:4px 0;font-size:14px;font-weight:600;color:#8a3d00}#wait:empty{display:none}button.due{border-color:#d3122a;background:#fff1f0}#last{font-weight:400;display:inline-block;max-width:calc(100% - 130px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+#game{gap:6px}#game .card{padding:8px 10px;margin-bottom:6px;border-radius:10px}#game p{margin:3px 0}#game h2{font-size:21px}#game .g{gap:5px}#game .g button{padding:4px 8px}#game small{line-height:1.25}header{margin-bottom:6px}
+summary{cursor:pointer;font-weight:600;min-height:32px}table.pg td{text-align:left!important;padding:4px 4px}table{width:100%;border-collapse:collapse;font-size:15px}td{padding:3px 0;border-bottom:1px solid #cfbea6}td+td{text-align:right}
+
+/* dar başlık: bütçe tek satır */
+header{flex-wrap:nowrap}header .hb button{min-height:40px;padding:4px 10px}#budget{flex:1;background:#e8dbc7;border-radius:10px;padding:3px 10px 5px;max-width:760px}#budget .bb{display:flex;justify-content:space-between;gap:4px 12px;font-size:13px;line-height:1.25;white-space:nowrap}#budget b{font:700 17px "Barlow Condensed",sans-serif}#budget .bar{height:5px;background:#cfbea6;border-radius:3px;overflow:hidden;margin-top:2px}#budget .bar i{display:block;height:100%;background:#0092b3}#budget .over i{background:#d3122a}#budget .over .left b{color:#d3122a}
+body.play h1{font-size:22px;white-space:nowrap}body.play .w{padding:6px 10px}
+/* dar kartlar */
+#game #scene{margin-bottom:6px}#form{font-size:14px;line-height:1.3}#game .g:not(#stats){grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}#game button{font-size:14px}#msg{font-size:14px;line-height:1.3;min-height:37px}
+#stats{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:4px!important}#stats .s{padding:1px 6px 2px;font-size:12px;line-height:1.15;border-width:1.5px}#stats .s b{font-size:18px;line-height:1.1}
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.pr div{background:#f4ecdf;border:1.5px solid #c9b69c;border-radius:8px;padding:2px 7px;font-size:12px;line-height:1.25}.pr b{display:block;font:700 17px/1.15 "Barlow Condensed",sans-serif}.pr .no{background:#ffd3d3;border-color:#d3122a}.pr .ok{background:#cfe6e4}#game h3{font-size:17px;margin:2px 0 4px}#game h3 small{font:500 12px Barlow,sans-serif}#c3 summary{min-height:0;font-size:13px;margin-top:5px}.tk{margin:2px 0;font-size:13px}#game .tk{margin:2px 0}
+.ch .lv{margin:3px 0 1px}.ch .q{margin-bottom:3px}#game .ch>button{min-height:38px}#game .ch .v small{font-size:11px}#game #add button,#game #tact button{min-height:40px}
+/* telefon yatay */
+@media(max-height:500px) and (min-width:600px){body.play h1{display:none}body.play .w{padding:4px 6px}header{margin-bottom:4px}header .hb button{min-height:36px;font-size:13px}#budget{max-width:none}canvas{height:clamp(240px,calc(100dvh - 56px),400px)}#game .g:not(#stats){grid-template-columns:repeat(3,minmax(0,1fr))}#game button{font-size:13px;padding:3px 5px}#game button small{font-size:11.5px}#title{font-size:19px!important}#game h2{font-size:19px}#form{font-size:13px}#game .card{padding:6px 8px}.ch{flex-basis:196px}}
+/* telefon dikey */
+@media(max-width:599px){#game{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-bottom:70px}#left,#right{display:contents}#scene{order:1;position:sticky!important;top:env(safe-area-inset-top);z-index:3}#c2{order:2}#c3{order:3}#c4{order:4}#c5{order:5}#c6{order:6}#c7{order:7}canvas{height:256px}header{flex-wrap:wrap}body.play h1{display:none}body.play .w{padding:6px 8px}#budget{order:2;flex-basis:100%}body.play header .hb{width:100%}body.play header .hb button{flex:1;min-height:36px}#budget .bb{font-size:12px;gap:2px 6px}#budget b{font-size:15px;display:block}#game .g:not(#stats){grid-template-columns:repeat(3,minmax(0,1fr))}#msg{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:4;background:#1f0f09;color:#fff;border-radius:10px;padding:8px 12px;margin:0!important;min-height:0;pointer-events:none}#msg:empty{display:none}h1{font-size:25px}.w{padding:8px}}
+html.intro{overflow:hidden;background:#050a18}#intro{position:fixed;inset:0;z-index:50;background:#050a18;overflow:hidden;transition:opacity .45s;color:#fff}#intro.out{opacity:0;pointer-events:none}#icv{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:none}
+#ittl{position:absolute;left:16px;right:16px;top:calc(7% + env(safe-area-inset-top));text-align:center;text-shadow:0 2px 14px #0009}#ittl b{display:block;font:700 clamp(40px,7.5vw,84px)/1 "Barlow Condensed",sans-serif}#ittl span{font:600 clamp(16px,2.1vw,22px)/1.3 Barlow,sans-serif}
+#iskip{position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));background:#0009;color:#fff;border:1.5px solid #fff9}#intro.end #iskip{right:auto;left:50%;top:auto;bottom:calc(7% + env(safe-area-inset-bottom));transform:translateX(-50%);background:#e8641b;border-color:#fff;font-size:20px;min-height:54px;padding:10px 34px}@media(max-height:500px){#ittl b{font-size:38px}#ittl span{font-size:15px}}
+.lgb svg{display:block;width:100%;height:auto;overflow:visible}.lgs svg{display:block;height:34px;width:auto}header h1{display:flex;align-items:center;gap:8px}.emb{width:36px;height:36px;border-radius:9px;display:block}header h1{flex:none}body:not(.play) header{display:none}.lgb.home{width:min(300px,64vw);margin:6px auto 8px}#replay{display:block;margin:10px auto 12px}
+#ittl .lgb{width:min(430px,76vw);margin:0 auto 10px;filter:drop-shadow(0 8px 18px #0008)}@media(max-height:500px){.lgb.home{width:190px}#ittl{top:3%}#ittl .lgb{width:200px;margin-bottom:4px}}
 </style></head><body>
+<div id="intro" role="dialog" aria-label="Açılış animasyonu"><canvas id="icv" aria-hidden="true"></canvas><div id="ittl" hidden style="opacity:0"><div class="lgb" data-logo="big"></div><span>Bir kuyu kurtuldu. Sıradaki kuyu sende.</span></div><button id="iskip">Geç ›</button></div>
 <div class="w">
-<header><h1>ES Ustası: Güneydoğu</h1><div><button id="snd" aria-pressed="true">Ses açık</button><button id="menu">Yeni kuyu</button></div></header>
+<header><h1><img class="emb" data-emblem alt="Spud: Güneydoğu"></h1><div id="budget" hidden></div><div class="hb"><button id="snd" aria-pressed="true">Ses açık</button><button id="menu">Yeni kuyu</button></div></header>
 <section id="setup">
+<button id="replay" type="button">▶ İntroyu izle</button>
 <div class="card" id="p1"><h2>1. Saha</h2><div class="pick" id="pf"></div><h2>2. Şirket temsilcisi</h2><div class="pick" id="pr"></div>
 <button class="go" id="next">Kule seçimine geç →</button> <button id="resume" hidden>Kaldığım kuyuya dön</button>
-<p><b>Amaç:</b> Hedef derinliğe kuyuyu çökertmeden, kick yemeden ve bütçe içinde ulaş. Çamur ağırlığını formasyon penceresinde, ES'i sınırın üstünde, reolojiyi temizleme aralığında ve aktif tankı 300 bbl üstünde tut.</p>
+<p><b>Amaç:</b> Hedef derinliğe kuyuyu çökertmeden, kick yemeden ve bütçe içinde ulaş. Bir kuyu günü 60 saniye sürer. Kule boşuna durursa saat başı $2.000 NPT yazılır, her gün en az bir çamur testi gerekir. Çamur ağırlığını formasyon penceresinde, ES'i sınırın üstünde, reolojiyi temizleme aralığında ve aktif tankı 300 bbl üstünde tut.</p>
 <p><small>Sahalar, formasyon derinlikleri, basınçlar, dozlar ve fiyatlar oyun için temsilidir; gerçek kuyu verisi değildir.</small></p></div>
 <div class="card" id="p2" hidden><h2>3. Müteahhidin kuleleri</h2><p id="rt"></p><div class="pick" id="pk"></div><p id="rn" aria-live="polite"></p><button id="back">← Geri</button> <button class="go" id="spud">Kuyuya başla</button>
 <p><small>Top drive en gelişmiş model: dizi döndürülerek çekilebilir (backream). Kelly eski modeldir, backream yapamaz. Stand kule üçlü, double kule ikili boru dizer. Kule özellikleri ve kiraları temsilidir.</small></p></div>
 </section>
 <main id="game" hidden>
-<div id="budget" class="card"></div>
-<div id="left"><canvas id="cv" role="img" aria-label="Sondaj kulesi ve yer altı kesiti"></canvas><button id="cbtn" hidden></button></div>
+<div id="left"><div id="scene"><canvas id="cv" role="img" aria-label="Sondaj kulesi ve yer altı kesiti"></canvas><button id="cbtn" hidden></button></div>
+<div class="card" id="c4"><div class="g g4" id="stats"></div></div>
+<div class="card" id="c6"><h3>Tanklar</h3><div id="tanks"></div><div class="g" id="tact"></div></div>
+</div>
 <div id="right">
-<div class="card"><h2 id="title"></h2><p id="form"></p>
-<div class="g"><button class="go" id="drill"></button><button id="rop"></button><button id="flow"></button><button id="ream">Geri tarama<small>Tork düşür · 2 saat</small></button><button id="steer" hidden>Yönü düzelt<small>Plana dön · 2 saat · $5.000</small></button><button id="test">Çamur testi<small>ES, OWR, YP · 15 dk</small></button><button id="shear">Shear / sirkülasyon<small>Karıştır, kuyuyu temizle · 1 saat</small></button></div>
-<div id="done" style="margin-top:6px"></div><div id="emer" class="g" style="margin-top:6px"></div><p id="msg" aria-live="polite"></p></div>
-<div class="card"><div id="prog"></div><details><summary>Tüm aralıkların programı</summary><div id="all"></div></details></div>
-<div class="card"><div class="g g4" id="stats"></div></div>
-<div class="card"><h3>Aktif sisteme ilave</h3><div class="g" id="add"></div></div>
-<div class="card"><h3>Tanklar</h3><div id="tanks"></div><div class="g" id="tact"></div></div>
-<div class="card"><h3>Kuyu günlüğü</h3><div id="log"></div></div>
+<div class="card" id="c2"><h2 id="title"></h2><p id="form"></p>
+<div class="g"><button class="go" id="drill"></button><button id="rop"></button><button id="flow"></button><button id="ream">Geri tarama<small>Tork düşür · 2 saat</small></button><button id="steer" hidden>Yönü düzelt<small>Plana dön · 2 saat · $5.000</small></button><button id="test"></button><button id="shear">Shear / sirkülasyon<small>Kuyuyu temizle · 1 saat</small></button><button id="hivis"></button><button id="bop" hidden>BOP tak<small>$5.000 · 4 saat</small></button></div>
+<p id="wait"></p><div id="done" style="margin-top:6px"></div><div id="emer" class="g" style="margin-top:6px"></div><p id="msg" aria-live="polite"></p></div>
+<div class="card" id="c3"><div id="prog"></div><details><summary>Tüm aralıkların programı</summary><div id="all"></div></details></div>
+<div class="card" id="c5"><h3>Aktif sisteme ilave</h3><div id="chem" tabindex="0" aria-label="Kimyasal stokları, yana kaydır"></div><div class="g" id="add"></div></div>
+<div class="card" id="c7"><details id="logd"><summary>Kuyu günlüğü <small id="last"></small></summary><div id="log"></div></details></div>
 </div></main>
 </div>
 <dialog id="dlg"><h2 id="dt"></h2><div id="db"></div><div class="r" id="dr"></div></dialog>
@@ -106,37 +127,56 @@ const FIELDS=[
 const REPS=[{n:'Junior temsilci',d:'Kolay. İşine karışmaz, sorgulamaz.',p:0},{n:'Senior temsilci',d:'Orta. Pahalı ilavelerin nedenini sorar.',p:.4},{n:'Uzman temsilci',d:'Zor. Neredeyse her ilaveyi sorgular.',p:.9}];
 const hard=f=>f.rop>=18?'Gevşek':f.rop>=12?'Orta sert':f.rop>=8?'Sert':'Çok sert';
 const vol=m=>m.o+m.w+m.lgs+m.bar;
+// bir hi-vis pilinin sisteme kattığı lb; ilk pil reolojiyi bozmaz, fazlası bozar
+const HV=1000;
 const props=m=>{const V=vol(m),mw=(m.o*7+m.w*9.8+m.lgs*21.7+m.bar*35)/V,owr=m.o/(m.o+m.w),wf=m.w/V,sf=m.lgs/V,bf=m.bar/V,P=m.p/V,S=m.s/V,L=m.l/V,G=m.g/V,C=m.c/V;
  const act=.35+.65*Math.min(1,L/3),fP=1-Math.exp(-2.2*P*act/(3+18*wf)),fS=1-Math.exp(-2.2*S/(1.5+8*wf+sf*25+bf*14));
  const es=Math.min(2000,1500*Math.pow(lim((owr-.4)/.6,0,1),1.2)*(.12+.53*fP+.35*fS)*(.55+.45*m.mix));
- const yp=lim(3+G*2.2+sf*90+bf*35+wf*25,2,60);
- return{V,mw,owr,P,S,L,G,C,es,yp,sf}};
+ const hv=Math.max(0,(m.v||0)-HV)/V*5,yp=lim(3+G*2.2+sf*90+bf*35+wf*25+hv,2,60);
+ // thick: barit payı çıkınca normalin üstünde kalan reoloji
+ return{V,mw,owr,P,S,L,G,C,es,yp,sf,bf,thick:Math.max(0,yp-bf*35-21)}};
 const mud=(V,mw,owr=.8)=>{const l=.04,base=owr*7+(1-owr)*9.8,b=Math.max(0,(mw-(1-l)*base-l*21.7)/(35-base)),liq=V*(1-l-b);
- return{o:liq*owr,w:liq*(1-owr),lgs:V*l,bar:V*b,p:8*V,s:4*V,l:4*V,g:3*V,c:0,mix:.92}};
-const KEYS=['o','w','lgs','bar','p','s','l','g','c'];
-const scale=(m,V)=>{const k=Math.max(0,V)/vol(m);for(const x of KEYS)m[x]*=k};
-const blend=(a,b)=>{const va=vol(a),vb=vol(b);a.mix=(a.mix*va+b.mix*vb)/(va+vb);for(const x of KEYS)a[x]+=b[x]};
+ return{o:liq*owr,w:liq*(1-owr),lgs:V*l,bar:V*b,p:8*V,s:4*V,l:4*V,g:3*V,c:0,v:0,mix:.92}};
+const KEYS=['o','w','lgs','bar','p','s','l','g','c','v'];
+const scale=(m,V)=>{const k=Math.max(0,V)/vol(m);for(const x of KEYS)m[x]=(m[x]||0)*k};
+const blend=(a,b)=>{const va=vol(a),vb=vol(b);a.mix=(a.mix*va+b.mix*vb)/(va+vb);for(const x of KEYS)a[x]=(a[x]||0)+(b[x]||0)};
 const cap=d=>d*d/313.8; // bbl/m
 const TON=2204.6/1470; // 1 ton barit, bbl
 const FLOW={17.5:[700,900,1100],12.25:[550,700,850],8.5:[350,450,550]};
 const FN=['Düşük','Normal','Yüksek'];
-const STUCK={pack:'Kuyu kesintiyle paketlendi',diff:'Diferansiyel sıkışma: dizi filtre kekine yapıştı',mech:'Mekanik sıkışma: dar kesit / anahtar yuvası'};
+const STUCK={pack:'PACK-OFF: kesinti dizinin etrafını tıkadı, dönüş kesildi, SPP fırladı',diff:'Diferansiyel sıkışma: dizi filtre kekine yapıştı',mech:'Mekanik sıkışma: dar kesit / anahtar yuvası'};
 // müteahhit filosu: cap = güvenli çalışma derinliği (m), v = ilerleme çarpanı, k = kira çarpanı
-const RIGS=[{n:'Kule 1',td:false,st:2,hp:750,cap:2000,v:.85,k:.72},{n:'Kule 2',td:false,st:3,hp:1000,cap:3000,v:.92,k:.88},{n:'Kule 3',td:true,st:2,hp:1000,cap:2600,v:1,k:1},{n:'Kule 4',td:true,st:3,hp:1500,cap:3800,v:1.08,k:1.2},{n:'Kule 5',td:true,st:3,hp:2000,cap:5500,v:1.15,k:1.5}];
+const RIGS=[{n:'Kule 1',td:false,st:2,hp:750,psi:2800,cap:2000,v:.85,k:.72},{n:'Kule 2',td:false,st:3,hp:1000,psi:3200,cap:3000,v:.92,k:.88},{n:'Kule 3',td:true,st:2,hp:1000,psi:3500,cap:2600,v:1,k:1},{n:'Kule 4',td:true,st:3,hp:1500,psi:4200,cap:3800,v:1.08,k:1.2},{n:'Kule 5',td:true,st:3,hp:2000,psi:5000,cap:5500,v:1.15,k:1.5}];
 const RIGREC=[0,2,3,3,3,4,3],RIGNEED=[1500,2400,3200,3600,3600,4800,3600];
 const rigType=r=>`${r.td?'Top drive':'Kelly'} · ${r.st===3?'stand':'double'}`;
 // sahaya uygunluk: no = derinliğe yetmez, risk = sınırda, ok, rec = önerilen
 const rigFit=(fi,i)=>{const r=RIGS[i];return r.cap<FIELDS[fi].f.at(-1).to?'no':i===RIGREC[fi]?'rec':r.cap<RIGNEED[fi]||(!r.td&&fi>1)?'risk':'ok'};
 const rigRate=(fi,i)=>Math.round(FIELDS[fi].rate*RIGS[i].k/RIGS[RIGREC[fi]].k);
 const rigIdx=s=>s.rig??RIGREC[s.fi],rigOf=s=>RIGS[rigIdx(s)],rateOf=s=>rigRate(s.fi,rigIdx(s));
-const newWell=(fi,ri,rig=RIGREC[fi])=>{const r=programs[fi][0];return{rig,low:0,holes:[],md:0,tgt:newTarget(fi),dir:null,dirB:0,dirDays:0,dev:0,extra:0,asks:0,real:FIELDS[fi].wild?surprise(FIELDS[fi]):null,found:FIELDS[fi].wild?Math.random()<.65:true,m:0,ok:{mw:0,es:0,owr:0},off:0,fi,ri,d:0,t:0,cost:0,parts:{},a:mud(650,(r.mw[0]+r.mw[1])/2,.78),res:null,die:400,brine:120,jobs:[],rop:1,flow:1,drag:0,stuck:null,tries:0,phase:null,cased:0,rate0:0,health:100,trust:70,caving:0,cut:0,gain:0,kick:false,shut:false,gas:false,loss:0,read:null,dirty:false,over:null,ev:{},log:[],fk:-1}};
-const form=s=>{const f=FIELDS[s.fi].f;let i=f.findIndex(x=>s.d<x.to);if(i<0)i=f.length-1;return s.real?{...f[i],...s.real[i]}:f[i]};
+const newWell=(fi,ri,rig=RIGREC[fi])=>{const r=programs[fi][0];return{rig,spud:false,bop:false,npt:0,idle:0,tested:false,dayT:0,shutH:0,kph:0,stk:Object.fromEntries(Object.entries(STK).map(([k,x])=>[k,x.start])),low:0,holes:[],md:0,tgt:newTarget(fi),dir:null,dirB:0,dirDays:0,dev:0,extra:0,asks:0,real:FIELDS[fi].wild?surprise(FIELDS[fi]):null,found:FIELDS[fi].wild?Math.random()<.65:true,m:0,ok:{mw:0,es:0,owr:0},off:0,fi,ri,d:0,t:0,cost:0,parts:{},a:mud(650,(r.mw[0]+r.mw[1])/2,.78),res:mud(300,(r.mw[0]+r.mw[1])/2,.78),die:200,brine:100,jobs:[],rop:1,flow:1,drag:0,stuck:null,tries:0,phase:null,cased:0,rate0:0,health:100,trust:70,caving:0,cut:0,gain:0,kick:false,shut:false,gas:false,loss:0,read:null,dirty:false,over:null,ev:{},log:[],fk:-1}};
+// casing inene kadar kazılan aralığın formasyonu, çapı ve programı geçerli
+const dAt=s=>s.phase==='casing'&&s.d>s.cased?s.d-.01:s.d;
+const form=s=>{const f=FIELDS[s.fi].f;let i=f.findIndex(x=>dAt(s)<x.to);if(i<0)i=f.length-1;return s.real?{...f[i],...s.real[i]}:f[i]};
 // arama kuyusu: tahminden sapan gerçek değerler
 const surprise=(F,rnd=Math.random)=>F.f.map(f=>{const r=(a,b)=>Math.round((a+rnd()*(b-a))*10)/10;
  const pp=Math.min(f.pp+r(-.3,.9),f.fg-1.2),cg=Math.min(f.cg+r(-.3,.6),f.fg-1.2),karst=(f.t==='lime'||f.t==='dolo'||rnd()<.15)&&rnd()<.55;
  return{pp,cg,vug:karst?r(2,10):0,co2:rnd()<.3?1:0}});
-const dia=s=>{const c=FIELDS[s.fi].sec;return(c.find(x=>s.d<x[0])||c[c.length-1])[1]};
-const ecd=(s,run=true)=>{const p=props(s.a);return p.mw+p.yp*.011+(run?[0,.08,.25][s.rop]+[-.1,0,.18][s.flow]+s.cut*.004:0)};
+const dia=s=>{const c=FIELDS[s.fi].sec;return(c.find(x=>dAt(s)<x[0])||c[c.length-1])[1]};
+const ecd=(s,run=true)=>{const p=props(s.a);return p.mw+p.yp*.011+p.thick*.05+(run?[0,.08,.25][s.rop]+[-.1,0,.18][s.flow]+s.cut*.004:0)};
+// SPP (psi) = yüzey + matkap + dizi içi + anülüs. Ağırlık, debi, derinlik ve reolojiyle büyür
+const TFA={17.5:1.2,12.25:.9,8.5:.5};
+const sppOf=(s,p,fl=s.flow,cut=s.cut)=>{const d=dia(s),Q=FLOW[d][fl],ft=(s.md||s.d)*3.281,pv=12+p.sf*150+p.bf*60+p.thick*.9;
+ const bitp=p.mw*Q*Q/(12031*TFA[d]**2),pipe=p.mw**.75*(Q*.0223)**1.75*pv**.25/11070*ft,ann=p.yp*ft/(200*(d-5))*(1+p.thick*.06)*(1+(cut/100)**2*2);
+ return 150+p.mw*Q*Q/35000+bitp+pipe+ann};
+const pumpOn=s=>!!s.spud&&!s.over&&!s.shut&&(!s.phase||s.phase==='casing'||s.phase==='dir');
+const spp=s=>{if(!pumpOn(s))return 0;const x=sppOf(s,props(s.a));return Math.round((s.stuck==='pack'?Math.min(rigOf(s).psi,x*1.35+400):x)/10)*10};
+// aynı derinlik ve debide sağlıklı çamurla beklenen değer
+const sppRef=s=>{const p=props(s.a);return Math.round(sppOf(s,{...p,sf:.045,thick:0,yp:18+p.bf*35},s.flow,0)/10)*10};
+// pompa sınırı: emniyet valfi atar, debi bir kademe iner
+const pumpCheck=s=>{if(!pumpOn(s)||s.stuck||spp(s)<=rigOf(s).psi||!s.flow)return null;const x=spp(s);s.flow--;const t=`SPP ${x.toLocaleString('tr-TR')} psi: pompa sınırı (${rigOf(s).psi.toLocaleString('tr-TR')} psi) aşıldı, emniyet valfi attı. Debi düşürüldü.`;note(s,t,true);return t};
+// reoloji ECD'yi çatlatma sınırının üstüne taşırsa kaçak başlar
+const overECD=s=>openHole(s)&&!s.kick&&!s.stuck&&ecd(s,false)+[-.1,0,.18][s.flow]-form(s).fg;
+const ecdLoss=(s,h)=>{const o=overECD(s);if(!(o>0))return 0;const x=Math.min((6+o*60)*h,Math.max(0,vol(s.a)-MIN));if(x>0)scale(s.a,vol(s.a)-x);s.loss=Math.max(s.loss,6);return x};
 // programdaki MW aralığı: statik ağırlık için
 const windowOf=f=>[Math.round((Math.max(f.pp,f.cg)-.1)*10)/10,Math.round((f.fg-.4)*10)/10];
 // aralık bazlı çamur programı
@@ -145,14 +185,39 @@ const programs=FIELDS.map(F=>{const ends=[...new Set([...F.f.map(x=>x.to),...F.s
   const r={from,to,f,hole:F.sec.find(x=>from<x[0])[1],mw:[lo,Math.round((lo+.6)*10)/10],es:F.es+(to<=1000?-50:to<=2200?0:50),owr:to<=1000?[75,80]:to<=2200?[77,82]:[80,85]};from=to;return r})});
 // arama kuyusunda formasyona 40 m girince program ölçümlere göre revize edilir
 const revise=(s,r)=>{if(!s.real||s.d<r.from+40)return r;const i=FIELDS[s.fi].f.findIndex(x=>r.from<x.to),x=s.real[i],fg=FIELDS[s.fi].f[i].fg,lo=Math.round(Math.min(Math.max(x.pp,x.cg)+.05,fg-1)*10)/10;return{...r,mw:[lo,Math.round((lo+.6)*10)/10],revised:true}};
-const prog=s=>{const P=programs[s.fi];return revise(s,P.find(x=>s.d<x.to)||P[P.length-1])};
+const prog=s=>{const P=programs[s.fi];return revise(s,P.find(x=>dAt(s)<x.to)||P[P.length-1])};
 const bht=s=>Math.round(25+s.d*.03*(FIELDS[s.fi].hot||1));
 const owrTxt=r=>`${r[0]}/${100-r[0]} – ${r[1]}/${100-r[1]}`;
 const progText=r=>`MW ${r.mw[0]} – ${r.mw[1]} ppg, ES en az ${r.es} V, OWR ${owrTxt(r.owr)}`;
 const inSpec=(p,r)=>({mw:p.mw>=r.mw[0]-.05&&p.mw<=r.mw[1]+.05,es:p.es>=r.es,owr:p.owr*100>=r.owr[0]-.5&&p.owr*100<=r.owr[1]+.5});
 const compliance=s=>s.m?Math.round((s.ok.mw+s.ok.es+s.ok.owr)/(3*s.m)*100):100;
 // bütçe (AFE): planlanan güne göre kule kirası + casing ve tamamlama + çamur ve malzeme
-[10,14,19,25,25,38,23].forEach((d,i)=>FIELDS[i].days=d);
+// gerçek zaman: 1 gün 60 sn; PACE: bağlantı, manevra ve ölçüm dahil net ilerlemeye çeviren bölen
+const HSEC=2.5,PACE=[3.7,3.2,3,2.6,2.6,2.2,2.8],OLDDAYS=[10,14,19,25,25,38,23];
+[30,37,47,57,57,75,55].forEach((d,i)=>{const F=FIELDS[i];F.days=d;F.par=Math.round((F.par+(d-OLDDAYS[i])*24*F.rate)*(i?1.07:1.12)/10000)*10000});
+const ropNet=(s,f=form(s))=>f.rop/PACE[s.fi];
+// NPT: üretken olmayan her saat ek maliyet
+const NPTC=2000;
+const passN=(s,h)=>{if(s.over)return;s.npt=(s.npt||0)+h;spend(s,'NPT',h*NPTC);pass(s,h)};
+const isIdle=s=>!!s.spud&&!s.over&&!['casing','dir','perf','prod'].includes(s.phase);
+// kule dururken akan saat: tamamlanan her saat NPT yazılır
+const idle=(s,h)=>{if(isIdle(s)){s.npt=(s.npt||0)+h;s.idle=(s.idle||0)+h;while(s.idle>=1){s.idle-=1;spend(s,'NPT',NPTC)}}pass(s,h);if(s.spud&&!s.phase)ecdLoss(s,h)};
+// kimyasal stokları: u kullanım başına, max saha kapasitesi, pack kamyonet / kamyon / tır
+const STK={bar:{n:'Barit',b:'ton',u:5,start:60,max:150,pack:[5,15,30],c:300},p:{n:'Primary emülgatör',b:'varil',u:1,start:12,max:60,pack:[4,16,40],c:900},s:{n:'Secondary emülgatör',b:'varil',u:1,start:12,max:60,pack:[4,16,40],c:1000},l:{n:'Kireç',b:'çuval',u:20,start:200,max:1000,pack:[60,300,800],c:12},g:{n:'Organofilik kil',b:'çuval',u:20,start:120,max:800,pack:[40,200,600],c:80},c:{n:'LCM',b:'çuval',u:40,start:160,max:1000,pack:[80,320,800],c:45}};
+const VEH=[{n:'Kamyonet',c:250},{n:'Kamyon',c:600},{n:'Tır',c:1200}];
+const buyCost=(k,v)=>STK[k].pack[v]*STK[k].c+VEH[v].c;
+const buy=(s,k,v)=>{const x=STK[k];if(s.over||s.jobs.some(j=>j.k==='c_'+k)||s.stk[k]+x.pack[v]>x.max)return false;spend(s,'Kimyasal ve ekipman',buyCost(k,v));s.jobs.push({k:'c_'+k,left:5,v});return true};
+// tank taşması: çevre kazası, İSG tutanağı, ceza
+const SPILL={c:5000,brine:1000,h:4},fineOf=n=>n==='Brine tankı'?SPILL.brine:SPILL.c,cleanOf=n=>n==='Brine tankı'?1:SPILL.h;
+const spill=(s,name,ex)=>{count(s,'spill');s.spilled={name,ex:Math.round(ex)};s.trust=Math.max(0,s.trust-10);spend(s,'Çevre cezası',fineOf(name));note(s,`ÇEVRE KAZASI: ${name} taştı, ${Math.round(ex)} bbl sahaya döküldü. İSG uzmanı sondajı durdurdu, tutanak tuttu. Ceza $${fineOf(name)/1000}.000, temizlik ${cleanOf(name)} saat.`,true);passN(s,cleanOf(name))};
+const overA=s=>{const x=vol(s.a)-CAP;if(x>0){scale(s.a,CAP);spill(s,'Aktif tank',x)}};
+// spud: bütün tanklar yarıdan fazla dolu olmalı
+const tanksOf=s=>[['Aktif tank',vol(s.a),CAP],['Yedek tank',s.res?vol(s.res):0,CAP],['Dizel tankı',s.die,600],['Brine tankı',s.brine,250]];
+const spud=s=>{const low=tanksOf(s).filter(x=>x[1]<=x[2]/2);if(low.length)return low;s.spud=true;s.t0=s.t;s.tested=!!s.read;s.dayT=dayOf(s.t);note(s,'Companyman spud verdi: bütün tanklar hazır, sondaj başlayabilir.');return[]};
+// BOP: ilk casingden sonra takılabilir
+const BOP={c:5000,h:4};
+const canBop=s=>!s.bop&&s.cased>0&&!s.kick&&!s.over&&s.phase!=='collapsed'&&s.phase!=='perf'&&s.phase!=='prod';
+const setBop=s=>{if(!canBop(s))return false;s.bop=true;spend(s,'BOP',BOP.c);pass(s,BOP.h);note(s,'BOP takıldı ve test edildi. Geliş olursa kuyu kapatılabilir.');return true};
 // YÖNLÜ SONDAJ: s.d düşey derinlik (TVD), s.md ölçülen derinlik (MD)
 // kop: yönün verildiği casing derinliği, off: hedefin kuyubaşına yatay uzaklığı (m), null: arama kuyusu
 [[700,0],[900,450],[2100,350],[2200,0],[2000,500],[3000,0],[1900,null]].forEach(([kop,off],i)=>{FIELDS[i].kop=kop;FIELDS[i].off=off});
@@ -174,8 +239,8 @@ const place=(s,d=s.d)=>{if(!s.dir||d<=FIELDS[s.fi].kop)return{x:0,inc:0};const P
 const deg=r=>Math.round(r*180/Math.PI);
 const estimate=(s,mode)=>{const F=FIELDS[s.fi],P=track(s.fi,mode,s.tgt),TD=TDof(s.fi);let hd=0,hv=0;
  for(let i=1;i<P.length;i++){const f=F.f.find(x=>P[i-1][0]<x.to-1e-6)||F.f.at(-1),dv=P[i][0]-P[i-1][0];hv+=dv/f.rop;hd+=(P[i][2]-P[i-1][2])/(f.rop*(1-.25*Math.sin(P[i][3])*Math.min(1,STEER[f.t])))}
- const c=DIRC[mode],more=P.at(-1)[2]-TD,L=TD-F.kop,h=hd-hv+more/60+L/90+6;
- return{cost:Math.ceil((c.setup+hd*c.svc+h*rateOf(s)+more*70+L*22+60000*more/TD)*1.1/5000)*5000,days:h/24,md:Math.round(P.at(-1)[2]),inc:deg(P.at(-1)[3]),x:Math.round(P.at(-1)[1])}};
+ const c=DIRC[mode],more=P.at(-1)[2]-TD,L=TD-F.kop,h=(hd-hv)*PACE[s.fi]+more/60+L/90+6;
+ return{cost:Math.ceil((c.setup+hd*PACE[s.fi]*c.svc/2+h*rateOf(s)+more*70+L*22+60000*more/TD)*1.1/5000)*5000,days:h/24,md:Math.round(P.at(-1)[2]),inc:deg(P.at(-1)[3]),x:Math.round(P.at(-1)[1])}};
 const planned=s=>FIELDS[s.fi].par+(s.dirB||0);
 const planDays=s=>FIELDS[s.fi].days+(s.dirDays||0);
 const gainOf=(mode,tgt)=>mode==='h'?2.2:mode==='s'?(tgt?1.2:1.35):tgt?.15:1;
@@ -201,55 +266,75 @@ const openHole=s=>s.d>s.cased&&(!s.phase||s.phase==='casing');
 const RESC={pill:{n:'Ağır pill bas, sirküle et',h:8,c:18000,p:.3},wash:{n:'Göçüğü tara (washover)',h:14,c:40000,p:.4},jar:{n:'Jar ile diziyi çek',h:6,c:12000,p:.15}};
 const rescP=(s,k)=>{const p=props(s.a);return Math.min(.85,RESC[k].p+(p.mw>=prog(s).mw[0]-.05?.25:0)+(p.yp>=16?.1:0))};
 const canRescue=s=>s.phase==='collapsed'&&!s.lost&&(s.tried||[]).length<3;
-const rescue=(s,k,rnd=Math.random)=>{if(!canRescue(s)||s.tried.includes(k))return null;const x=RESC[k],pr=rescP(s,k);s.tried.push(k);spend(s,'Problem ve arıza',x.c);pass(s,x.h);
- if(rnd()<pr){s.phase=null;s.health=Math.max(35,s.health-15);s.caving=20;s.cut=s.drag=s.low=0;s.flag={};count(s,'rescued');note(s,`${x.n}: göçük temizlendi, dizi kurtuldu. Kuyu açık.`);return true}
+const rescue=(s,k,rnd=Math.random)=>{if(!canRescue(s)||s.tried.includes(k))return null;const x=RESC[k],pr=rescP(s,k);s.tried.push(k);spend(s,'Problem ve arıza',x.c);passN(s,x.h);
+ if(rnd()<pr){s.phase=s.d>s.cased&&secNow(s)?'casing':null;s.reamAll=false;s.prep=s.phase?{need:true,sh:0,rm:0}:null;s.health=Math.max(35,s.health-15);s.caving=20;s.cut=s.drag=s.low=0;s.flag={};count(s,'rescued');note(s,`${x.n}: göçük temizlendi, dizi kurtuldu. Kuyu açık.`);return true}
  if(s.tried.length>=3)s.lost=true;note(s,`${x.n}: başarısız.${s.lost?' Kurtarma yöntemleri tükendi: sidetrack ya da terk.':''}`,true);return false};
 const collapse=(s,why)=>{s.tried=[];s.lost=false;s.phase='collapsed';s.stuck=null;s.tries=0;s.gas=false;s.loss=0;s.low=0;s.caving=100;count(s,'collapse');s.trust=Math.max(0,s.trust-15);note(s,`KUYU ÇÖKTÜ: ${why} Dizi göçük altında kaldı, önce kurtarmayı dene.`,true)};
 const mdAt=(s,d)=>{if(!s.dir||d<=FIELDS[s.fi].kop)return d;const P=track(s.fi,s.dir,s.tgt);return(P.find(p=>p[0]>=d-1e-6)||P.at(-1))[2]};
 // sidetrack: göçüğün üstünden, en fazla 250 m yukarıdan ve son casing altından yeni kuyu
 const sideFrom=s=>Math.max(s.cased,Math.floor((s.d-250)/10)*10);
 const SIDE={plug:90000,h:40},PNA={c:75000,h:48};
-const sideCost=s=>{const F=FIELDS[s.fi],bha=s.dir?180000:120000,m=mdAt(s,s.d)-mdAt(s,sideFrom(s));return{bha,plug:SIDE.plug,rig:SIDE.h*rateOf(s),redrill:Math.round(m),total:bha+SIDE.plug+SIDE.h*rateOf(s)}};
-const sidetrack=s=>{if(s.phase!=='collapsed')return false;const c=sideCost(s),st=sideFrom(s);spend(s,'Sidetrack',c.bha+c.plug);pass(s,SIDE.h);
- s.holes.push({from:st,to:s.d});s.d=st;s.md=mdAt(s,st);s.phase=null;s.health=70;s.caving=s.cut=s.drag=s.low=0;s.dev=0;s.flag={};s.read=null;
+const sideCost=s=>{const F=FIELDS[s.fi],bha=s.dir?180000:120000,m=mdAt(s,s.d)-mdAt(s,sideFrom(s));return{bha,plug:SIDE.plug,rig:SIDE.h*(rateOf(s)+NPTC),redrill:Math.round(m),total:bha+SIDE.plug+SIDE.h*(rateOf(s)+NPTC)}};
+const sidetrack=s=>{if(s.phase!=='collapsed')return false;const c=sideCost(s),st=sideFrom(s);spend(s,'Sidetrack',c.bha+c.plug);passN(s,SIDE.h);
+ s.holes.push({from:st,to:s.d});s.d=st;s.md=mdAt(s,st);s.phase=null;s.reamAll=false;s.health=70;s.caving=s.cut=s.drag=s.low=0;s.dev=0;s.flag={};s.read=null;
  note(s,`Sidetrack: çimento tapası atıldı, whipstock ile ${Math.round(st)} m’den yeni kuyuya sapıldı. ${c.redrill} m yeniden kazılacak.`);return true};
 const abandon=s=>{if(s.phase!=='collapsed')return false;spend(s,'Terk (P&A)',PNA.c);pass(s,PNA.h);s.phase=null;s.health=0;s.over='abandoned';note(s,'Kuyu çimento tapalarıyla kapatılıp terk edildi.',true);return true};
 // hava: sahaya göre günlük sıra; don gününde hatlar donar, çamur yapımı ve aktarımı durur
-const CLIM=[['acik','yagmur','don','firtina','toz','kar','bulut'],['acik','kar','don','yagmur','firtina','sis','bulut'],['acik','toz','firtina','don','yagmur','kar','bulut'],['bulut','kar','don','firtina','sis','yagmur'],['toz','acik','firtina','don','yagmur','bulut','kar'],['acik','firtina','don','toz','yagmur','kar','bulut'],['kar','don','firtina','bulut','sis','don','yagmur']];
+const CLIM=[['acik','yagmur','don','acik','firtina','bulut','toz','kar','acik','bulut','acik','yagmur'],['acik','kar','bulut','don','acik','yagmur','firtina','sis','acik','bulut','toz'],['acik','toz','firtina','acik','don','yagmur','kar','bulut','acik','yagmur','acik'],['bulut','kar','don','acik','firtina','sis','yagmur','acik','bulut','kar'],['toz','acik','firtina','don','yagmur','bulut','acik','kar','acik','toz'],['acik','firtina','bulut','don','acik','toz','yagmur','kar','acik','bulut','firtina','acik'],['kar','don','acik','firtina','bulut','sis','acik','don','kar','yagmur','bulut','acik']];
 const hourOf=t=>(8+t)%24,dayOf=t=>Math.floor((8+t)/24),wxOf=(s,t)=>{const L=CLIM[s.fi];return L[dayOf(t)%L.length]};
 const THAW={c:7500,h:3,sec:5};
 const frost=s=>{const h=hourOf(s.t),d=dayOf(s.t);if(s.frozen||s.over||s.kick||s.stuck||s.phase||s.frostDay===d||wxOf(s,s.t)!=='don'||(h>=11&&h<17))return;
  s.frozen=true;s.frostDay=d;s.ev.don=(s.ev.don||0)+1;s.alarm='DON: Hatlar dondu! Çamur yapımı, ilave ve aktarım durdu. Hatları açmak için makinisti çağır.';note(s,s.alarm,true)};
-const thaw=s=>{if(!s.frozen||s.over||(s.kick&&!s.shut)||s.jobs.some(j=>j.k==='thaw'))return false;spend(s,'Problem ve arıza',THAW.c);s.jobs.push({k:'thaw',left:THAW.sec});note(s,'Makinist ekibi buhar jeneratörüyle donan hatları açıyor.');return true};
-const pass=(s,h)=>{if(s.over)return;s.t+=h;spend(s,'Kule kirası',h*rateOf(s));frost(s);
+const thaw=s=>{if(!s.frozen||s.over||(s.kick&&s.bop&&!s.shut)||s.jobs.some(j=>j.k==='thaw'))return false;spend(s,'Problem ve arıza',THAW.c);s.jobs.push({k:'thaw',left:THAW.sec});note(s,'Makinist ekibi buhar jeneratörüyle donan hatları açıyor.');return true};
+// spud'a kadar saat ve kira işlemez; yalnız siparişler yazılır
+const pass=(s,h)=>{if(s.over||!s.spud)return;s.t+=h;spend(s,'Kule kirası',h*rateOf(s));frost(s);
  if(openHole(s)&&!s.kick){if(props(s.a).mw<prog(s).mw[0]-.05){const old=s.low||0;s.low=old+h;
   // tek bir uzun işlem uyarı vermeden kuyuyu çökertmesin
   if(s.low>=LOWMAX&&old<LOWWARN)s.low=LOWMAX-.5;
   if(s.low>=LOWMAX)collapse(s,`çamur ağırlığı ${LOWMAX} saat programın altında kaldı.`);
   else if(Math.floor(s.low/LOWWARN)>Math.floor(old/LOWWARN)){s.alarm=`UYARI: Çamur ağırlığı ${s.low.toFixed(1)} saattir programın altında (MW ${props(s.a).mw.toFixed(2)}, istenen en az ${prog(s).mw[0]}). ${(LOWMAX-s.low).toFixed(1)} saat içinde barit ekle, yoksa kuyu çöker!`;note(s,s.alarm,true)}}else s.low=0}
- if(s.kick&&!s.shut){s.gain+=h*30;if(s.gain>60){s.over='blowout';note(s,'Kuyu kontrolden çıktı!',true)}}};
+ // ağırlık düşükken geliş (kick) riski
+ if(s.low>0&&!s.kick&&!s.over&&!s.phase&&!s.stuck&&Math.random()<lim(.015+(prog(s).mw[0]-props(s.a).mw)*.06,0,.12)*Math.min(h,6)){s.kick=true;s.gain=15;count(s,'kick');s.health-=8;s.alarm=kickTxt(s);note(s,s.alarm,true)}
+ else if(s.kick&&!s.shut){const d=killMW(s)-props(s.a).mw,g=d<=0?0:h*(6+d*12);s.gain+=g;s.a.o+=g*.4;s.a.w+=g*.3;if(s.gain>90){s.over='blowout';s.kick=true;note(s,'BLOWOUT! Kuyu kontrolden çıktı, akış kule masasından fışkırıyor.',true)}}
+ else if(s.shut){s.shutH+=h;if(!s.kph)s.health=Math.max(1,s.health-.15*h)}
+ // günde en az bir çamur testi
+ const day=dayOf(s.t);if(s.spud&&day>s.dayT){if(!s.tested&&h<12&&!s.over){s.trust=Math.max(0,s.trust-5);count(s,'notest');note(s,'Companyman: dün hiç çamur testi yapılmadı! Güven 5 puan düştü.',true);s.nag=true}s.dayT=day;s.tested=false}};
+const kickTxt=s=>`KICK! Tank seviyesi yükseliyor, formasyon kuyuya akıyor. ${s.bop?'Kuyuyu BOP ile hemen kapat!':`BOP yok: çamur ağırlığını hemen en az ${killMW(s)} ppg yap!`}`;
 // hazırlık ve siparişler: 1 oyun saati = 10 gerçek saniye
 const wait=(s,sec)=>{let done=false;s.jobs=s.jobs.filter(j=>{if(j.k==='mix'&&s.frozen)return true;j.left=(j.left??10)-sec;if(j.left>0)return true;done=true;
-  if(j.k==='die'){s.die=Math.min(600,s.die+300);note(s,'Dizel tankeri geldi: +300 bbl.')}
-  if(j.k==='brine'){s.brine=Math.min(250,s.brine+100);note(s,'Brine geldi: +100 bbl.')}
-  if(j.k==='thaw'){s.frozen=false;pass(s,THAW.h);note(s,`Hatlar açıldı, çamur sistemi yeniden aktif. ${THAW.h} saat kaybedildi.`)}
-  if(j.k==='mix'){if(s.res)blend(s.res,j.m);else s.res=j.m;note(s,'Yedek çamur hazır. Aktife aktarabilirsin.')}return false});return done};
+  if(j.k==='die'){const x=s.die+300-600;s.die=Math.min(600,s.die+300);note(s,'Dizel tankeri geldi: +300 bbl.');if(x>0)spill(s,'Dizel tankı',x)}
+  if(j.k.startsWith('c_')){const k=j.k.slice(2),x=STK[k];s.stk[k]=Math.min(x.max,s.stk[k]+x.pack[j.v]);note(s,`${VEH[j.v].n} geldi: +${x.pack[j.v]} ${x.b} ${x.n}.`)}
+  if(j.k==='brine'){const x=s.brine+100-250;s.brine=Math.min(250,s.brine+100);note(s,'Brine geldi: +100 bbl.');if(x>0)spill(s,'Brine tankı',x)}
+  if(j.k==='thaw'){s.frozen=false;passN(s,THAW.h);note(s,`Hatlar açıldı, çamur sistemi yeniden aktif. ${THAW.h} saat kaybedildi.`)}
+  if(j.k==='mix'){if(s.res)blend(s.res,j.m);else s.res=j.m;note(s,'Yedek çamur hazır. Aktife aktarabilirsin.');const x=vol(s.res)-CAP;if(x>0){scale(s.res,CAP);spill(s,'Yedek tank',x)}}return false});return done};
 const A={
  bar:{n:'Barit',q:'+5 ton',c:1500,h:.5,f:m=>{m.bar+=5*TON}},
- o:{n:'Dizel',q:'+20 bbl (tanktan)',c:0,h:.25,die:20,f:m=>{m.o+=20}},
+ o:{n:'Dizel',q:'+20 bbl (tanktan)',c:0,h:.25,die:20,f:m=>{m.o+=20;m.v=(m.v||0)*.92}},
  w:{n:'CaCl₂ brine',q:'+10 bbl (tanktan)',c:0,h:.25,brine:10,f:m=>{m.w+=10}},
  p:{n:'Primary emülgatör',q:'+1 varil',c:900,h:.25,f:m=>{m.p+=440}},
  s:{n:'Secondary emülgatör',q:'+1 varil',c:1000,h:.25,f:m=>{m.s+=440}},
  l:{n:'Kireç',q:'+20 çuval',c:240,h:.25,f:m=>{m.l+=1000}},
  g:{n:'Organofilik kil',q:'+20 çuval (reoloji)',c:1600,h:.5,f:m=>{m.g+=1000}},
  c:{n:'LCM (kaçak tıkacı)',q:'+40 çuval',c:1800,h:.5,f:m=>{m.c+=2000}},
- cen:{n:'Santrifüj',q:'İnce katıyı at, 10 bbl kayıp',c:600,h:1,f:m=>{m.lgs*=.65;m.c*=.6;scale(m,vol(m)-10)}},
- sh:{n:'Shear / sirkülasyon',q:'Karıştır, kuyuyu temizle',c:0,h:1,f:m=>{m.mix=1-(1-m.mix)*.25}}};
-const can=(s,k)=>{const a=A[k];return!s.over&&(!s.frozen||k==='sh')&&(!a.die||s.die>=a.die)&&(!a.brine||s.brine>=a.brine)&&(k==='sh'||k==='cen'||vol(s.a)+25<=CAP)};
-const treat=(s,k)=>{const a=A[k];if(!can(s,k))return false;a.f(s.a);if(a.die)s.die-=a.die;if(a.brine)s.brine-=a.brine;
- if(k!=='sh'&&k!=='cen')s.a.mix=Math.max(.4,s.a.mix-(k==='bar'?.08:.05));
+ cen:{n:'Santrifüj',q:'İnce katıyı at, 10 bbl kayıp',c:600,h:1,f:m=>{m.lgs*=.65;m.c*=.6;m.bar*=.985;m.v=(m.v||0)*.7;scale(m,vol(m)-10)}},
+ sh:{n:'Shear / sirkülasyon',q:'Karıştır, kuyuyu temizle',c:0,h:1,f:m=>{m.mix=1-(1-m.mix)*.25}},
+ hv:{n:'Hi-vis pili',q:'Kesintiyi süpür · 20 çuval kil',c:800,h:.5,f:m=>{m.v=(m.v||0)+HV}}};
+const can=(s,k)=>{const a=A[k];return!s.over&&(k!=='hv'||(s.stk.g>=20&&pumpOn(s)&&!s.kick&&!s.stuck))&&(!s.frozen||k==='sh')&&(!a.die||s.die>=a.die)&&(!a.brine||s.brine>=a.brine)&&(!STK[k]||s.stk[k]>=STK[k].u)};
+// casing öncesi kuyu hazırlığı: bölüm sonunda tork, kesinti ya da yıkıntı varsa en az 2 sirkülasyon ve 2 geri tarama
+const PREP=2,prepOf=s=>s.prep??={need:s.cut>10||s.drag>25||s.caving>10,sh:0,rm:0};
+const prepLeft=s=>{if(s.phase!=='casing')return null;const p=prepOf(s);return p.need&&(p.sh<PREP||p.rm<PREP)?{sh:Math.max(0,PREP-p.sh),rm:Math.max(0,PREP-p.rm)}:null};
+const prepName=s=>rigOf(s).td?'geri tarama':'kısa manevra',prepCount=s=>{const p=prepOf(s);return`sirkülasyon ${Math.min(p.sh,PREP)}/${PREP}, ${prepName(s)} ${Math.min(p.rm,PREP)}/${PREP}`};
+// hazırlık tamam ama elekte hâlâ malzeme var: boru oturma riski
+const casingRisk=s=>{const x=Math.max(s.cut,s.caving);return x>10?Math.min(.6,.1+x*.015):0};
+// casing oturursa boru sökülür, kuyu baştan sona taranır, sonra casing yeniden denenir
+const SEAT={c:20000,h:12},reamAllH=s=>Math.ceil((4+(s.md||s.d)/200)*(rigOf(s).td?1:1.4));
+const reamAll=s=>{if(!s.reamAll||s.phase!=='casing'||s.over||s.kick||s.stuck)return false;const h=reamAllH(s);s.reamAll=false;passN(s,h);s.drag=5;s.cut=Math.min(s.cut,5);s.caving=Math.min(s.caving,5);note(s,`Kuyu baştan sona tarandı (${h} saat), dipte sirküle edildi. Casing yeniden denenebilir.`);return true};
+const treat=(s,k)=>{const a=A[k];if(!can(s,k))return false;if(k==='sh'&&s.phase==='casing')prepOf(s).sh++;a.f(s.a);if(a.die)s.die-=a.die;if(a.brine)s.brine-=a.brine;
+ if(k!=='sh'&&k!=='cen'&&k!=='hv')s.a.mix=Math.max(.4,s.a.mix-(k==='bar'?.08:.05));
  if(k==='sh'){const q=[.6,1,1.5][s.flow];s.cut=Math.max(0,s.cut-35*q);s.caving=Math.max(0,s.caving-20*q)}
- if(a.c)spend(s,'Kimyasal ve ekipman',a.c);pass(s,a.h);return true};
+ if(k==='hv'){s.stk.g-=20;s.cut=Math.max(0,s.cut-45*[.7,1,1.2][s.flow]);s.caving=Math.max(0,s.caving-25);s.drag=Math.max(0,s.drag-8);hvNote(s)}
+ if(STK[k])s.stk[k]-=STK[k].u;else if(a.c)spend(s,'Kimyasal ve ekipman',a.c);overA(s);pass(s,a.h);if(overECD(s)>0){if(ecdLoss(s,a.h)&&!s.flag?.hvloss){(s.flag??={}).hvloss=true;note(s,`Kaçak başladı: ECD ${ecd(s).toFixed(2)} ppg, formasyonun çatlatma sınırı ${form(s).fg} ppg. Reoloji çok yüksek.`,true);s.alarm=s.log[0].x}}else{if(s.flag)delete s.flag.hvloss;if(s.loss&&!form(s).vug)s.loss=0}return true};
+const hvNote=s=>{const p=props(s.a);note(s,(s.a.v||0)<=HV*1.05?'Hi-vis pili basıldı: kesinti süpürülüyor.':`Hi-vis pili basıldı, önceki pil hâlâ sistemde: reoloji arttı, SPP ${spp(s).toLocaleString('tr-TR')} psi.`,p.thick>3)};
 // temsilci: her gerekçe [metin, doğru mu]
 const why=(s,k)=>{const p=props(s.a),f=form(s),F=FIELDS[s.fi],w=prog(s).mw,o=prog(s).owr,r=s.read;
  const es=r?r.es:p.es,need=prog(s).es;
@@ -262,94 +347,121 @@ const why=(s,k)=>{const p=props(s.a),f=form(s),F=FIELDS[s.fi],w=prog(s).mw,o=pro
  g:[['YP düşük, kesinti taşınmıyor',p.yp<17||s.cut>25],['ES yükseltmek için',false],['Kuyu basıncını dengelemek için',false]],
  c:[['Kaçak var veya kaçak zonundayız',s.loss>0||f.vug>0],['Yıkıntıyı durdurmak için',false],['OWR düzeltmek için',false]],
  cen:[['İnce katı birikti',p.sf>.05],['MW veya reoloji fazla yüksek',p.mw>w[1]-.2||p.yp>28],['Tank seviyesini artırmak için',false]]})[k]};
-const test=s=>{const p=props(s.a);pass(s,.25);s.read={es:Math.round(p.es*(.985+Math.random()*.03)),owr:p.owr,yp:p.yp,d:s.d,t:s.t};s.dirty=false;note(s,`Çamur testi: ES ${s.read.es} V, OWR ${Math.round(p.owr*100)}/${100-Math.round(p.owr*100)}, YP ${Math.round(p.yp)}, MW ${p.mw.toFixed(1)}.`)};
-const order=(s,k)=>{if(s.jobs.some(j=>j.k===k))return false;const die=k==='die';spend(s,die?'Dizel':'Brine',die?300*140:6000);s.jobs.push({k,left:die?30:20});pass(s,.1);return true};
-const MIXV=150;
-const prepare=s=>{if(s.frozen||s.jobs.some(j=>j.k==='mix')||(s.res&&vol(s.res)>CAP-MIXV))return false;
- const r=prog(s),m=mud(MIXV,lim(props(s.a).mw,r.mw[0],r.mw[1]),(r.owr[0]+r.owr[1])/200);if(s.die<m.o||s.brine<m.w)return false;
- s.die-=m.o;s.brine-=m.w;spend(s,'Kimyasal ve ekipman',3200+m.bar/TON*300);s.jobs.push({k:'mix',left:15,m});pass(s,.1);return true};
-const transfer=s=>{if(s.frozen||!s.res||vol(s.a)+25>CAP)return false;const v=Math.min(100,vol(s.res),CAP-vol(s.a)),part=structuredClone(s.res);scale(part,v);blend(s.a,part);scale(s.res,vol(s.res)-v);if(vol(s.res)<1)s.res=null;pass(s,.25);return true};
-const shutIn=s=>{s.shut=true;pass(s,.5);note(s,'BOP kapatıldı. Kuyu güvende; şimdi ağırlığı yükselt ve kuyuyu öldür.')};
+const test=s=>{const p=props(s.a);pass(s,.25);s.tested=true;s.read={es:Math.round(p.es*(.985+Math.random()*.03)),owr:p.owr,yp:p.yp,d:s.d,t:s.t};s.dirty=false;note(s,`Çamur testi: ES ${s.read.es} V, OWR ${Math.round(p.owr*100)}/${100-Math.round(p.owr*100)}, YP ${Math.round(p.yp)}, MW ${p.mw.toFixed(1)}.`)};
+const order=(s,k)=>{if(s.jobs.some(j=>j.k===k))return false;const die=k==='die';spend(s,die?'Dizel':'Brine',die?300*140:6000);s.jobs.push({k,left:die?30:20});return true};
+const MIXV=250;
+// hazırlık için stoktan düşülecek kimyasal
+const mixNeed=s=>{const r=prog(s),m=mud(MIXV,r.mw[0]+.15,(r.owr[0]+r.owr[1])/200);return{m,o:m.o,w:m.w,bar:m.bar/TON,p:m.p/440,s:m.s/440,l:m.l/50,g:m.g/50}};
+const mixLack=s=>{const n=mixNeed(s),L=[];if(s.die<n.o)L.push('dizel');if(s.brine<n.w)L.push('brine');for(const k in STK)if(n[k]>s.stk[k])L.push(STK[k].n.toLowerCase());return L};
+const prepare=s=>{if(s.frozen||s.over||s.jobs.some(j=>j.k==='mix')||mixLack(s).length)return false;
+ const n=mixNeed(s);s.die-=n.o;s.brine-=n.w;for(const k in STK)if(n[k])s.stk[k]-=n[k];spend(s,'Kimyasal ve ekipman',1500);s.jobs.push({k:'mix',left:15,m:n.m});return true};
+const transfer=s=>{if(s.frozen||!s.res)return false;const v=Math.min(100,vol(s.res)),part=structuredClone(s.res);scale(part,v);blend(s.a,part);scale(s.res,vol(s.res)-v);if(vol(s.res)<1)s.res=null;overA(s);pass(s,.25);if(!(overECD(s)>0)&&s.loss&&!form(s).vug)s.loss=0;return true};
+const shutIn=s=>{if(!s.kick||s.shut||!s.bop)return false;s.shut=true;s.shutH=0;s.kph=0;passN(s,.5);note(s,`BOP kapatıldı, kuyu emniyette. ${pressTxt(s)}`);return true};
 // geri tarama: dar kesiti açar
-const ream=s=>{if(s.over||s.kick||s.stuck||s.phase==='perf'||s.phase==='prod'||s.phase==='collapsed')return false;if(!rigOf(s).td){s.drag*=.35;s.cut=Math.max(0,s.cut-10);pass(s,5);note(s,'Kısa manevra yapıldı: dizi yukarı çekilip indirildi, sürtünme azaldı. Kelly kulede geri tarama yok.');return true}s.drag=0;s.cut=Math.max(0,s.cut-15);pass(s,2);note(s,'Geri tarama yapıldı: tork ve sürtünme normale döndü.');return true};
-const FIX={jar:{n:'Jar ile vur',h:3,c:6000,good:'mech'},circ:{n:'Debiyi artır, sirküle et',h:4,c:3000,good:'pack'},pill:{n:'Dizel spot pill',h:6,c:9000,good:'diff',die:30}};
+const ream=s=>{if(s.over||s.kick||s.stuck||s.phase==='perf'||s.phase==='prod'||s.phase==='collapsed')return false;if(s.phase==='casing')prepOf(s).rm++;if(!rigOf(s).td){s.drag*=.35;s.cut=Math.max(0,s.cut-10);pass(s,5);note(s,'Kısa manevra yapıldı: dizi yukarı çekilip indirildi, sürtünme azaldı. Kelly kulede geri tarama yok.');return true}s.drag=0;s.cut=Math.max(0,s.cut-15);pass(s,2);note(s,'Geri tarama yapıldı: tork ve sürtünme normale döndü.');return true};
+const FIX={jar:{n:'Jar ile vur',h:3,c:6000,good:'mech'},circ:{n:'Debiyi artır, sirküle et',h:4,c:3000,good:'pack'},pill:{n:'Dizel spot pill',h:6,c:9000,good:'diff',die:30},hv:{n:'Hi-vis pili',h:3,c:2500,good:'pack',g:20}};
 const freeUp=s=>{s.stuck=null;s.tries=0;s.drag=20;s.cut=Math.min(s.cut,25);s.caving=Math.min(s.caving,25)};
-const fix=(s,k,rnd=Math.random)=>{const x=FIX[k];if(!s.stuck||s.over||(x.die&&s.die<x.die))return false;
+const fix=(s,k,rnd=Math.random)=>{const x=FIX[k];if(!s.stuck||s.over||(x.die&&s.die<x.die)||(x.g&&s.stk.g<x.g))return false;if(x.g){s.stk.g-=x.g;s.a.v=(s.a.v||0)+HV}
  if(x.die){s.die-=x.die;s.a.o+=x.die*.3}if(k==='circ')s.flow=2;
  const good=x.good===s.stuck,over=props(s.a).mw-form(s).pp,pr=good?(s.stuck==='diff'&&over>1.8?.45:.8)*(rigOf(s).td?1:.8):.12;
- spend(s,'Problem ve arıza',x.c);pass(s,x.h);s.tries++;
+ spend(s,'Problem ve arıza',x.c);passN(s,x.h);s.tries++;
  if(rnd()<pr){note(s,x.n+': dizi kurtuldu.');freeUp(s)}
- else if(s.tries>=4){count(s,'fish');spend(s,'Problem ve arıza',120000);pass(s,36);s.health=Math.max(1,s.health-15);note(s,'Dizi kurtarılamadı: kesilip balık avlandı, yan kuyu açıldı.',true);freeUp(s)}
+ else if(s.tries>=4){count(s,'fish');spend(s,'Problem ve arıza',120000);passN(s,36);s.health=Math.max(1,s.health-15);note(s,'Dizi kurtarılamadı: kesilip Fishing yapıldı, yan kuyu açıldı.',true);freeUp(s)}
  else note(s,x.n+': sonuç yok, dizi hâlâ sıkışık.',true);return true};
-const killMW=s=>Math.round((form(s).pp+.15)*10)/10;
-const kill=s=>{if(!s.shut||props(s.a).mw<killMW(s)-.001)return false;s.kick=s.shut=s.gas=false;s.gain=0;spend(s,'Problem ve arıza',8000);pass(s,6);note(s,'Kuyu öldürüldü. Sondaja devam edebilirsin.');return true};
-// 10 m ilerle. Dönüş: durdurması gereken olay metni ya da null
-const step=(s,rnd=Math.random)=>{if(s.over||s.kick||s.stuck||s.phase)return null;const F=FIELDS[s.fi];
+const killMW=s=>Math.round(Math.max(form(s).pp+.15,prog(s).mw[0])*10)/10;
+// SIDPP ve öldürme ağırlığı: KMW = MW + SIDPP / (0,052 x TVD ft)
+const sidpp=s=>Math.max(0,Math.round(.052*s.d*3.281*(killMW(s)-props(s.a).mw)/10)*10);
+const pressTxt=s=>`SIDPP ${sidpp(s)} psi, SICP ${sidpp(s)+Math.round(s.gain*3/10)*10} psi, öldürme ağırlığı ${killMW(s)} ppg.`;
+const KILL={d1:{n:'Driller’s 1. tur',d:'Gelişi mevcut çamurla dışarı at',h:4,c:4000,w:false},d2:{n:'Driller’s 2. tur',d:'Öldürme çamurunu bas',h:3,c:4000,w:true},ww:{n:'Wait & Weight',d:'Tek turda ağır çamurla öldür',h:5,c:6000,w:true},bull:{n:'Bullheading',d:'Gelişi formasyona geri bas, kuyu yıpranır',h:2,c:6000,w:true},dyn:{n:'Kuyuyu sustur',d:'BOP yok: ağır çamuru yüksek debiyle bas',h:6,c:8000,w:true}};
+const killSet=s=>!s.kick||s.over?[]:!s.shut?(s.bop?[]:['dyn']):s.kph?['d2']:['d1','ww','bull'];
+const canKill=(s,k)=>killSet(s).includes(k)&&(!KILL[k].w||props(s.a).mw>=killMW(s)-.001);
+const kill=(s,k=s.kph?'d2':s.shut?'ww':'dyn',rnd=Math.random)=>{if(!canKill(s,k))return false;const x=KILL[k];spend(s,'Kuyu kontrolü',x.c);
+ if(k==='d1'){s.kph=1;s.gain=0;passN(s,x.h);note(s,`Driller’s 1. tur tamam: geliş dışarı atıldı. Şimdi ağırlığı ${killMW(s)} ppg yap, 2. turu bas.`);return true}
+ if(k==='ww'&&rnd()<.1){passN(s,x.h);note(s,'Wait & Weight: dönüşte hâlâ gaz var, tur tekrarlanmalı.',true);return true}
+ if(k==='bull'){s.health=Math.max(1,s.health-12);scale(s.a,Math.max(MIN,vol(s.a)-60))}
+ s.kick=s.shut=s.gas=false;s.gain=0;s.kph=0;s.low=0;passN(s,x.h);note(s,`${x.n}: kuyu kontrol altında, basınçlar sıfır. Sondaja devam edebilirsin.`);return true};
+// hrs verilirse o kadar saat, verilmezse 10 m ilerle. Dönüş: durdurması gereken olay metni ya da null
+const step=(s,rnd=Math.random,hrs=0)=>{if(s.over||s.kick||s.stuck||s.phase||!s.spud)return null;s.idle=0;const F=FIELDS[s.fi];
  if(vol(s.a)<=MIN){count(s,'air');return'Aktif tank 300 bbl altında: pompa hava yapar! Tanka çamur, dizel veya brine ekle.'}
- const f=form(s),dd=dia(s),next=Math.min(f.to,F.sec.find(x=>s.d<x[0])?.[0]??f.to),inc=place(s).inc,sn=Math.sin(inc),co=Math.max(.08,Math.cos(inc)),dv=Math.min(10*co,next-s.d),dm=dv/co,tough=s.dir?STEER[f.t]:0;
- const rg=rigOf(s),strain=s.d>rg.cap*.85,h=dm/(f.rop*rg.v*(strain?.8:1)*[.65,1,1.4][s.rop]*(1-.25*sn*Math.min(1,tough)));let stop=null;if(s.dir)spend(s,'Yönlü sondaj',h*DIRC[s.dir].svc);
+ const f=form(s),dd=dia(s),next=Math.min(f.to,F.sec.find(x=>s.d<x[0])?.[0]??f.to),inc=place(s).inc,sn=Math.sin(inc),co=Math.max(.08,Math.cos(inc)),tough=s.dir?STEER[f.t]:0;
+ const rg=rigOf(s),strain=s.d>rg.cap*.85,p0=props(s.a),R0=prog(s),weakES=p0.es<250,heavy=p0.mw>R0.mw[1]+.05;
+ const speed=ropNet(s,f)*rg.v*(strain?.8:1)*(weakES?.55:1)*(heavy?.85:1)*[.65,1,1.4][s.rop]*(1-.25*sn*Math.min(1,tough));
+ const dv=Math.min((hrs?speed*hrs:10)*co,next-s.d),dm=dv/co,q=dm/10,h=dm/speed,hc=h/PACE[s.fi];let stop=null;if(s.dir)spend(s,'Yönlü sondaj',h*DIRC[s.dir].svc/2);
  const stopOn=(k,t)=>{if(!s.flag?.[k]){(s.flag??={})[k]=true;stop=t;note(s,t,true)}},clear=k=>{if(s.flag)delete s.flag[k]};
- pass(s,h);if(s.over)return null;if(s.phase)return s.log[0].x;
+ pass(s,h);if(s.over)return null;if(s.phase||s.kick)return s.log[0].x;
  const before=props(s.a),E=ecd(s);
  // hacim, kesinti, sıcaklık
  let used=cap(dd)*dm*(s.flow===2&&f.rop>=18?1.7:1.45),loss=0;
  if(f.vug)loss+=f.vug*dm/10*Math.max(0,1-before.C/5);
  if(E>f.fg)loss+=(E-f.fg)*90*dm/10*Math.max(.15,1-before.C/7);
- s.loss=loss;used+=loss;s.a.lgs+=cap(dd)*dm*[.03,.045,.08][s.rop];s.a.c*=.9;scale(s.a,before.V-used);
- const heat=Math.max(0,(s.d/1000)-.8)*h*.006*(F.hot||1);s.a.p*=1-heat-.003;s.a.s*=1-heat-.003;s.a.g*=1-heat;s.a.l*=1-(f.co2?.012:.002)*h;s.a.mix=1-(1-s.a.mix)*Math.pow(.85,h);
+ s.loss=loss/q;used+=loss;s.a.lgs+=cap(dd)*dm*[.03,.045,.08][s.rop];s.a.c*=Math.pow(.9,q);s.a.v=(s.a.v||0)*Math.pow(.985,q);scale(s.a,before.V-used);
+ const heat=Math.max(0,(s.d/1000)-.8)*hc*.006*(F.hot||1);s.a.p*=1-heat-.003*q;s.a.s*=1-heat-.003*q;s.a.g*=1-heat;s.a.l*=1-(f.co2?.012:.002)*hc;s.a.mix=1-(1-s.a.mix)*Math.pow(.85,hc);
  // hız senaryosu: hızlıda taze kesinti emülgatör ve kireç tüketir; yavaşta sıcaklık ve barit çökmesi
  if(s.rop===2){const k=dm/10;s.a.s*=1-.006*k;s.a.p*=1-.003*k;s.a.l*=1-.004*k;s.a.lgs+=cap(dd)*dm*.025}
- if(s.rop===0){s.a.bar*=1-.0035*h;s.a.p*=1-.002*h;s.a.s*=1-.002*h;s.a.mix=Math.max(.5,s.a.mix-.012*h)}
+ if(s.rop===0){s.a.bar*=1-.0035*hc;s.a.p*=1-.002*hc;s.a.s*=1-.002*hc;s.a.mix=Math.max(.5,s.a.mix-.012*hc)}
  const p=props(s.a);
  if(p.sf>.075)stopOn('lgs',(s.rop===2?'Hızlı ilerleme: ':'')+'ince katı birikti, ES düşüp reoloji yükseliyor. Santrifüj çalıştır.');else if(p.sf<.065)clear('lgs');
  // program uyumu
  const R=prog(s),in_=inSpec(p,R);s.m+=dm;for(const x in in_)if(in_[x])s.ok[x]+=dm;
  if(in_.mw&&in_.owr)clear('spec');else{s.off+=dm;if(s.off>=100){s.off=0;s.trust=Math.max(0,s.trust-Math.round(REPS[s.ri].p*5))}
   stopOn('spec',`Program dışı: ${[in_.mw?'':'MW',in_.owr?'':'OWR'].filter(Boolean).join(' ve ')}. İstenen: ${progText(R)}.${p.mw<R.mw[0]?` Ağırlık ${LOWMAX} saat içinde düzelmezse kuyu çöker!`:''}`)}
- if(loss>4){count(s,'loss');s.health-=Math.min(1.2,loss/25);stopOn('loss',`Çamur kaçağı: 10 metrede ${Math.round(loss)} bbl. LCM ekle ya da ağırlığı/reolojiyi düşür.`)}else clear('loss');
+ if(s.loss>4){s.ev.loss=(s.ev.loss||0)+q;s.health-=Math.min(1.2,s.loss/25)*q;stopOn('loss',`Çamur kaçağı: 10 metrede ${Math.round(s.loss)} bbl. Sondaj sürerken LCM ekle ya da ağırlığı/reolojiyi düşür.`)}else clear('loss');
  // gaz ve kick
- if(E<f.pp){s.gas=true;const g=(f.pp-E)*22*dm/10+2;s.gain+=g;s.a.w+=g*.25;stopOn('gas','Gaz emaresi: bağlantı gazı yükseldi, tank hacmi artıyor. Ağırlığı artır!');
-  if(s.gain>14){s.kick=true;count(s,'kick');s.health-=12;note(s,'KICK! Formasyon kuyuya giriyor. Hemen kuyuyu kapat.',true);return'KICK! Hemen kuyuyu kapat.'}}
- else{s.gas=E<f.pp+.2;s.gain=Math.max(0,s.gain-3);clear('gas')}
+ if(E<f.pp){s.gas=true;const g=(f.pp-E)*22*q+2*q;s.gain+=g;s.a.o+=g*.4;s.a.w+=g*.25;stopOn('gas','Gaz emaresi: bağlantı gazı yükseldi, tank hacmi artıyor. Ağırlığı artır!');
+  if(s.gain>14){s.kick=true;count(s,'kick');s.health-=12;note(s,kickTxt(s),true);return kickTxt(s)}}
+ else{s.gas=E<f.pp+.2;s.gain=Math.max(0,s.gain-3*q);clear('gas')}
  // yıkıntı
  const weak=Math.max(0,f.cg-E),wet=(f.t==='shale'||f.t==='clay'||f.t==='csand'||f.t==='marl')?Math.max(0,(F.es-p.es)/F.es):0;
- if(weak>0||wet>0){s.caving=Math.min(100,s.caving+(weak*22+wet*30)*dm/10);s.health-=(weak*1.6+wet*3)*dm/10;s.a.lgs+=(weak+wet)*.8;
+ if(weak>0||wet>0){s.caving=Math.min(100,s.caving+(weak*22+wet*30)*dm/10);s.health-=(weak*1.6+wet*3)*dm/10;s.a.lgs+=(weak+wet)*.8*q;
   if(s.caving>25)stopOn('cave',weak>0?'Yıkıntı (caving): elekten iri parçalar geliyor. Ağırlık yetersiz.':'Yıkıntı: ES düşük, şeyl su ile ıslanıyor.')}
  else{s.caving=Math.max(0,s.caving-6*dm/10);if(s.caving<10)clear('cave')}
- if(p.es<R.es){s.health-=.15*dm/10;count(s,'lowes');stopOn('es','ES sınırın altına düştü. Test yap ve emülsiyonu toparla.')}else clear('es');
+ if(p.es<R.es){s.health-=.15*q;s.ev.lowes=(s.ev.lowes||0)+q;stopOn('es','ES sınırın altına düştü. Test yap ve emülsiyonu toparla.')}else clear('es');
+ // program dışı çamurun sonuçları
+ const shaly=f.t==='shale'||f.t==='clay'||f.t==='csand'||f.t==='marl',o100=p.owr*100;let extraDrag=0;
+ if(p.es<250){extraDrag+=5;s.health-=.5*q;s.ev.es250=(s.ev.es250||0)+q;stopOn('es250','ES 250 V altında: emülsiyon bozuluyor. Kuyu daralıyor, dizi yapışıyor, ilerleme yavaşladı!')}else if(p.es>300)clear('es250');
+ if(o100<R.owr[0]-2){extraDrag+=shaly?2:.5;if(shaly)s.caving=Math.min(100,s.caving+3*q);stopOn('owrlo','OWR düşük: serbest su şeyli şişiriyor, tork ve yıkıntı artıyor. Dizel ekle.')}else clear('owrlo');
+ if(o100>R.owr[1]+2){s.cut=Math.min(100,s.cut+3*q);s.a.bar*=1-.002*q;stopOn('owrhi','OWR yüksek: çamur inceldi, kesinti ve barit çöküyor. Brine ekle.')}else clear('owrhi');
+ if(heavy)stopOn('mwhi','Ağırlık programın üstünde: ilerleme yavaşladı, kaçak ve yapışma riski arttı.');else clear('mwhi');
  // kuyu temizliği
  // temizlik = debi + YP, kesinti üretimi = ilerleme hızı + çap
  const clean=[-3,1,4][s.flow]+(p.yp-16)*.35-[-1,0,2.5][s.rop]-(dd>15?1.5:dd>10?.5:0)-(sn*1.6+Math.sin(2*inc)*.8);
  s.cut=lim(s.cut-clean*1.6*dm/10,0,100);
  if(s.flow===2&&f.rop>=18){s.health-=.08*dm/10}
+ // hızlı ilerleme + düşük debi: kesinti dizinin etrafında toplanır, pack-off yapar
+ const choke=s.rop===2&&s.flow===0;if(choke){s.cut=Math.min(100,s.cut+3*q);if(s.cut>18)stopOn('choke','Pack-off riski: hızlı ilerliyorsun ama debi düşük, kesinti yukarı çıkmıyor. Debiyi artır, sirküle et ya da hi-vis bas.')}else clear('choke');
+ const pc=pumpCheck(s);if(pc)stop=pc;
+ if(props(s.a).thick>6)stopOn('thick',`Reoloji yükseldi, SPP ${spp(s).toLocaleString('tr-TR')} psi (normali ${sppRef(s).toLocaleString('tr-TR')}). ECD çatlatma sınırına yaklaşıyor.`);else if(props(s.a).thick<3)clear('thick');
  if(s.cut>35)stopOn('cut','Kesinti kuyuda birikiyor. Debiyi ya da YP’yi artır, sirkülasyon yap.');else if(s.cut<20)clear('cut');
  // mekanik ve diferansiyel sıkışma
  const tight={shale:2.2,clay:1.6,csand:1,marl:1.4,lime:1.2,dolo:1.8,sand:.5}[f.t];
- s.drag=Math.min(100,s.drag+(tight*(.5+rnd())+s.cut/25+(s.rop===2?1:0)+sn*tough*1.3)*(rg.td?1:1.3)*dm/10);
+ s.drag=Math.min(100,s.drag+(tight*(.5+rnd())+s.cut/25+(s.rop===2?1:0)+sn*tough*1.3+extraDrag)*(rg.td?1:1.3)*dm/10);
  if(s.drag>65)stopOn('drag','Tork ve sürtünme yükseliyor: kuyu daralıyor. '+(rg.td?'Geri tarama yap.':'Kısa manevra yap.'));else if(s.drag<40)clear('drag');
  if(s.dir){s.dev=Math.min(100,s.dev+tough*(.4+rnd())*(s.rop===2?2:1.4)*dm/10);
   if(s.dev>40)stopOn('dev',`Kuyu planlanan hattan sapıyor (${f.n}). Yönü düzelt, yoksa hedefi ıskalarsın.`);else clear('dev')}
- if(strain){stopOn('strain',`${rg.n} kapasite sınırında (${rg.cap} m): ilerleme yavaşladı, vinç arızası olabilir.`);if(rnd()<.05*dm/10){count(s,'rig');spend(s,'Problem ve arıza',15000);pass(s,4);stop='KULE ARIZASI: Vinç yükü kaldıramadı. Tamir 4 saat sürdü.';note(s,stop,true);if(s.over)return null;if(s.phase)return s.log[0].x}}
+ if(strain){stopOn('strain',`${rg.n} kapasite sınırında (${rg.cap} m): ilerleme yavaşladı, vinç arızası olabilir.`);if(rnd()<.05*dm/10){count(s,'rig');spend(s,'Problem ve arıza',15000);passN(s,4);stop='KULE ARIZASI: Vinç yükü kaldıramadı. Tamir 4 saat sürdü.';note(s,stop,true);if(s.over)return null;if(s.phase)return s.log[0].x}}
  const over=props(s.a).mw-f.pp,diff=(f.t==='sand'||f.t==='csand'||f.t==='lime'||f.t==='dolo')&&over>1.7&&rnd()<(over-1.7)*.04*dm/10;
- const kind=s.cut>=80||s.caving>=80?'pack':s.drag>=100?'mech':diff?'diff':null;
+ const kind=s.cut>=80||s.caving>=80||(choke&&s.cut>38&&(s.cut>=60||rnd()<(s.cut-38)*.012*q))?'pack':s.drag>=100?'mech':diff||(p.es<250&&rnd()<.03*q)?'diff':null;
  if(kind){count(s,'stuck');s.stuck=kind;s.health-=6;stop=STUCK[kind]+'. Kurtarma yöntemini seç.';note(s,stop,true)}
  s.d=next-s.d-dv<1e-6?next:s.d+dv;s.md+=dm;
  if(s.health<=0){s.health=0;collapse(s,'kuyu cidarı dayanamadı.');return s.log[0].x}
  const sec=F.sec.findIndex(x=>x[0]===s.d);
- if(sec>=0){s.phase='casing';stop=`${s.d} m: ${inch(F.sec[sec][1])} bölüm bitti. Kuyuyu temizle ve ${CSG[F.sec[sec][1]]} casing indir.`;note(s,stop)}
+ if(sec>=0){s.phase='casing';s.prep=null;stop=`${s.d} m: ${inch(F.sec[sec][1])} bölüm bitti. `+(prepOf(s).need?`Kuyuda ${[s.drag>25&&'tork/sürtünme',s.cut>10&&'kesinti',s.caving>10&&'yıkıntı'].filter(Boolean).join(', ')} var: casing öncesi en az ${PREP} sirkülasyon ve ${PREP} ${prepName(s)} yap.`:`Kuyu temiz, ${CSG[F.sec[sec][1]]} casing indirilebilir.`);note(s,stop)}
  else if(!s.stuck&&s.real&&!R.revised&&prog(s).revised){const N=prog(s);stop=`Kuyu verisi geldi, program revize edildi: ${progText(N)}.`;note(s,stop)}
  else if(!s.stuck&&s.d>=R.to){const n=form(s);s.flag={};stop=`Yeni formasyon: ${n.n}. Program: ${progText(prog(s))}.`;note(s,stop+` Buraya kadar maliyet $${Math.round(s.cost).toLocaleString('tr-TR')}.`)}
  return stop};
 // kuyu tamamlama
 const secNow=s=>FIELDS[s.fi].sec.find(x=>x[0]===s.d);
-const runCasing=s=>{if(s.phase!=='casing'||s.kick||s.stuck)return'Şu an casing indirilemez.';
+const runCasing=(s,rnd=Math.random)=>{if(s.phase!=='casing'||s.kick||s.stuck)return'Şu an casing indirilemez.';
+ if(s.reamAll)return'Boru söküldü: casingden önce kuyu baştan sona taranmalı.';
+ if(prepLeft(s))return`Kuyu casinge hazır değil: ${prepCount(s)}.`;
  if(s.cut>25)return'Kuyuda kesinti var, boru oturur. Önce sirkülasyonla temizle.';
  if(s.drag>50)return'Sürtünme yüksek, boru takılır. Önce '+(rigOf(s).td?'geri tarama':'kısa manevra')+' yap.';
- const d=secNow(s)[1],last=s.d>=FIELDS[s.fi].f.at(-1).to;spend(s,'Muhafaza borusu ve çimento',d*6000*Math.max(1,(s.md||s.d)/s.d));s.cased=s.d;pass(s,last?24:20);s.flag={};s.drag=s.cut=s.caving=0;s.gas=false;s.gain=0;s.loss=0;
+ if(rnd()<casingRisk(s)){count(s,'csgstuck');s.reamAll=true;spend(s,'Problem ve arıza',SEAT.c);s.npt=(s.npt||0)+SEAT.h;pass(s,SEAT.h);s.health=Math.max(1,s.health-5);const t=`Casing yarı yolda oturdu: kuyuda kalan malzeme boruyu durdurdu. Boru söküldü, ${SEAT.h} saat ve $20.000 gitti. Şimdi kuyuyu baştan sona tara.`;note(s,t,true);return t}
+ const d=secNow(s)[1],last=s.d>=FIELDS[s.fi].f.at(-1).to;spend(s,'Muhafaza borusu ve çimento',d*6000*Math.max(1,(s.md||s.d)/s.d));s.cased=s.d;pass(s,last?52:48);s.flag={};s.drag=s.cut=s.caving=0;s.prep=null;s.reamAll=false;s.gas=false;s.gain=0;s.loss=0;
  s.phase=last?'perf':s.d===FIELDS[s.fi].kop?'dir':null;const nx=FIELDS[s.fi].sec.find(x=>x[0]>s.d);
  note(s,last?CSG[d]+' üretim casing’i indirildi ve çimentolandı. Sırada perforasyon.':`${CSG[d]} casing indirildi ve çimentolandı. Yeni çap ${inch(nx[1])}. Yeni program: ${progText(prog(s))}.`);return null};
-const perforate=s=>{if(s.phase!=='perf')return false;spend(s,'Perforasyon',60000);pass(s,12);s.phase='prod';note(s,'Üretim zonu perfore edildi: petrol kuyuya giriyor.');return true};
-const produce=s=>{if(s.phase!=='prod')return false;spend(s,'Üretime alma',45000);pass(s,24);s.rate0=s.found?Math.round((150+s.health*7)*(s.real?1.6:1)*gainOf(s.dir,s.tgt)*devGain(s)):0;s.phase=null;s.over='td';note(s,s.found?`Kuyu üretime alındı: ${s.rate0} bbl/gün petrol.${missed(s)?' Dik kuyu yana kaçık hedefi ıskaladı, üretim düşük.':''}`:'Test sonucu: KURU KUYU. Üretilebilir petrol yok; kuyu kapatıldı.');return true};
+const perforate=s=>{if(s.phase!=='perf')return false;spend(s,'Perforasyon',60000);pass(s,24);s.phase='prod';note(s,'Üretim zonu perfore edildi: petrol kuyuya giriyor.');return true};
+const produce=s=>{if(s.phase!=='prod')return false;spend(s,'Üretime alma',45000);pass(s,48);s.rate0=s.found?Math.round((150+s.health*7)*(s.real?1.6:1)*gainOf(s.dir,s.tgt)*devGain(s)):0;s.phase=null;s.over='td';note(s,s.found?`Kuyu üretime alındı: ${s.rate0} bbl/gün petrol.${missed(s)?' Dik kuyu yana kaçık hedefi ıskaladı, üretim düşük.':''}`:'Test sonucu: KURU KUYU. Üretilebilir petrol yok; kuyu kapatıldı.');return true};
 const pass_end=(s,h)=>{s.t+=h;spend(s,'Kule kirası',h*rateOf(s))};
 const CSG={17.5:'13⅜"',12.25:'9⅝"',8.5:'7"'};
 const inch=d=>({17.5:'17½"',12.25:'12¼"',8.5:'8½"'})[d];
@@ -455,7 +567,16 @@ const cabins={
   win(18,-34,32,20);bed(24,-17);bed(38-5,-17);box(58,-35,20,29,'#1f7a5a',2);box(62,-31,12,9,'#ffe9a3',1);dot(74,-17,1.6,'#ffd45e');win(86,-34,30,20);box(92,-24,16,9,'#22313c',1);
   box(54,-6,28,3,'#d3122a');for(const x of[52,84]){line([[x,-6],[x,-14]],INK,1.5);dot(x,-16,3,'#ffd45e')}
   for(const x of[5,14])flower(x,-6,'#ff5a7a');dish(116,-60);klima(124,-20);dfe(68,-54,0,'#ffd45e',INK,16)}};
-const CABIN=[()=>cabins.normal('#f08a1c','#c0651a'),cabins.worn,cabins.nice,cabins.bad,()=>cabins.normal('#3f7fc0','#2a5a90'),cabins.hot,cabins.best];
+// şirket arabası: beyaz çift kabin pikap, burnu solda (58 x 31 birim)
+const pickup=()=>{g.fillStyle='#0003';g.beginPath();g.ellipse(29,0,30,2.6,0,0,7);g.fill();
+ poly([[2,-7],[2,-15],[5,-17],[16,-19],[22,-29],[40,-29],[43,-18],[57,-18],[57,-7]],'#fbfbf8',INK);
+ poly([[18.5,-19],[23.5,-27],[29.5,-27],[29.5,-19]],'#9fd0e6',INK);poly([[32,-19],[32,-27],[38.5,-27],[40.5,-19]],'#9fd0e6',INK);line([[22,-20],[25.5,-26]],'#fff',1.4);
+ rect(3,-11,53.5,2.6,'#e8641b');line([[30.8,-19],[30.8,-7.5]],INK,1);line([[43,-18],[43,-7.5]],INK,1);line([[43,-21],[56,-21],[56,-18]],INK,1.5);
+ rect(26.5,-16.5,3,1.2,INK);rect(38,-16.5,3,1.2,INK);box(2,-15.5,3.4,3.4,'#ffe27a',0);rect(55,-15.5,1.8,4,'#d3122a');box(0,-8.5,6,3,'#4c555b',1);box(54,-8.5,5,3,'#4c555b',1);
+ box(29,-31.5,5,2.6,'#ff9c1c',1);g.font='700 7px "Barlow Condensed",sans-serif';g.textAlign='center';g.fillStyle='#005c78';g.fillText('DFE',36.8,-12);
+ for(const x of[13,47]){dot(x,-5,6,INK);dot(x,-5,2.9,'#c9d0d4');dot(x,-5,1,INK)}for(const[x,y]of[[8,-8],[20,-9],[52,-9]])dot(x,y,1,'#b5774a');
+ GLOW.push([g.getTransform(),1,-16,4,4,'#fff2b0'])};
+const CABIN=[()=>cabins.normal('#f08a1c','#c0651a'),cabins.worn,cabins.nice,cabins.bad,()=>cabins.normal('#3f7fc0','#2a5a90'),()=>{g.save();g.translate(37,0);g.scale(.78,.93);cabins.hot();g.restore();pickup()},cabins.best];
 const HILL=['#d9a94e','#c98e5e','#8fbf5a','#7f9a78','#b9a3c9','#b5734f','#dfeaf5'];
 const camp=(fi,sy,base,cx)=>{const r=cx-40,k=Math.min((r-6)/156,(base-3)/94);g.fillStyle=HILL[fi];g.beginPath();g.moveTo(0,sy);g.lineTo(0,base);g.lineTo(r,base);g.quadraticCurveTo(r+14,base+4,cx-6,sy);g.closePath();g.fill();line([[0,base],[r,base]],'#0003',2);
  g.save();g.translate(Math.max(3,(r-156*k)/2),base);g.scale(k,k);CABIN[fi]();g.restore()};
@@ -509,6 +630,10 @@ const TALK={
  stuck:[[['c',['Takım sıkıştı! Ne yapıyoruz?','Takım sıkıştı! Son metrelerde ne oldu?','Takım sıkıştı! Bunun hesabını kim verecek?']],['f','Önce belirtilere bakalım, sonra yöntem seçelim.']],
   [['c','Jar mı vuralım, sirkülasyon mu?'],['f','Dönüş var mı, tork ne diyor? Ona göre karar.']],
   [['c',['Kule bekliyor, hadi bir yol bulalım.','Her saat kule kirası yazıyor!','Senin çamurun yüzünden oldu bu!']],['f','Tartışmayı bırakalım, diziyi kurtaralım!']]],
+ spud:[[['c','Bütün tanklar yarıyı geçsin, spud vereyim.'],['f','Dizel, brine ve yedek çamuru tamamlıyorum.']],[['c','Kimyasal stokları tamam mı?'],['f','Sahayı kontrol ediyorum, eksikleri sipariş ederim.']]],
+ spill:[[['c','Tank taştı, bütün saha battı!'],['f','Pompaları durdurdum, temizliğe başlıyoruz.']]],
+ blow:[[['c','Blowout! Herkes sahadan uzaklaşsın!'],['f','Kuyu kontrolden çıktı, tahliye edin!']]],
+ nobop:[[['c','Kuyu akıyor ve BOP yok!'],['f','Barit basıyoruz, ağırlığı yükselteceğiz!']],[['c','Tank seviyesi durmadan yükseliyor!'],['f','Öldürme ağırlığına çıkmamız lazım!']]],
  kick:[[['c','Akış var! Kuyu kick yapıyor!'],['f','Kuyuyu hemen kapatalım!']],[['c','Tank seviyesi yükseliyor, çabuk!'],['f','Barit hazır, ekibi topluyorum.']]],
  shut:[[['c','Kuyu kapalı. Basınçlar ne diyor?'],['f','Öldürme ağırlığını hesaplıyorum.']],[['c',['Sakin olalım, hallederiz.','Hesabı bir daha kontrol et.','Yanlış hesapla bir daha uğraşmam!']],['f','Rakamlar elimde, ağır çamuru hazırlıyoruz.']]],
  loss:[[['c','Tank düşüyor, çamur nereye gidiyor?'],['f','Formasyona kaçıyor, önlem alıyorum.']],[['c',['Dizel yetecek mi bize?','Kaçan çamurun maliyeti ne kadar?','Varil varil para kaybediyoruz!']],['f','Kaçağı keselim, sonra hacmi tamamlarız.']]],
@@ -516,14 +641,23 @@ const TALK={
  thaw:[[['c','Usta işe koyuldu, az kaldı.'],['f','Hat açılınca çamura devam ederiz.']]],
  low:[[['c','Çamur ağırlığı programın altında!'],['f','Barit basalım, yoksa kuyu üstümüze gelir.']],[['c',['Vaktimiz var mı?','Kaç saatimiz kaldı?','Bunu nasıl gözden kaçırdın?']],['f','Süre işliyor, hemen müdahale etmeliyiz.']]],
  cav:[[['c','Elekte iri parçalar var, kuyu dökülüyor!'],['f','Cidar yıkılıyor, çamura bakıyorum.']]],
+ pack:[[['c','Dönüş kesildi, SPP fırladı! Ne oluyor?'],['f','Pack-off! Kesinti diziyi sardı. Güçlü sirkülasyon ya da hi-vis açar.']],[['f','Hızlı gidip az debi verince kesinti yukarı çıkamadı.'],['c','Önce dolaşımı geri alın!']]],
+ clean:[[['f','Debi bu hıza yetmiyor, kesinti dipte kalıyor.'],['f','Böyle giderse pack-off olur. Sirkülasyon ya da hi-vis düşünelim.']],[['c','Elekte kesinti azaldı, nereye gidiyor?'],['f','Kuyuda birikiyor. Debiyi artırabilir ya da yavaşlayabiliriz.']]],
+ rheo:[[['c','SPP neden bu kadar yükseldi?'],['f','Reoloji arttı. Debiyi düşürsek SPP iner ama temizlik zayıflar.']],[['f','Yeni çamur verirsek reoloji düşer, ağırlık da iner.'],['f','Dizel de inceltir ama OWR yükselir.']],[['f','Santrifüj ince katıyı alır, biraz barit de gider.'],['c','Karar senin, hangisini yapıyoruz?']]],
+ rloss:[[['c','Kaçak var! Tank seviyesi düşüyor!'],['f','ECD formasyonu çatlattı, çamur çok kalın. Hi-vis basmayı keselim.']],[['f','SPP ve ECD inmeli: debi, yeni çamur, dizel, santrifüj.'],['c','Her birinin bedeli var, iyi seç.']]],
+ prep:[[['f','Kuyu casinge hazır değil, tork ve kesinti var.'],['f','En az 2 sirkülasyon, 2 kez de diziyi çekip tarayalım.']],[['c','Casing ekibi bekliyor, ne zaman ineriz?'],['f','Kuyu temizlenmeden inersek boru yarı yolda oturur.']]],
+ rall:[[['f','Boru söküldü, kuyu bu haliyle casing almaz.'],['f','Baştan sona reaming yapıp casingi yeniden deneyelim.']],[['c','20.000 dolar gitti, bir daha olmasın!'],['f','Kuyuyu baştan sona tarayınca boru rahat iner.']]],
+ doubt:[[['f','Elekte hâlâ malzeme var, kuyu temizliğinden emin değilim.'],['f','Bir tur daha sirkülasyon ya da hi-vis düşünelim.']],[['c','Yeterince temizlemedik mi?'],['f','Şüpheliyim. Boru oturursa 12 saat kaybederiz.']]],
  drag:[[['c','Tork yükseliyor, dizi zor dönüyor.'],['f','Kuyu daralıyor olabilir, diziyi çalıştıralım.']]],
  coll:[[['c',['Kuyu çöktü! Ne yapacağız?','Kuyu çöktü! Kurtarma planın ne?','Kuyu çöktü! Sana kaç kere söyledim!']],['f','Vakit kaybetmeyelim, kurtarmaya geçelim.']],[['c','Dizi göçüğün altında kaldı!'],['f','Ekibi topla, yöntemi seçiyoruz.']]],
  win:[[['c','Hedefteyiz, tebrikler ekip!'],['f','Ellerinize sağlık, çaylar benden.']]],
  end:[[['c','Bu kuyu bizden gitti...'],['f','Çıkan dersleri rapora yazacağım.']]],idle:[null]};
-const moodOf=s=>s.over?(s.over==='td'?'win':'end'):s.phase==='collapsed'?'coll':s.kick?(s.shut?'shut':'kick'):s.stuck?'stuck':s.frozen?(s.jobs.some(j=>j.k==='thaw')?'thaw':'frost'):s.low>0?'low':s.loss>3?'loss':s.caving>25?'cav':s.drag>65?'drag':running?'drill':'idle';
-const ALERT=new Set(['frost','thaw','stuck','kick','shut','loss','low','cav','drag','coll']);
-let crew={m:'',t:0,n:0};const crewReset=()=>{crew={m:'',t:0,n:0}};
-const DOOR=[40,18,68,45,40,33,68],RHAT=['#46b83f','#ffffff','#d3122a'];
+const moodOf=s=>anim?.k==='spill'?'spill':s.over?(s.over==='td'?'win':s.over==='blowout'?'blow':'end'):s.phase==='collapsed'?'coll':s.kick?(s.shut?'shut':s.bop?'kick':'nobop'):s.stuck?(s.stuck==='pack'?'pack':'stuck'):s.frozen?(s.jobs.some(j=>j.k==='thaw')?'thaw':'frost'):s.low>0?'low':s.phase==='casing'&&s.reamAll?'rall':s.phase==='casing'&&prepLeft(s)?'prep':s.phase==='casing'&&casingRisk(s)?'doubt':s.loss>3?(props(s.a).thick>3?'rloss':'loss'):s.caving>25?'cav':s.drag>65?'drag':s.spud&&!s.phase&&props(s.a).thick>3?'rheo':s.cut>30||(running&&s.rop===2&&s.flow===0)?'clean':!s.spud?'spud':running?'drill':'idle';
+const ALERT=new Set(['spill','blow','nobop','frost','thaw','stuck','kick','shut','loss','low','cav','drag','coll','pack','clean','rheo','rloss','prep','doubt','rall']);
+let crew={m:'',t:0,n:0},said=null;const crewReset=()=>{crew={m:'',t:0,n:0};said=null};
+// mühendisin yapılan işlemin sonucunu söylediği tek seferlik söz
+const say=t=>{said={t,end:T+8}};
+const DOOR=[40,18,68,45,40,56,68],RHAT=['#46b83f','#ffffff','#d3122a'];
 // küçük insan figürü: x ayak ortası, taban y=0, d yön, w yürüme fazı (null = duruyor), up kol sallama
 const man=(x,o)=>{const{d=1,w=null,up=0,hat='#ffd23e',coat='#2f6fa8',a=1,cup}=o;if(a<=0)return;g.save();g.globalAlpha=a;g.translate(x,0);g.scale(d,1);
  const l=w===null?1.5:Math.sin(w)*6,b=w===null?0:Math.abs(Math.cos(w))*1.5;g.translate(0,-b);
@@ -553,15 +687,16 @@ const crewDraw=(dt,sy,base,cx,small)=>{const r=cx-40,k=Math.min((r-6)/156,(base-
   man(cX,{d:t>11?-1:1,w:cw&&mvv?T*8:null,cup:!cw,up:speak==='c'?T*4:0,hat,coat:'#f4f4f4',a:t>12.6?(13-t)/.4:Math.min(1,t/.4)});
   man(fX,{d:t>11?1:-1,w:fw&&mvv?T*8:null,up:speak==='f'?T*4:0,hat:'#ffd23e',coat:'#e8641b',a:t<.6?0:t>12.2?(12.6-t)/.4:Math.min(1,(t-.6)/.4)})}
  g.restore();
+ if(said&&T<said.end){if(!(small&&anim&&A[anim.k]&&anim.k!=='hv'))bubble('f',said.t,cx,small,false);return}
  if(pair&&!(small&&anim&&A[anim.k])){const l=hot?(t<4.2?0:1):t>2.5&&t<6.5?0:t>=6.5&&t<10.5?1:-1;if(l>=0){const[w,x]=pair[l];bubble(w,Array.isArray(x)?x[s.ri]:x,cx,small,hot)}}};
 // donan hatlar ve makinist: tamir ilerledikçe buz çözülür
 let tp=0;
-const lines=(dt,sy,lx,ax,aw,rx,th2,small)=>{const j=s.jobs.find(x=>x.k==='thaw'),want=j?1-j.left/THAW.sec:0;tp=!j?0:still.matches?want:Math.min(1,want+.2,Math.max(tp,want)+dt/THAW.sec);
- const y=sy-6,x1=rx+44;line([[lx,y],[lx+80,y]],INK,6);line([[lx,y],[lx+80,y]],'#8b949b',3.4);line([[ax-4,y],[x1,y]],INK,6);line([[ax-4,y],[x1,y]],'#8b949b',3.4);
- for(const x of[lx+18,lx+62,ax+aw*.3,ax+aw*.7,rx+19])box(x-3,y-5,6,10,'#c0392b',1);
+const lines=(dt,sy,lx,ax,aw,rx,th2,small,rw=38)=>{const j=s.jobs.find(x=>x.k==='thaw'),want=j?1-j.left/THAW.sec:0;tp=!j?0:still.matches?want:Math.min(1,want+.2,Math.max(tp,want)+dt/THAW.sec);
+ const y=sy-6,x1=rx+rw+6;line([[lx,y],[lx+80,y]],INK,6);line([[lx,y],[lx+80,y]],'#8b949b',3.4);line([[ax-4,y],[x1,y]],INK,6);line([[ax-4,y],[x1,y]],'#8b949b',3.4);
+ for(const x of[lx+18,lx+62,ax+aw*.3,ax+aw*.7,rx+rw/2])box(x-3,y-5,6,10,'#c0392b',1);
  if(!s.frozen)return;const fx=x1-(x1-ax+4)*tp,ice=(a,b)=>{if(b-a<2)return;line([[a,y],[b,y]],'#eafaff',9);line([[a,y-1],[b,y-1]],'#9fdcf7',4);for(let x=a+3,i=0;x<b-2;x+=7,i++)poly([[x-2.5,y+3],[x+2.5,y+3],[x,y+8+i%3*3]],'#d8f4ff')};
  ice(ax-4,fx);ice(lx,lx+80*(1-tp));
- const tops=[[lx,36,th2*.8],[lx+44,36,th2*.8],[ax,aw,th2],[rx,38,th2*.8]];g.globalAlpha=1-tp*.8;for(const[x,w,h]of tops){line([[x-2,sy-h],[x+w+2,sy-h]],'#fff',4);for(let i=0;i<w-3;i+=8)poly([[x+i,sy-h+1],[x+i+6,sy-h+1],[x+i+3,sy-h+7+i%5*2]],'#e6f8ff')}g.globalAlpha=1;
+ const tops=[[lx,36,th2*.8],[lx+44,36,th2*.8],[ax,aw,th2],[rx,rw,th2*.8]];g.globalAlpha=1-tp*.8;for(const[x,w,h]of tops){line([[x-2,sy-h],[x+w+2,sy-h]],'#fff',4);for(let i=0;i<w-3;i+=8)poly([[x+i,sy-h+1],[x+i+6,sy-h+1],[x+i+3,sy-h+7+i%5*2]],'#e6f8ff')}g.globalAlpha=1;
  const by=sy-th2*.62,tx=!j?ax+aw/2:fx>ax+aw*.5?ax+22:ax+aw-20;g.font='700 12px Barlow,sans-serif';const t=j?`%${Math.round(tp*100)}`:'HATLAR DONDU',w=g.measureText(t).width+12;box(tx-w/2,by-10,w,18,'#fff',5,'#0a7ea8');txt(t,tx,by+3,'#005c78','center',700);
  if(j){// makinist: buhar hortumu, anahtar, alet çantası
   const k=small?.95:1.25,x=Math.max(ax+4,fx+9*k),a=still.matches?0:Math.sin(T*16);
@@ -572,14 +707,81 @@ const lines=(dt,sy,lx,ax,aw,rx,th2,small)=>{const j=s.jobs.find(x=>x.k==='thaw')
 // kule tipi: double direk kısa, stand direk uzun; top drive raylı gövde, kelly dört köşe boru ve döner masa
 const RIGCOL=['#7a5a3c','#6b4d6e','#2f6d72','#1f5a94','#a3231f'];
 const mastH=sy=>(sy-14)*(rigOf(s).st===3?1:.77);
-const hoist=(x,sy,th,hook,rig,turning)=>{const c=RIGCOL[rigIdx(s)];
+const hoist=(x,sy,th,hook,rig,turning,trip)=>{const c=RIGCOL[rigIdx(s)];
  for(let i=0;i<(rig.st===3?5:3);i++)line([[x-27+i*3,sy-9],[x-15+i*1.7,sy-9-(th-9)*.56]],'#aeb8c0',1.6);
  if(rig.td)for(const o of[-6.5,6.5])line([[x+o,sy-th+3],[x+o,sy-14]],'#8b949b',1.6);
  line([[x-2,sy-th],[x-2,hook]],STEEL,1.4);line([[x+2,sy-th],[x+2,hook]],STEEL,1.4);
  if(rig.td){rect(x-2.5,hook+20,5,Math.max(0,sy-9-hook-20),'#cfd4d8');box(x-9,hook-2,18,20,c,2);rect(x-6,hook+1,12,4,'#ffd23e');rect(x-4,hook+18,8,5,'#cfd4d8');if(turning)for(let i=-4;i<5;i+=4)rect(x+((i+rot*5+12)%10)-5,hook+19,1.6,3,INK)}
+ else if(trip){// manevra: kelly kenarda, dizi elevatörle çekilip indirilir
+  box(x+14,sy-9-(th-9)*.5,6,(th-9)*.5,'#c9a24a',0);box(x-7,hook-2,14,9,'#d3122a',1);box(x-5,hook+8,10,5,'#555',1);rect(x-2.5,hook+13,5,Math.max(0,sy-9-hook-13),'#cfd4d8');for(let y=hook+22;y<sy-12;y+=16)rect(x-4,y,8,4,'#8b949b')}
  else{box(x-6,hook-2,12,8,'#d3122a',1);rect(x-3,hook+6,6,5,'#555');box(x-3.5,hook+11,7,Math.max(2,sy-12-hook-11),'#c9a24a',0);if(turning)line([[x+Math.sin(rot*2)*3,hook+12],[x+Math.sin(rot*2)*3,sy-13]],'#7d5f1d',1.4);
   box(x-13,sy-14,26,5,'#3b444b',1);if(turning)for(let i=0;i<3;i++)rect(x-12+((i*9+rot*6)%24),sy-13,3,3,'#ffd23e')}};
+// kimyasal sahası: her kimyasalın yığını stokla büyür, küçülür
+const CHL={bar:'B',p:'P',s:'S',l:'K',g:'O',c:'L'};
+const yard=(x,w,sy,th)=>{if(w<30)return;const n=6,cw=w/n,H2=th*.8;
+ // çatılı hangar: oluklu arka duvar, kemer çatı, tabela, önü açık
+ const wt=sy-H2-13,ar=17,L=x-3,R=x+w+3,mid=x+w/2;rect(L,wt,R-L,sy-wt,'#8d979c');for(let a=L+4;a<R;a+=6)rect(a,wt,1.5,sy-wt,'#7b858a');
+ const gr=g.createLinearGradient(0,wt,0,wt+22);gr.addColorStop(0,'#0007');gr.addColorStop(1,'#0000');g.fillStyle=gr;g.fillRect(L,wt,R-L,22);
+ rect(L,sy-3,R-L,3,'#7b5a3a');for(const a of[L-1,R-3]){rect(a,wt,4,sy-wt,'#c9530f');line([[a,wt],[a,sy]],INK,1)}
+ g.beginPath();g.moveTo(L-4,wt+2);g.quadraticCurveTo(mid,wt-ar*2,R+4,wt+2);g.closePath();g.fillStyle='#e8641b';g.fill();g.save();g.clip();for(let a=L;a<R+4;a+=8)rect(a,wt-ar*2,2,ar*2+2,'#c9530f');g.restore();g.strokeStyle=INK;g.lineWidth=2;g.stroke();
+ g.font='700 10px Barlow,sans-serif';{const q=g.measureText('KİMYASAL').width+8;box(mid-q/2,wt-11,q,12,'#fff',2)}g.textAlign='center';g.fillStyle=INK;g.fillText('KİMYASAL',mid,wt-1.6);
+ Object.keys(STK).forEach((k,i)=>{const X=x+i*cw,q=s.stk[k]/STK[k].max,rows=8,full=q*rows,rh=(H2-8)/rows;
+  for(let r=0;r<Math.ceil(full);r++){const y=sy-3-(r+1)*rh,a=Math.min(1,full-r);if(k==='p'||k==='s'){box(X+1.2,y+rh*(1-a),cw-2.4,rh*a,CHC[k],1);line([[X+1.5,y+rh*.5],[X+cw-1.5,y+rh*.5]],'#0004',1)}else box(X+.8+(r%2)*.8,y+rh*(1-a),cw-2.4,rh*a,CHC[k],k==='bar'?1:2)}
+  if(s.stk[k]<STK[k].u&&Math.sin(T*6)>0)txt('!',X+cw/2,sy-8,'#d3122a','center',700);
+  g.font='700 10px Barlow,sans-serif';g.textAlign='center';g.fillStyle='#fff';g.fillText(CHL[k],X+cw/2,sy-H2+1)});};
+// malzeme araçları: kamyonet, kamyon, tır
+const cargo=(x,y,c,dir,v,full)=>{const L=[16,30,52][v];g.save();g.translate(x,y);g.scale(dir,1);
+ rect(-L/2-2,-8,L+18,3,'#222');box(L/2+2,-21,13,14,['#3f7fc0','#e8641b','#1f7a5a'][v],2);rect(L/2+8,-18,5,6,'#cdeeff');box(-L/2-2,-12,L+2,5,'#8b949b',1);
+ if(full)for(let r=0;r<(v?2:1);r++)for(let i=0;i<Math.floor(L/8);i++)box(-L/2+i*8,-18-r*6,7,6,c,1);
+ for(const a of v===2?[-L/2+5,-L/2+15,L/2-6,L/2+9]:[-L/2+4,L/2+9]){dot(a,-3,4.2,'#111');const r=x*.22*dir;dot(a+Math.cos(r)*2,-3+Math.sin(r)*2,1.2,'#ddd')}g.restore()};
+// geliş: döner masadan taşan akış; blowout: kuleyi aşan fışkırma ve masaya yağan çamur
+const gush=(x,sy,b)=>{const tt=still.matches?1:T,hgt=b?mastH(sy)*(.55+.5*b)+Math.sin(tt*9)*4:8+Math.min(30,s.gain*.35),n=b?90:22,sp=b?46+60*b:14;
+ const pool=b?30+Math.min(90,sp):10+s.gain*.25;g.fillStyle='#2b140a';g.beginPath();g.ellipse(x,sy-9,pool,b?5:3,0,0,7);g.fill();
+ if(b){for(const[w,c]of[[20,'#2b140a'],[12,'#5a2f16'],[5,'#8a5a2e']])line([[x+Math.sin(tt*13)*2,sy-8],[x+Math.sin(tt*11)*3,sy-hgt*.6],[x+Math.sin(tt*9)*5,sy-hgt]],c,w*(.7+.3*b));
+  for(let i=0;i<7;i++){g.globalAlpha=.55;dot(x+Math.sin(tt*3+i*2)*18,sy-hgt+Math.cos(tt*4+i)*8,10+i%3*4,i%2?'#2b140a':'#6b4a35')}g.globalAlpha=1}
+ for(let i=0;i<n;i++){const q=(tt*(b?.9:1.3)+i/n)%1,a=(i*.618%1-.5)*2,X=x+a*sp*q,Y=sy-9-hgt*(4*q*(1-q))*(b?1:.9)*(.6+.4*(i*.382%1));dot(X,Y,b?2+i%3:1.8,i%3?'#3a1b0c':'#7a4a22')}
+ if(b)for(let i=0;i<10;i++)rect(x-38+i*8,sy-9,3,3+((tt*14+i*5)%9),'#2b140a')};
+// taşma: çamur tanktan akar, sahaya yayılır; İSG uzmanı gelir, sondajı durdurur, tutanak tutar
+const spillScene=(a,k,sy,tk,small)=>{if(!tk)return;const[x,w,h]=tk,c={'Dizel tankı':'#d9a21b','Brine tankı':'#4fd0ea'}[a.c.name]||'#6b3413',f=Math.min(1,k*2.2),fl=k<.55;
+ for(const o of[x-2,x+w-3]){rect(o,sy-h,5,h*Math.min(1,k*5),c);if(fl)for(let i=0;i<6;i++){const q=(T*1.5+i/6)%1;dot(o+2+Math.sin(i*3)*5*q,sy-h+h*q,2.4,c)}}rect(x-2,sy-h-3,w+4,4,c);
+ g.fillStyle=c;g.beginPath();g.ellipse(x+w/2,sy+1,(w*.5+10)+f*(small?50:85),3+f*(small?4:6),0,0,7);g.fill();for(let i=0;i<9;i++)dot(x+w/2+Math.sin(i*2.4)*(w*.5+f*(small?55:95)),sy+2+i%3*2,2+f*3,c);
+ const K2=small?.95:1.3,to=x+w/2,from=W+12,X=k<.38?from+(to-from)*k/.38:to,wk=k<.38&&!still.matches;
+ g.save();g.translate(X,sy);g.scale(K2,K2);man(0,{d:-1,w:wk?T*13:null,up:k>.38&&k<.62?1.5:0,hat:'#ffffff',coat:'#39a845'});if(k>.62){box(-15,-24,9,12,'#fff',1);line([[-13,-21+((T*6)%7)],[-9,-21+((T*6)%7)]],INK,1)}
+ if(k>.38&&k<.62){line([[-11,-28],[-11,-36]],INK,2);g.fillStyle='#d3122a';g.beginPath();for(let i=0;i<8;i++){const an=Math.PI/8+i*Math.PI/4;g.lineTo(-11+Math.cos(an)*9,-43+Math.sin(an)*9)}g.closePath();g.fill();g.font='700 7px Barlow,sans-serif';g.textAlign='center';g.fillStyle='#fff';g.fillText('DUR',-11,-40.5)}g.restore();
+ if(k>.38){const t=k<.62?'İSG: SONDAJ DURDURULDU':'TUTANAK · CEZA '+money(fineOf(a.c.name));g.font='700 12px Barlow,sans-serif';const tw=g.measureText(t).width+12,bx=lim(X-tw/2,4,W-tw-4);box(bx,sy+14,tw,18,'#fff',5,'#d3122a');txt(t,bx+tw/2,sy+27,'#b00d22','center',700)}};
+// BOP kesiti: annular, çift ram, choke/kill hatları; shut 0 açık, 1 kapalı
+const bopH=small=>small?36:54;
+const bopDraw=(x,sy,shut,small,k)=>{const z=small?.72:1.06;let y=sy+3;if(k!=null){const q=Math.min(1,k/.7);y-=(1-q*q*(3-2*q))*(small?75:125)}
+ const steel=(X,Y,w,h,r=0)=>{const d=g.createLinearGradient(X,0,X+w,0);for(const[o,c]of[[0,'#3c464d'],[.28,'#aab4ba'],[.55,'#7a868e'],[1,'#2b3439']])d.addColorStop(o,c);box(X,Y,w,h,d,r)};
+ const red=(X,Y,w,h,r=0)=>{const d=g.createLinearGradient(X,0,X+w,0);for(const[o,c]of[[0,'#6d0f19'],[.3,'#cf3038'],[.6,'#a81c28'],[1,'#560a13']])d.addColorStop(o,c);box(X,Y,w,h,d,r)};
+ g.save();g.translate(x,y);g.scale(z,z);if(k!=null&&k<.7)line([[-13,3],[0,-24],[13,3]],'#333',1.3);
+ // choke ve kill hatları
+ for(const d of[-1,1]){steel(d>0?13:-31,40.5,18,4);steel(d*24-3,38,6,9,1);rect(d*24-1,35,2,3,'#1f0f09');rect(d*24-4,34,8,1.8,'#a81c28')}
+ // annular
+ steel(-17,0,34,3.5,1);red(-15,3.5,30,13,4);steel(-17,16.5,34,3.5,1);
+ // ram gövdeleri, bonnet ve hidrolik silindirler
+ for(const Y of[20,29]){red(-15,Y,30,8.5,1);for(const d of[-1,1]){steel(d>0?15:-19,Y+.6,4,7.3);steel(d>0?19:-29,Y+1.8,10,5,1.5);const r=6*(1-shut);rect(d>0?29:-29-r,Y+3.5,r,1.7,'#dfe5e8')}}
+ steel(-17,37.5,34,3);steel(-11,40.5,22,6);steel(-17,46.5,34,3.5,1);
+ for(const Y of[1.7,18.2,39,48.2])for(const a of[-14,-8,8,14])dot(a,Y,.9,'#1f0f09');
+ // iç kesit: kuyu boşluğu, dizi, annular paker ve ram blokları
+ rect(-6.5,0,13,50,'#120c09');rect(-2.5,-2,5,54,'#c3cace');rect(-2.5,-2,1.3,54,'#7d878d');
+ for(const d of[-1,1]){const a=4*shut;g.fillStyle='#2f6f8f';g.beginPath();g.moveTo(d*6.5,5);g.lineTo(d*(5.5-a*.75),8);g.lineTo(d*(5.5-a*.75),13);g.lineTo(d*6.5,15.5);g.closePath();g.fill();
+  for(const Y of[21.5,30.5]){const e=6.5-4*shut,f=d>0?e:-6.5;rect(f,Y,Math.max(.8,6.5-e),5.5,shut>.5?'#f2b705':'#d8a100')}}
+ g.restore()};
+// src/logo.py üretir, elle düzenleme
+const LOGO=(()=>{const S="M20.2 128.6Q20.2 127.2 20.6 123.8L21.3 117.9Q21.5 116.6 22.4 115.8Q23.2 115.1 24.4 115.1H53.2Q54.4 115.1 55 115.8Q55.7 116.6 55.5 117.9L55.1 122.1Q54.8 125.1 55.9 127Q57 128.9 59.3 128.9Q61.8 128.9 63.5 126.8Q65.2 124.8 65.2 121.7Q65.2 118.9 62.5 115.8Q59.7 112.8 51.9 106.5Q44.3 100.2 39.4 95.4Q34.4 90.5 30.8 83.4Q27.2 76.3 27.2 67.2Q27.2 65.5 27.6 61.3Q29.7 44.4 41.6 33.9Q53.6 23.5 71.5 23.5Q87.8 23.5 97.2 32.2Q106.6 41 106.6 55.8Q106.6 57.5 106.2 61.3L105.7 65.5Q105.5 66.8 104.6 67.6Q103.8 68.3 102.6 68.3H74Q72.8 68.3 72.1 67.6Q71.5 66.8 71.7 65.5L72.2 60.5Q72.4 57.7 71.2 55.9Q70 54.1 67.7 54.1Q65 54.1 63.3 56.3Q61.6 58.6 61.6 62.4Q61.6 65.7 64.3 69.1Q66.9 72.5 74.1 78.6Q83.8 86.8 89 91.8Q94.1 96.8 97 102.8Q100 108.8 100 116.4Q100 117.9 99.6 121.7Q97.3 139 85.3 149.3Q73.2 159.5 55.5 159.5Q39.2 159.5 29.7 151.1Q20.2 142.6 20.2 128.6ZM198.6 60.7Q198.6 65.3 198.2 67.8Q196.7 79.9 191 89.2Q185.4 98.5 176.6 103.6Q167.8 108.6 157.1 108.6H146.7Q145.7 108.6 145.7 109.5L140 155.2Q139.8 156.5 139 157.2Q138.1 158 137 158H107.7Q106.6 158 105.9 157.2Q105.3 156.5 105.5 155.2L121 27.8Q121.2 26.5 122.1 25.8Q122.9 25 124.1 25H165.7Q180.9 25 189.7 34.8Q198.6 44.6 198.6 60.7ZM163.4 68.5Q163.6 67.4 163.6 65.3Q163.6 60.5 161.5 58.1Q159.4 55.6 155.8 55.6H153.1Q152.2 55.6 152.2 56.5L149.3 80.1Q149 81 150.1 81H152.6Q156.8 81 159.7 77.9Q162.6 74.8 163.4 68.5ZM201.2 125.1Q201.2 123 201.6 118.5L212.8 27.8Q213 26.5 213.8 25.8Q214.7 25 215.8 25H245.1Q246.2 25 246.9 25.8Q247.5 26.5 247.3 27.8L235.9 121.9Q235.6 125.1 236.7 127Q237.8 128.9 240.3 128.9Q242.8 128.9 244.4 127Q246 125.1 246.4 121.9L258 27.8Q258.2 26.5 258.9 25.8Q259.7 25 261 25H290.1Q291.4 25 292.1 25.8Q292.8 26.5 292.6 27.8L281.4 118.5Q279.8 130.6 273.8 139.9Q267.7 149.3 258 154.4Q248.3 159.5 236.5 159.5Q220.2 159.5 210.7 150.2Q201.2 140.9 201.2 125.1ZM289.3 155.2 304.9 27.8Q305.1 26.5 305.9 25.8Q306.8 25 307.9 25H344.2Q361.1 25 371.1 33.8Q381.1 42.7 381.1 57.5Q381.1 59.2 380.7 63L373.7 120Q372.3 131.2 366.1 139.9Q360 148.5 350 153.2Q340 158 327.9 158H291.6Q290.4 158 289.8 157.2Q289.1 156.5 289.3 155.2ZM328.2 127.4 330.9 127.2Q333.9 127 336.3 124.4Q338.7 121.7 339.5 117.5L345.7 65.3L345.9 63.2Q345.9 59.6 344.2 57.6Q342.5 55.6 339.6 55.6H337Q336 55.6 336 56.5L327.5 126.5Q327.1 127.4 328.2 127.4Z",G="M62.6 204.8Q62.6 204.3 62.7 203.2L64.6 187.8Q65.2 183.1 68.4 180.3Q71.7 177.6 76.5 177.6Q80.8 177.6 83.4 179.9Q86 182.3 86 186.3Q86 186.8 85.9 187.8L85.7 189.5Q85.5 190.2 84.8 190.2H77.2Q76.8 190.2 76.7 190.1Q76.5 189.8 76.5 189.5L76.8 187.8Q76.9 186.8 76.5 186.2Q76.2 185.7 75.5 185.7Q74.8 185.7 74.3 186.2Q73.8 186.8 73.7 187.8L71.8 203.2Q71.7 204.2 72.1 204.8Q72.4 205.3 73.1 205.3Q73.8 205.3 74.3 204.8Q74.7 204.2 74.8 203.2L75.2 200.8Q75.2 200.5 74.9 200.5H74.5Q74.2 200.5 74 200.3Q73.8 200.1 73.9 199.8L74.6 194Q74.6 193.7 74.9 193.4Q75.1 193.2 75.4 193.2H84.5Q84.8 193.2 85 193.4Q85.2 193.7 85.1 194L84 203.2Q83.4 207.8 80.2 210.6Q76.9 213.4 72.1 213.4Q67.7 213.4 65.2 211.1Q62.6 208.8 62.6 204.8ZM93.6 204.3Q93.6 203.8 93.7 202.6L96.6 178.8Q96.7 178.4 96.9 178.2Q97.1 178 97.4 178H105.1Q105.4 178 105.6 178.2Q105.8 178.4 105.7 178.8L102.7 203.5Q102.6 204.3 102.9 204.8Q103.2 205.3 103.9 205.3Q104.5 205.3 105 204.8Q105.4 204.3 105.5 203.5L108.5 178.8Q108.6 178.4 108.8 178.2Q109 178 109.3 178H117Q117.3 178 117.5 178.2Q117.7 178.4 117.6 178.8L114.7 202.6Q114.3 205.8 112.7 208.2Q111.1 210.7 108.5 212.1Q106 213.4 102.9 213.4Q98.6 213.4 96.1 210.9Q93.6 208.5 93.6 204.3ZM108.4 172.2Q108.4 169.9 109.9 168.4Q111.4 166.8 113.6 166.8Q115.4 166.8 116.5 167.9Q117.6 169.1 117.6 170.8Q117.6 173.1 116.1 174.7Q114.6 176.2 112.5 176.2Q110.6 176.2 109.5 175.1Q108.4 174 108.4 172.2ZM98.4 172.2Q98.4 169.9 99.9 168.4Q101.4 166.8 103.6 166.8Q105.4 166.8 106.5 167.9Q107.6 169.1 107.6 170.8Q107.6 173.1 106.1 174.7Q104.6 176.2 102.4 176.2Q100.6 176.2 99.5 175.1Q98.4 174 98.4 172.2ZM142.5 178H150Q150.4 178 150.6 178.2Q150.7 178.4 150.7 178.8L146.5 212.2Q146.5 212.6 146.3 212.8Q146.1 213 145.7 213H137.1Q136.5 213 136.4 212.3L134.5 197Q134.5 196.8 134.4 196.8Q134.3 196.8 134.3 197L132.5 212.2Q132.4 212.6 132.2 212.8Q132 213 131.7 213H124.1Q123.8 213 123.6 212.8Q123.4 212.6 123.5 212.2L127.6 178.8Q127.6 178.4 127.9 178.2Q128.1 178 128.4 178H136.9Q137.5 178 137.6 178.7L139.6 194.1Q139.6 194.2 139.7 194.2Q139.8 194.2 139.8 194.1L141.6 178.8Q141.7 178.4 141.9 178.2Q142.1 178 142.5 178ZM178.4 186.1H169.1Q168.9 186.1 168.9 186.3L168.3 191.2Q168.2 191.4 168.5 191.4H173.3Q173.7 191.4 173.9 191.6Q174 191.8 174 192.2L173.2 198.8Q173 199.5 172.3 199.5H167.5Q167.2 199.5 167.2 199.8L166.6 204.7Q166.5 204.9 166.8 204.9H176.1Q176.5 204.9 176.7 205.1Q176.8 205.3 176.8 205.7L176 212.2Q175.9 212.6 175.7 212.8Q175.5 213 175.1 213H157.2Q156.9 213 156.7 212.8Q156.5 212.6 156.6 212.2L160.7 178.8Q160.7 178.4 161 178.2Q161.2 178 161.5 178H179.4Q179.8 178 180 178.2Q180.1 178.4 180.1 178.8L179.3 185.3Q179.2 185.7 179 185.9Q178.8 186.1 178.4 186.1ZM192.1 212.2 193.5 200.6Q193.5 200.5 193.5 200.3L189.3 178.8V178.7Q189.3 178 190 178H198.1Q198.8 178 198.8 178.7L199.4 188.7Q199.4 188.8 199.6 188.8Q199.7 188.8 199.7 188.7L202.8 178.7Q203 178 203.7 178H211.7Q212.1 178 212.3 178.2Q212.4 178.4 212.2 178.8L202.7 200.3L202.6 200.6L201.2 212.2Q201.1 212.5 200.9 212.7Q200.7 212.9 200.4 212.9H192.7Q192.4 212.9 192.2 212.7Q192 212.5 192.1 212.2ZM217.8 212.2 221.9 178.8Q221.9 178.4 222.2 178.2Q222.4 178 222.7 178H232.2Q236.7 178 239.3 180.3Q241.9 182.7 241.9 186.6Q241.9 187 241.8 188L240 203Q239.6 205.9 238 208.2Q236.4 210.5 233.8 211.8Q231.1 213 227.9 213H218.4Q218.1 213 217.9 212.8Q217.7 212.6 217.8 212.2ZM228 204.9 228.7 204.9Q229.5 204.8 230.2 204.1Q230.8 203.4 231 202.3L232.6 188.6L232.7 188.1Q232.7 187.1 232.2 186.6Q231.8 186.1 231 186.1H230.3Q230.1 186.1 230.1 186.3L227.8 204.7Q227.7 204.9 228 204.9ZM249.5 204.4Q249.5 203.9 249.6 202.7L251.4 188.3Q252 183.4 255.3 180.5Q258.5 177.6 263.4 177.6Q267.8 177.6 270.4 180Q273 182.4 273 186.6Q273 187.1 272.9 188.3L271.1 202.7Q270.5 207.6 267.2 210.5Q263.9 213.4 259 213.4Q254.6 213.4 252 211Q249.5 208.6 249.5 204.4ZM262 203.1 263.8 187.9Q263.9 186.8 263.6 186.2Q263.2 185.7 262.5 185.7Q261.7 185.7 261.2 186.2Q260.6 186.8 260.5 187.9L258.7 203.1Q258.6 203.3 258.6 203.7Q258.6 204.4 259 204.9Q259.4 205.3 260 205.3Q260.8 205.3 261.3 204.8Q261.8 204.2 262 203.1ZM280.4 204.8Q280.4 204.3 280.5 203.2L282.4 187.8Q282.9 183.1 286.2 180.3Q289.4 177.6 294.2 177.6Q298.6 177.6 301.2 179.9Q303.7 182.3 303.7 186.3Q303.7 186.8 303.6 187.8L303.4 189.5Q303.3 190.2 302.6 190.2H294.9Q294.6 190.2 294.4 190.1Q294.2 189.8 294.3 189.5L294.5 187.8Q294.6 186.8 294.3 186.2Q293.9 185.7 293.3 185.7Q292.6 185.7 292.1 186.2Q291.6 186.8 291.5 187.8L289.6 203.2Q289.5 204.2 289.8 204.8Q290.2 205.3 290.8 205.3Q291.5 205.3 292 204.8Q292.5 204.2 292.6 203.2L292.9 200.8Q292.9 200.5 292.7 200.5H292.3Q291.9 200.5 291.8 200.3Q291.6 200.1 291.6 199.8L292.3 194Q292.4 193.7 292.6 193.4Q292.8 193.2 293.1 193.2H302.2Q302.6 193.2 302.8 193.4Q302.9 193.7 302.9 194L301.7 203.2Q301.2 207.8 297.9 210.6Q294.6 213.4 289.8 213.4Q285.4 213.4 282.9 211.1Q280.4 208.8 280.4 204.8ZM288.7 171.6Q288.7 171.1 288.9 170.8Q289 170.6 289.5 170.6H292.7Q293.3 170.6 293.3 171.2Q293.4 172.1 293.8 172.5Q294.2 172.9 294.8 172.9Q295.5 172.9 296 172.5Q296.5 172.1 296.7 171.2Q296.9 170.6 297.5 170.6H300.7Q301.5 170.6 301.3 171.3Q300.8 173.8 298.9 175.3Q297 176.8 294.3 176.8Q291.7 176.8 290.2 175.4Q288.7 174.1 288.7 171.6ZM311.3 204.3Q311.3 203.8 311.4 202.6L314.4 178.8Q314.4 178.4 314.7 178.2Q314.9 178 315.2 178H322.9Q323.2 178 323.4 178.2Q323.5 178.4 323.5 178.8L320.5 203.5Q320.4 204.3 320.7 204.8Q321 205.3 321.6 205.3Q322.3 205.3 322.7 204.8Q323.1 204.3 323.2 203.5L326.3 178.8Q326.3 178.4 326.5 178.2Q326.7 178 327.1 178H334.7Q335.1 178 335.3 178.2Q335.4 178.4 335.4 178.8L332.4 202.6Q332 205.8 330.4 208.2Q328.8 210.7 326.3 212.1Q323.7 213.4 320.6 213.4Q316.3 213.4 313.8 210.9Q311.3 208.5 311.3 204.3Z",id='lg',cx=240.4,W=411;
+const derrick=`<g stroke="#1b0d06" stroke-linecap="round" fill="none"><path d="M${cx-15} 24L${cx-3.5} -38M${cx+27} 24L${cx+15.5} -38" stroke-width="5.5"/><path d="M${cx-13} 12L${cx+21} -6L${cx-7} -22L${cx+16} -36M${cx+25} 12L${cx-9} -6L${cx+19} -22L${cx-4} -36" stroke-width="3"/><path d="M${cx-6} -39H${cx+18}" stroke-width="7"/></g>`;
+return{
+big:`<svg viewBox="-4 -46 ${W+8} 282" role="img" aria-label="Spud: Güneydoğu"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset=".49" stop-color="#ffdf9a"/><stop offset=".5" stop-color="#ff9a2e"/><stop offset="1" stop-color="#e3470f"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0e2f3e"/><stop offset=".5" stop-color="#17627a"/><stop offset="1" stop-color="#0e2f3e"/></linearGradient></defs>
+<g stroke-linejoin="round">${derrick.replaceAll('#1b0d06','#fff6e2')}
+<path d="${S}" transform="translate(7 9)" fill="#1b0d06" stroke="#1b0d06" stroke-width="17"/><path d="${S}" fill="#1b0d06" stroke="#1b0d06" stroke-width="15"/><path d="${S}" fill="none" stroke="#fff6e2" stroke-width="5"/><path d="${S}" fill="url(#lg1)"/>
+<path d="M14 172H${W}L${W-13} 224H1Z" fill="url(#lg2)" stroke="#1b0d06" stroke-width="7"/><path d="M18 176.5H${W-5}" stroke="#6fd3ea" stroke-width="2" opacity=".8"/><path d="${G}" fill="#fff"/></g></svg>`,
+small:`<svg viewBox="0 0 228 46" role="img" aria-label="Spud: Güneydoğu"><g stroke-linejoin="round"><path d="M96 10H227L221 37H89Z" fill="#0e3a4b"/><path d="M5 31.2Q5 30.9 5.1 30.1L5.2 28.7Q5.3 28.4 5.5 28.2Q5.7 28.1 5.9 28.1H12.6Q12.9 28.1 13 28.2Q13.2 28.4 13.2 28.7L13.1 29.7Q13 30.4 13.2 30.8Q13.5 31.3 14 31.3Q14.6 31.3 15 30.8Q15.4 30.3 15.4 29.6Q15.4 28.9 14.8 28.2Q14.1 27.5 12.3 26.1Q10.6 24.6 9.4 23.5Q8.3 22.4 7.4 20.7Q6.6 19.1 6.6 17Q6.6 16.6 6.7 15.6Q7.2 11.7 9.9 9.3Q12.7 6.8 16.8 6.8Q20.6 6.8 22.8 8.9Q25 10.9 25 14.3Q25 14.7 24.9 15.6L24.8 16.6Q24.7 16.9 24.5 17.1Q24.3 17.2 24.1 17.2H17.4Q17.2 17.2 17 17.1Q16.8 16.9 16.9 16.6L17 15.4Q17.1 14.8 16.8 14.4Q16.5 13.9 16 13.9Q15.4 13.9 15 14.5Q14.6 15 14.6 15.9Q14.6 16.6 15.2 17.4Q15.8 18.2 17.5 19.6Q19.7 21.5 20.9 22.7Q22.1 23.8 22.8 25.2Q23.4 26.6 23.4 28.4Q23.4 28.7 23.4 29.6Q22.8 33.6 20 36Q17.2 38.4 13.2 38.4Q9.4 38.4 7.2 36.4Q5 34.4 5 31.2ZM46.1 15.5Q46.1 16.5 46 17.1Q45.6 19.9 44.3 22.1Q43 24.2 41 25.4Q39 26.6 36.5 26.6H34.1Q33.8 26.6 33.8 26.8L32.5 37.3Q32.5 37.6 32.3 37.8Q32.1 38 31.8 38H25Q24.8 38 24.6 37.8Q24.5 37.6 24.5 37.3L28.1 7.9Q28.2 7.6 28.4 7.4Q28.6 7.2 28.8 7.2H38.5Q42 7.2 44 9.5Q46.1 11.7 46.1 15.5ZM37.9 17.3Q38 17 38 16.5Q38 15.4 37.5 14.9Q37 14.3 36.2 14.3H35.6Q35.3 14.3 35.3 14.5L34.7 20Q34.6 20.2 34.9 20.2H35.4Q36.4 20.2 37.1 19.5Q37.8 18.7 37.9 17.3ZM46.5 30.4Q46.5 29.9 46.6 28.8L49.2 7.9Q49.2 7.6 49.4 7.4Q49.6 7.2 49.9 7.2H56.7Q56.9 7.2 57.1 7.4Q57.2 7.6 57.2 7.9L54.5 29.6Q54.5 30.4 54.7 30.8Q55 31.3 55.6 31.3Q56.1 31.3 56.5 30.8Q56.9 30.4 57 29.6L59.6 7.9Q59.7 7.6 59.9 7.4Q60 7.2 60.4 7.2H67.1Q67.4 7.2 67.5 7.4Q67.7 7.6 67.7 7.9L65.1 28.8Q64.7 31.7 63.3 33.8Q61.9 36 59.6 37.2Q57.4 38.4 54.7 38.4Q50.9 38.4 48.7 36.2Q46.5 34 46.5 30.4ZM66.7 37.3 70.3 7.9Q70.4 7.6 70.6 7.4Q70.8 7.2 71 7.2H79.4Q83.3 7.2 85.6 9.2Q88 11.3 88 14.7Q88 15.1 87.9 16L86.2 29.2Q85.9 31.8 84.5 33.8Q83.1 35.8 80.8 36.9Q78.5 38 75.6 38H67.2Q67 38 66.8 37.8Q66.7 37.6 66.7 37.3ZM75.7 30.9 76.3 30.9Q77 30.8 77.6 30.2Q78.1 29.6 78.3 28.6L79.8 16.5L79.8 16Q79.8 15.2 79.4 14.7Q79 14.3 78.4 14.3H77.7Q77.5 14.3 77.5 14.5L75.5 30.7Q75.5 30.9 75.7 30.9Z" fill="#1b0d06" stroke="#1b0d06" stroke-width="6.5"/><path d="M5 31.2Q5 30.9 5.1 30.1L5.2 28.7Q5.3 28.4 5.5 28.2Q5.7 28.1 5.9 28.1H12.6Q12.9 28.1 13 28.2Q13.2 28.4 13.2 28.7L13.1 29.7Q13 30.4 13.2 30.8Q13.5 31.3 14 31.3Q14.6 31.3 15 30.8Q15.4 30.3 15.4 29.6Q15.4 28.9 14.8 28.2Q14.1 27.5 12.3 26.1Q10.6 24.6 9.4 23.5Q8.3 22.4 7.4 20.7Q6.6 19.1 6.6 17Q6.6 16.6 6.7 15.6Q7.2 11.7 9.9 9.3Q12.7 6.8 16.8 6.8Q20.6 6.8 22.8 8.9Q25 10.9 25 14.3Q25 14.7 24.9 15.6L24.8 16.6Q24.7 16.9 24.5 17.1Q24.3 17.2 24.1 17.2H17.4Q17.2 17.2 17 17.1Q16.8 16.9 16.9 16.6L17 15.4Q17.1 14.8 16.8 14.4Q16.5 13.9 16 13.9Q15.4 13.9 15 14.5Q14.6 15 14.6 15.9Q14.6 16.6 15.2 17.4Q15.8 18.2 17.5 19.6Q19.7 21.5 20.9 22.7Q22.1 23.8 22.8 25.2Q23.4 26.6 23.4 28.4Q23.4 28.7 23.4 29.6Q22.8 33.6 20 36Q17.2 38.4 13.2 38.4Q9.4 38.4 7.2 36.4Q5 34.4 5 31.2ZM46.1 15.5Q46.1 16.5 46 17.1Q45.6 19.9 44.3 22.1Q43 24.2 41 25.4Q39 26.6 36.5 26.6H34.1Q33.8 26.6 33.8 26.8L32.5 37.3Q32.5 37.6 32.3 37.8Q32.1 38 31.8 38H25Q24.8 38 24.6 37.8Q24.5 37.6 24.5 37.3L28.1 7.9Q28.2 7.6 28.4 7.4Q28.6 7.2 28.8 7.2H38.5Q42 7.2 44 9.5Q46.1 11.7 46.1 15.5ZM37.9 17.3Q38 17 38 16.5Q38 15.4 37.5 14.9Q37 14.3 36.2 14.3H35.6Q35.3 14.3 35.3 14.5L34.7 20Q34.6 20.2 34.9 20.2H35.4Q36.4 20.2 37.1 19.5Q37.8 18.7 37.9 17.3ZM46.5 30.4Q46.5 29.9 46.6 28.8L49.2 7.9Q49.2 7.6 49.4 7.4Q49.6 7.2 49.9 7.2H56.7Q56.9 7.2 57.1 7.4Q57.2 7.6 57.2 7.9L54.5 29.6Q54.5 30.4 54.7 30.8Q55 31.3 55.6 31.3Q56.1 31.3 56.5 30.8Q56.9 30.4 57 29.6L59.6 7.9Q59.7 7.6 59.9 7.4Q60 7.2 60.4 7.2H67.1Q67.4 7.2 67.5 7.4Q67.7 7.6 67.7 7.9L65.1 28.8Q64.7 31.7 63.3 33.8Q61.9 36 59.6 37.2Q57.4 38.4 54.7 38.4Q50.9 38.4 48.7 36.2Q46.5 34 46.5 30.4ZM66.7 37.3 70.3 7.9Q70.4 7.6 70.6 7.4Q70.8 7.2 71 7.2H79.4Q83.3 7.2 85.6 9.2Q88 11.3 88 14.7Q88 15.1 87.9 16L86.2 29.2Q85.9 31.8 84.5 33.8Q83.1 35.8 80.8 36.9Q78.5 38 75.6 38H67.2Q67 38 66.8 37.8Q66.7 37.6 66.7 37.3ZM75.7 30.9 76.3 30.9Q77 30.8 77.6 30.2Q78.1 29.6 78.3 28.6L79.8 16.5L79.8 16Q79.8 15.2 79.4 14.7Q79 14.3 78.4 14.3H77.7Q77.5 14.3 77.5 14.5L75.5 30.7Q75.5 30.9 75.7 30.9Z" fill="#ffe3a6"/><path d="M104.5 27.2Q104.5 27 104.5 26.5L105.4 19.4Q105.7 17.2 107.2 16Q108.7 14.7 110.9 14.7Q112.9 14.7 114.1 15.8Q115.2 16.9 115.2 18.7Q115.2 19 115.2 19.4L115.1 20.2Q115 20.5 114.7 20.5H111.2Q111 20.5 110.9 20.4Q110.9 20.4 110.9 20.2L111 19.4Q111 18.9 110.9 18.7Q110.7 18.4 110.4 18.4Q110.1 18.4 109.9 18.7Q109.6 18.9 109.6 19.4L108.7 26.5Q108.7 27 108.8 27.2Q109 27.5 109.3 27.5Q109.6 27.5 109.8 27.2Q110.1 27 110.1 26.5L110.3 25.4Q110.3 25.2 110.2 25.2H110Q109.8 25.2 109.7 25.2Q109.6 25.1 109.7 24.9L110 22.3Q110 22.1 110.1 22Q110.2 21.9 110.4 21.9H114.5Q114.7 21.9 114.8 22Q114.9 22.1 114.8 22.3L114.3 26.5Q114.1 28.6 112.6 29.9Q111 31.2 108.8 31.2Q106.8 31.2 105.7 30.1Q104.5 29 104.5 27.2ZM116.9 27Q116.9 26.8 116.9 26.2L118.3 15.2Q118.3 15.1 118.4 15Q118.5 14.9 118.7 14.9H122.2Q122.3 14.9 122.4 15Q122.5 15.1 122.5 15.2L121.1 26.6Q121 27 121.2 27.3Q121.3 27.5 121.6 27.5Q121.9 27.5 122.1 27.3Q122.3 27 122.4 26.6L123.8 15.2Q123.8 15.1 123.9 15Q124 14.9 124.1 14.9H127.6Q127.8 14.9 127.9 15Q128 15.1 127.9 15.2L126.6 26.2Q126.4 27.7 125.7 28.8Q124.9 29.9 123.8 30.6Q122.6 31.2 121.2 31.2Q119.2 31.2 118 30.1Q116.9 28.9 116.9 27ZM123.7 12.3Q123.7 11.2 124.4 10.5Q125.1 9.8 126.1 9.8Q126.9 9.8 127.4 10.3Q127.9 10.8 127.9 11.6Q127.9 12.6 127.3 13.4Q126.6 14.1 125.6 14.1Q124.7 14.1 124.2 13.6Q123.7 13.1 123.7 12.3ZM119.1 12.3Q119.1 11.2 119.8 10.5Q120.5 9.8 121.5 9.8Q122.3 9.8 122.8 10.3Q123.3 10.8 123.3 11.6Q123.3 12.6 122.6 13.4Q121.9 14.1 121 14.1Q120.1 14.1 119.6 13.6Q119.1 13.1 119.1 12.3ZM137.5 14.9H141Q141.2 14.9 141.2 15Q141.3 15.1 141.3 15.2L139.4 30.7Q139.4 30.8 139.3 30.9Q139.2 31 139 31H135Q134.8 31 134.7 30.7L133.8 23.6Q133.8 23.6 133.8 23.6Q133.8 23.6 133.8 23.6L132.9 30.7Q132.9 30.8 132.8 30.9Q132.7 31 132.6 31H129.1Q128.9 31 128.8 30.9Q128.8 30.8 128.8 30.7L130.7 15.2Q130.7 15.1 130.8 15Q130.9 14.9 131 14.9H135Q135.2 14.9 135.3 15.2L136.2 22.3Q136.2 22.4 136.2 22.4Q136.3 22.3 136.3 22.3L137.1 15.2Q137.2 15.1 137.3 15Q137.4 14.9 137.5 14.9ZM152.2 18.6H147.9Q147.8 18.6 147.8 18.7L147.5 21Q147.5 21.1 147.6 21.1H149.9Q150 21.1 150.1 21.2Q150.2 21.3 150.2 21.4L149.8 24.4Q149.7 24.8 149.4 24.8H147.2Q147.1 24.8 147.1 24.9L146.8 27.2Q146.7 27.3 146.9 27.3H151.2Q151.3 27.3 151.4 27.4Q151.5 27.5 151.5 27.6L151.1 30.7Q151.1 30.8 151 30.9Q150.9 31 150.7 31H142.4Q142.3 31 142.2 30.9Q142.1 30.8 142.2 30.7L144 15.2Q144.1 15.1 144.2 15Q144.3 14.9 144.4 14.9H152.7Q152.8 14.9 152.9 15Q153 15.1 153 15.2L152.6 18.3Q152.6 18.4 152.5 18.5Q152.4 18.6 152.2 18.6ZM156.6 30.6 157.3 25.3Q157.3 25.2 157.3 25.2L155.4 15.3V15.2Q155.4 14.9 155.7 14.9H159.4Q159.7 14.9 159.7 15.2L160 19.8Q160 19.9 160.1 19.9Q160.1 19.9 160.2 19.8L161.6 15.2Q161.7 14.9 162 14.9H165.7Q165.9 14.9 165.9 15Q166 15.1 165.9 15.3L161.5 25.2L161.5 25.3L160.8 30.6Q160.8 30.8 160.7 30.9Q160.6 31 160.5 31H156.9Q156.8 31 156.7 30.9Q156.6 30.8 156.6 30.6ZM166.6 30.7 168.5 15.2Q168.5 15.1 168.6 15Q168.7 14.9 168.9 14.9H173.3Q175.3 14.9 176.5 16Q177.7 17 177.7 18.8Q177.7 19 177.7 19.5L176.8 26.4Q176.7 27.8 175.9 28.8Q175.2 29.9 174 30.4Q172.8 31 171.3 31H166.9Q166.8 31 166.7 30.9Q166.6 30.8 166.6 30.7ZM171.3 27.3 171.7 27.3Q172 27.3 172.3 26.9Q172.6 26.6 172.7 26.1L173.4 19.8L173.5 19.5Q173.5 19.1 173.3 18.8Q173.1 18.6 172.7 18.6H172.4Q172.3 18.6 172.3 18.7L171.2 27.2Q171.2 27.3 171.3 27.3ZM179.3 27Q179.3 26.8 179.4 26.3L180.2 19.6Q180.5 17.4 182 16.1Q183.5 14.7 185.8 14.7Q187.8 14.7 189 15.8Q190.2 16.9 190.2 18.9Q190.2 19.1 190.1 19.6L189.3 26.3Q189 28.5 187.5 29.9Q186 31.2 183.7 31.2Q181.7 31.2 180.5 30.1Q179.3 29 179.3 27ZM185.1 26.4 185.9 19.5Q186 19 185.8 18.7Q185.7 18.4 185.3 18.4Q185 18.4 184.7 18.7Q184.5 19 184.4 19.5L183.6 26.4Q183.6 26.5 183.6 26.7Q183.6 27.1 183.7 27.3Q183.9 27.5 184.2 27.5Q184.5 27.5 184.8 27.2Q185 26.9 185.1 26.4ZM191.7 27.2Q191.7 27 191.8 26.5L192.6 19.4Q192.9 17.2 194.4 16Q195.9 14.7 198.1 14.7Q200.1 14.7 201.3 15.8Q202.4 16.9 202.4 18.7Q202.4 19 202.4 19.4L202.3 20.2Q202.2 20.5 201.9 20.5H198.4Q198.2 20.5 198.2 20.4Q198.1 20.4 198.1 20.2L198.2 19.4Q198.3 18.9 198.1 18.7Q197.9 18.4 197.6 18.4Q197.3 18.4 197.1 18.7Q196.9 18.9 196.8 19.4L195.9 26.5Q195.9 27 196.1 27.2Q196.2 27.5 196.5 27.5Q196.8 27.5 197.1 27.2Q197.3 27 197.3 26.5L197.5 25.4Q197.5 25.2 197.4 25.2H197.2Q197 25.2 196.9 25.2Q196.9 25.1 196.9 24.9L197.2 22.3Q197.2 22.1 197.3 22Q197.4 21.9 197.6 21.9H201.8Q201.9 21.9 202 22Q202.1 22.1 202.1 22.3L201.5 26.5Q201.3 28.6 199.8 29.9Q198.3 31.2 196.1 31.2Q194 31.2 192.9 30.1Q191.7 29 191.7 27.2ZM195.6 12Q195.6 11.7 195.6 11.6Q195.7 11.5 195.9 11.5H197.4Q197.7 11.5 197.7 11.8Q197.7 12.2 197.9 12.4Q198.1 12.6 198.4 12.6Q198.7 12.6 198.9 12.4Q199.1 12.2 199.2 11.8Q199.3 11.5 199.6 11.5H201.1Q201.4 11.5 201.3 11.8Q201.1 13 200.2 13.7Q199.4 14.4 198.1 14.4Q196.9 14.4 196.2 13.7Q195.6 13.1 195.6 12ZM204.1 27Q204.1 26.8 204.1 26.2L205.5 15.2Q205.5 15.1 205.6 15Q205.7 14.9 205.9 14.9H209.4Q209.5 14.9 209.6 15Q209.7 15.1 209.7 15.2L208.3 26.6Q208.3 27 208.4 27.3Q208.5 27.5 208.8 27.5Q209.1 27.5 209.3 27.3Q209.5 27 209.6 26.6L211 15.2Q211 15.1 211.1 15Q211.2 14.9 211.3 14.9H214.9Q215 14.9 215.1 15Q215.2 15.1 215.2 15.2L213.8 26.2Q213.6 27.7 212.9 28.8Q212.1 29.9 211 30.6Q209.8 31.2 208.4 31.2Q206.4 31.2 205.2 30.1Q204.1 28.9 204.1 27Z" fill="#fff"/></g></svg>`}})();
+const EMBLEM='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxYzc2OTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwYjI1MzIiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9Im0iIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMCIgeTE9IjEyMCIgeDI9IjAiIHkyPSIzNzIiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZmFmMCIvPjxzdG9wIG9mZnNldD0iLjQ2IiBzdG9wLWNvbG9yPSIjZmZkZjlhIi8+PHN0b3Agb2Zmc2V0PSIuNDciIHN0b3AtY29sb3I9IiNmZjlhMmUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMzQ3MGYiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM2Yjc4ODAiLz48c3RvcCBvZmZzZXQ9Ii4zNSIgc3RvcC1jb2xvcj0iI2VlZjNmNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVhNjY2ZSIvPjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9InVybCgjYmcpIi8+CjxwYXRoIGQ9Ik0wIDM3Mkg1MTJWNTEySDBaIiBmaWxsPSIjNWEyZTE3Ii8+PHBhdGggZD0iTTAgMzcySDUxMlYzODZIMFoiIGZpbGw9IiNkOWE0NDEiLz4KPHBhdGggZD0iTTAgNDM2SDUxMlY1MTJIMFoiIGZpbGw9IiMzYTFjMGUiLz4KPHBhdGggZD0iTTIwMCAzNjhIMzEyVjQyNEwyNTYgNDc0TDIwMCA0MjRaIiBmaWxsPSIjMWIwZDA2Ii8+CjxnIHN0cm9rZT0iIzFiMGQwNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGlkPSJrIiBkPSJNOTQgMzcyVjEyNEgxNjZMMjU2IDIyNkwzNDYgMTI0SDQxOFYzNzJIMzQ2VjIzMkwyODggMjk4VjMzMEgyMjRWMjk4TDE2NiAyMzJWMzcyWiIgZmlsbD0iIzFiMGQwNiIgc3Ryb2tlLXdpZHRoPSIzNCIvPgo8cGF0aCBkPSJNOTQgMzcyVjEyNEgxNjZMMjU2IDIyNkwzNDYgMTI0SDQxOFYzNzJIMzQ2VjIzMkwyODggMjk4VjMzMEgyMjRWMjk4TDE2NiAyMzJWMzcyWiIgZmlsbD0idXJsKCNtKSIgc3Ryb2tlPSIjZmZmNmUyIiBzdHJva2Utd2lkdGg9IjUiLz4KPHBhdGggZD0iTTEzMCAxNjZWMzQ2TTM4MiAxNjZWMzQ2IiBzdHJva2U9IiMxYjBkMDYiIHN0cm9rZS13aWR0aD0iMCIvPgo8cGF0aCBkPSJNMjIyIDMzMEgyOTBWMzUySDIyMloiIGZpbGw9InVybCgjcykiIHN0cm9rZS13aWR0aD0iOCIvPgo8cGF0aCBkPSJNMjEwIDM1MkgzMDJMMjk0IDQwMEwyNTYgNDM4TDIxOCA0MDBaIiBmaWxsPSJ1cmwoI3MpIiBzdHJva2Utd2lkdGg9IjgiLz4KPC9nPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMxYjBkMDYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQxIDM1OEwyNDYgNDIwTTI3MSAzNThMMjY2IDQyMCIvPjwvZz4KPGcgZmlsbD0iI2ZmYzkzMyIgc3Ryb2tlPSIjMWIwZDA2IiBzdHJva2Utd2lkdGg9IjQiPjxjaXJjbGUgY3g9IjIyNCIgY3k9IjM5OCIgcj0iOSIvPjxjaXJjbGUgY3g9IjI4OCIgY3k9IjM5OCIgcj0iOSIvPjxjaXJjbGUgY3g9IjI0MCIgY3k9IjQxOSIgcj0iOSIvPjxjaXJjbGUgY3g9IjI3MiIgY3k9IjQxOSIgcj0iOSIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjQzNCIgcj0iOSIvPjwvZz4KPC9zdmc+Cg==';
+for(const e of document.querySelectorAll('[data-emblem]'))e.src=EMBLEM;
+for(const e of document.querySelectorAll('[data-logo]'))e.innerHTML=LOGO[e.dataset.logo];
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)');
+const put=(id,html)=>{const el=$(id);if(el._h!==html){el._h=html;el.innerHTML=html;return true}};
 const money=x=>'$'+Math.round(x).toLocaleString('tr-TR');
 const clock=h=>`${Math.floor(h/24)+1}. gün ${String(Math.floor(h%24)).padStart(2,'0')}:${String(Math.floor(h*60%60)).padStart(2,'0')}`;
 let s=null,fi=0,ri=0,running=false,timer=0,sound=true,ac,msg='',shown=false,saved=null;
@@ -592,7 +794,7 @@ const picks=()=>{let best={};try{best=JSON.parse(localStorage.es2best||'{}')}cat
  saved=load();$('resume').hidden=!saved};
 $('pf').onclick=e=>{const b=e.target.closest('button');if(b){fi=+b.dataset.i;picks()}};
 $('pr').onclick=e=>{const b=e.target.closest('button');if(b){ri=+b.dataset.i;picks()}};
-const show=game=>{$('setup').hidden=game;$('game').hidden=!game;$('menu').hidden=!game;if(game)size()};
+const show=game=>{$('setup').hidden=game;$('game').hidden=!game;$('menu').hidden=$('budget').hidden=!game;document.body.classList.toggle('play',game);if(game)size()};
 let rg=0;const FITS={rec:'Önerilen',ok:'Uygun',risk:'Sınırda',no:'Yetersiz'};
 const rigPicks=()=>{const F=FIELDS[fi];$('rt').innerHTML=`<b>${F.n}</b> · ${F.lv} · hedef ${F.f.at(-1).to} m · bütçe ${money(F.par)}`;
  $('pk').innerHTML=RIGS.map((r,i)=>{const t=rigFit(fi,i),ok=FIELDS.map((x,j)=>['rec','ok'].includes(rigFit(j,i))?SHORT[j]:0).filter(Boolean).join(', ');
@@ -601,9 +803,9 @@ const rigPicks=()=>{const F=FIELDS[fi];$('rt').innerHTML=`<b>${F.n}</b> · ${F.l
 const page=n=>{$('p1').hidden=n===2;$('p2').hidden=n!==2;scrollTo(0,0)};
 $('next').onclick=()=>{rg=RIGREC[fi];rigPicks();page(2)};$('back').onclick=()=>page(1);
 $('pk').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){rg=+b.dataset.i;rigPicks()}};
-$('spud').onclick=()=>{s=newWell(fi,ri,rg);page(1);anim=null;msg=`Kuyu açıldı. İlk aralık programı: ${progText(prog(s))}. Test yap, sonra sondaja başla.`;note(s,`Kuyuya başlandı: ${FIELDS[fi].n}, ${RIGS[rg].n} (${rigType(RIGS[rg])}).`);show(true);ui();scrollTo(0,0)};
-$('resume').onclick=()=>{s=saved;s.tried??=[];s.low??=0;s.holes??=[];s.tgt??=0;s.dir??=null;s.md??=s.d;s.dev??=0;s.extra??=0;s.asks??=0;anim=null;s.cased??=FIELDS[s.fi].sec.reduce((a,x)=>x[0]<=s.d?x[0]:a,0);msg='Kaldığın yerden devam.';show(true);ui()};
-const stopDrill=()=>{running=false;clearInterval(timer)};
+$('spud').onclick=()=>{s=newWell(fi,ri,rg);page(1);anim=null;msg='Companyman spud vermeden sondaj başlamaz: bütün tankları yarıdan fazla doldur, sonra "Spud iste"ye bas.';note(s,`Kuyuya başlandı: ${FIELDS[fi].n}, ${RIGS[rg].n} (${rigType(RIGS[rg])}).`);show(true);ui();scrollTo(0,0)};
+$('resume').onclick=()=>{s=saved;if(!s.stk){s.stk=Object.fromEntries(Object.entries(STK).map(([k,x])=>[k,x.start]));s.spud=s.d>0;s.bop=s.cased>0;s.npt=s.idle=s.shutH=s.kph=0;s.tested=true;s.dayT=dayOf(s.t)}s.tried??=[];s.low??=0;s.a.v??=0;if(s.res)s.res.v??=0;s.holes??=[];s.tgt??=0;s.dir??=null;s.md??=s.d;s.dev??=0;s.extra??=0;s.asks??=0;anim=null;s.cased??=FIELDS[s.fi].sec.reduce((a,x)=>x[0]<=s.d?x[0]:a,0);msg='Kaldığın yerden devam.';show(true);ui()};
+const stopDrill=()=>{running=false};
 $('menu').onclick=()=>{stopDrill();save();picks();show(false)};
 $('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'Ses açık':'Ses kapalı';$('snd').setAttribute('aria-pressed',sound)};
 let anim=null;
@@ -620,8 +822,11 @@ const askSide=()=>{if(s?.phase!=='collapsed'||$('dlg').open)return;
  <h3>Sidetrack</h3><table>${row('Kuyuda kalan dizi ve matkap',money(c.bha))}${row('Çimento tapası ve whipstock',money(c.plug))}${row(`Kule kirası (${SIDE.h} saat)`,money(c.rig))}${row('<b>Toplam</b>','<b>'+money(c.total)+'</b>')}</table><p><small>${st} m’den yeni kuyuya sapılır, ${c.redrill} m yeniden kazılır.</small></p>
  <h3>Terk</h3><table>${row('Kapatma tapaları ve kule kirası',money(PNA.c+PNA.h*rateOf(s)))}</table><p><small>Kuyu biter, üretim olmaz. Şimdiye kadarki ${money(s.cost)} geri dönmez.</small></p>`,
  [[`Sidetrack yap · ${money(c.total)}`,()=>{sidetrack(s);play('side',3.5);const R=prog(s);msg=s.log[0].x+(props(s.a).mw<R.mw[0]?` Önce ağırlığı ${R.mw[0]} ppg üstüne çıkar!`:'');after()},'go'],['Kuyuyu terk et',()=>{abandon(s);msg=s.log[0].x;after()}],['Önce kuyuya bak',()=>{}]])};
-let fallen=0,fallenWell=null;
-const after=()=>{if(s.alarm){if(!s.phase){stopDrill();msg=s.alarm;beep(700,.25,'square',.08);setTimeout(()=>beep(700,.25,'square',.08),350)}s.alarm=null}
+let blown=null,fallen=0,fallenWell=null;
+const after=()=>{if(s.alarm){if(!s.phase){if(s.frozen||s.kick)stopDrill();msg=s.alarm;beep(700,.25,'square',.08);setTimeout(()=>beep(700,.25,'square',.08),350)}s.alarm=null}
+ if(s.nag){s.nag=false;msg='Companyman: dün hiç çamur testi yapılmadı! Güven 5 puan düştü.';beep(400,.3,'square',.06)}
+ if(s.spilled){const x=s.spilled;s.spilled=null;stopDrill();msg=`ÇEVRE KAZASI: ${x.name} taştı, İSG uzmanı sondajı durdurdu.`;play('spill',6.5,x);beep(300,.6,'sawtooth',.1);const w=s;setTimeout(()=>{if(s===w&&!$('game').hidden&&!$('dlg').open)ask('Çevre kazası tutanağı',`<p><b>${x.name}</b> taştı, yaklaşık <b>${x.ex} bbl</b> sahaya yayıldı. İSG uzmanı sondajı durdurdu.</p><table><tr><td>Ceza</td><td>${money(fineOf(x.name))}</td></tr><tr><td>Temizlik (NPT)</td><td>${cleanOf(x.name)} saat · ${money(cleanOf(x.name)*NPTC)}</td></tr><tr><td>Operatör güveni</td><td>−10 puan</td></tr></table><p><small>İlave etmeden önce tankın boş yerine bak.</small></p>`,[['Tutanağı imzala',()=>{},'go']])},anim?6700:0)}
+ if(s.over==='blowout'&&blown!==s){blown=s;stopDrill();play('blow',6);[0,300,600,900,1200,1600].forEach(t=>setTimeout(()=>beep(45+Math.random()*25,.8,'sawtooth',.14),t))}
  if(s.phase==='collapsed'&&(fallenWell!==s||fallen!==s.ev.collapse)){fallenWell=s;fallen=s.ev.collapse;stopDrill();msg=s.log.find(l=>l.x.startsWith('KUYU ÇÖKTÜ'))?.x||msg;play('collapse',4.5);[0,250,500,900].forEach(t=>setTimeout(()=>beep(50+Math.random()*30,.6,'sawtooth',.12),t));const w=s;setTimeout(()=>{if(s===w&&!$('game').hidden){anim=null;ui();askSide()}},anim?4800:0)}
  ui();save();setTimeout(budgetCheck,0);if(s.over){const w=s,ms=anim?anim.dur*1000:0;setTimeout(()=>{if(s===w&&s.over)report()},ms)}};
 const askDir=()=>{if(s.phase!=='dir'||$('dlg').open)return;const F=FIELDS[s.fi],e={s:estimate(s,'s'),h:estimate(s,'h')},fs=F.f.filter(x=>x.to>F.kop);
@@ -631,74 +836,106 @@ const askDir=()=>{if(s.phase!=='dir'||$('dlg').open)return;const F=FIELDS[s.fi],
  <p><small><b>Yön verme zorluğu:</b> ${F.wild?'formasyonlar bilinmiyor, sürprize hazır ol.':fs.map(f=>`${f.n}: ${steerTxt(f.t)}`).join(' · ')}<br>Açı arttıkça kesinti zor taşınır, tork yükselir ve kuyu plandan sapabilir.</small></p>`,
  [['Dik devam et','v'],['Eğimli kaz','s'],['Yatay kaz','h']].map(([t,k])=>[t,()=>{choose(s,k);msg=s.log[0].x;beep(500,.2,'triangle',.08);after()}]).concat([['Sonra karar ver',()=>{},'go']]))};
 $('steer').onclick=()=>{if(steer(s)){play('steer',2);msg=s.log[0].x;beep(240,.3,'sine',.1);after()}};
-const doThaw=()=>{stopDrill();if(thaw(s)){clearInterval(jobTimer);jobTimer=setInterval(jobTick,1000);msg=`Makinist hatları açıyor, ${THAW.sec} saniye sürer.`;beep(320,.15,'square',.07);setTimeout(()=>beep(420,.15,'square',.07),220)}after()};
+const doThaw=()=>{stopDrill();if(thaw(s)){msg=`Makinist hatları açıyor, ${THAW.sec} saniye sürer.`;beep(320,.15,'square',.07);setTimeout(()=>beep(420,.15,'square',.07),220)}after()};
 $('cbtn').onclick=()=>s.frozen&&!$('done').querySelector('.ready')?doThaw():$('done').querySelector('button')?.click();
-$('done').onclick=e=>{if(!e.target.closest('button'))return;stopDrill();if(s.phase==='dir'){askDir();return}if(s.phase==='collapsed'){askSide();return}
- if(s.phase==='casing'){const from=s.cased,err=runCasing(s);if(err){msg=err;ui();return}play('casing',4,from);msg=s.log[0].x;if(s.phase==='dir'){const w=s;setTimeout(()=>{if(s===w&&!$('game').hidden)askDir()},anim?4100:0)}}
+const askBop=next=>{if(!canBop(s)){next?.();return}ask('BOP takılsın mı?',`<p>İlk casing indi. Companyman BOP öneriyor: <b>${money(BOP.c)}</b>, ${BOP.h} saat.</p><p><b>BOP varsa</b> geliş (kick) olduğunda kuyuyu hemen kapatıp emniyete alırsın.<br><b>BOP yoksa</b> kuyu akarken çamuru ağırlaştırman gerekir, yetişmezse blowout olur.</p>`,[[`BOP tak · ${money(BOP.c)}`,()=>{const w=s;setBop(s);msg=s.log[0].x;[392,523,659].forEach((f,i)=>setTimeout(()=>beep(f,.2,'triangle',.08),700+i*120));after();play('bop',2.6);next&&setTimeout(()=>{if(s===w&&!$('dlg').open)next()},anim?2700:0)},'go'],['Şimdi takma',()=>{note(s,'BOP takılmadı, risk kabul edildi.',true);after();next&&setTimeout(next,0)}]])};
+$('bop').onclick=()=>askBop();
+let sure=false;$('done').onclick=e=>{if(!e.target.closest('button'))return;if(!s.spud){doSpud();return}stopDrill();if(s.phase==='dir'){askDir();return}if(s.phase==='collapsed'){askSide();return}
+ if(s.phase==='casing'){if(s.reamAll){if(reamAll(s)){play('rall',6);msg=s.log[0].x;beep(140,.6,'sawtooth')}after();return}
+  const rk=casingRisk(s);if(!prepLeft(s)&&rk&&s.cut<=25&&s.drag<=50&&!sure){ask('Kuyu temizliği şüpheli',`<p>${PREP} tur yapıldı ama elekte hâlâ malzeme var: kesinti <b>%${Math.round(s.cut)}</b>, yıkıntı <b>%${Math.round(s.caving)}</b>.</p><p>Şimdi inersen casingin yarı yolda oturma riski <b>%${Math.round(rk*100)}</b> (${SEAT.h} saat, ${money(SEAT.c)}). Oturursa boru sökülür ve kuyu baştan sona yeniden taranır. Bir sirkülasyon daha yapabilir ya da hi-vis basabilirsin.</p>`,[['Önce kuyuyu temizle',()=>{},'go'],['Riski al, casing indir',()=>{sure=true;$('done').querySelector('button')?.click();sure=false}]]);return}
+  const from=s.cased,err=runCasing(s);if(err){msg=err;if(s.reamAll){play('cseat',5);[1700,1950,2200].forEach(t=>setTimeout(()=>beep(70,.35,'sawtooth',.12),t))}beep(200,.3,'square',.06);after();return}play('casing',4,from);msg=s.log[0].x;const w=s;setTimeout(()=>{if(s!==w||$('game').hidden)return;const dir=()=>{if(s.phase==='dir')askDir()};from?dir():askBop(dir)},anim?4100:0)}
  else if(perforate(s)){play('perf',3.5);msg=s.log[0].x;beep(90,.6,'sawtooth',.1)}
  else if(produce(s)){play('prod',5);msg=s.log[0].x}
  after()};
-const tick=()=>{if($('dlg').open)return;const e=step(s);beep(60+Math.random()*20,.08,'sawtooth',.015);if(e){msg=e;stopDrill();beep(s.kick?880:520,s.kick?.8:.25,'square',.08)}if(s.over)stopDrill();after()};
-$('drill').onclick=()=>{if(running)stopDrill();else{running=true;msg='Sondaj sürüyor…';timer=setInterval(tick,650);tick()}ui()};
+const doSpud=()=>{const low=spud(s);if(low.length){msg='Companyman spud vermedi. Yarıdan fazla dolmayan: '+low.map(x=>`${x[0]} ${Math.round(x[1])}/${x[2]} bbl`).join(', ')+'.';beep(200,.3,'square',.06)}else{msg=`Spud verildi! İlk aralık programı: ${progText(prog(s))}.`;[520,660].forEach((f,i)=>setTimeout(()=>beep(f,.25,'triangle',.09),i*160))}after()};
+// ana saat: 2,5 gerçek saniye = 1 kuyu saati. Uzun işlem animasyonlarında ve pencere açıkken durur
+const HOLD=new Set(['bop','casing','perf','prod','collapse','spill','blow','resc','side','ream','wiper','rall','cseat']);
+let last=performance.now(),uiT=0,beepT=0,saveT=0;
+const tick=()=>{const now=performance.now(),dt=Math.min(.6,(now-last)/1000);last=now;if(!s||s.over||document.hidden||$('game').hidden||$('dlg').open||(anim&&HOLD.has(anim.k)))return;
+ const was=[s.phase,s.kick,s.stuck,s.over].join(),done=wait(s,dt);let e=null;
+ if(done){msg=s.log[0].x;beep(660,.2,'triangle',.08)}
+ if(running){e=step(s,Math.random,dt/HSEC);if(now-beepT>650){beepT=now;beep(60+Math.random()*20,.08,'sawtooth',.015)}}else if(s.phase!=='collapsed'||!s.lost)idle(s,dt/HSEC);
+ // sondajı yalnız ciddi olaylar durdurur; kaçak ve program uyarıları sürerken müdahale edilir
+ const changed=was!==[s.phase,s.kick,s.stuck,s.over].join(),air=running&&vol(s.a)<=MIN;
+ if(e){msg=e;beep(s.kick?880:520,s.kick?.8:.25,'square',.08)}
+ if(changed||air)stopDrill();
+ if(done||e||changed||s.alarm||s.nag||s.spilled){after();return}
+ if(now-saveT>5000){saveT=now;save();budgetCheck()}
+ if(now-uiT>450){uiT=now;ui()}else budgetBar()};
+setInterval(tick,200);
+$('drill').onclick=()=>{if(!s.spud){doSpud();return}if(running){stopDrill();msg='Sondaj durdu. Kule beklediği her saat NPT yazar: saati '+money(NPTC)+'.'}else{running=true;s.idle=0;msg='Sondaj sürüyor…'}ui()};
 const RT=['Yavaş ilerleme: kuyu daha uzun açık kalır. Barit çökebilir (MW düşer), sıcaklık emülgatörü yorar. MW ve ES’i izle.','Normal ilerleme: programı düzenli testle takip et.','Hızlı ilerleme: kesinti ve ince katı artar, secondary ve kireç tükenir, ECD yükselir. Debi, YP, santrifüj ve ES’i izle.'];
 $('rop').onclick=()=>{s.rop=(s.rop+1)%3;msg=RT[s.rop];note(s,msg);ui()};
-$('flow').onclick=()=>{s.flow=(s.flow+1)%3;msg=`Debi ${FN[s.flow].toLowerCase()}: ${FLOW[dia(s)][s.flow]} gpm.`+(s.flow===2?' Temizlik artar, ECD yükselir.':s.flow===0?' ECD düşer, kesinti birikebilir.':'');ui()};
-$('ream').onclick=()=>{if(ream(s)){play('ream',3.5);msg=s.log[0].x;beep(140,.5,'sawtooth');after()}};
+$('flow').onclick=()=>{const b0=spp(s);s.flow=(s.flow+1)%3;const pc=pumpCheck(s);tell('flow',null,b0);msg=pc||`Debi ${FN[s.flow].toLowerCase()}: ${FLOW[dia(s)][s.flow]} gpm.`+(s.flow===2?' Temizlik artar, ECD yükselir.':s.flow===0?' ECD düşer, kesinti birikebilir.':'');ui()};
+$('ream').onclick=()=>{if(s.phase==='casing'&&s.reamAll){$('done').querySelector('button')?.click();return}if(ream(s)){play(rigOf(s).td?'ream':'wiper',rigOf(s).td?3.5:5.5);msg=s.log[0].x;beep(140,.5,'sawtooth');after()}};
 $('test').onclick=()=>{test(s);play('test',2.2);msg=s.log[0].x;beep(900,.1,'sine',.06);after()};
 const ask=(title,body,buttons)=>{$('dt').textContent=title;$('db').innerHTML=body;$('dr').replaceChildren(...buttons.map(([t,fn,c])=>{const b=document.createElement('button');b.textContent=t;if(c)b.className=c;b.onclick=()=>{$('dlg').close();fn?.()};return b}));if(!$('dlg').open)$('dlg').showModal()};
 $('dlg').addEventListener('cancel',e=>e.preventDefault());
-const doTreat=k=>{treat(s,k);play(k,k==='sh'||k==='cen'?3:2.2);msg=A[k].n+': uygulandı.'+(k==='bar'?' Barit ES\'i düşürür; testle kontrol et.':'');beep(190,.12,'sine',.12);after()};
-$('shear').onclick=()=>{if(can(s,'sh'))doTreat('sh')};
-$('add').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(!k||!can(s,k))return;
+// işlem sonrası mühendis sonucu söyler: çözüm seçmek oyuncunun işi
+const psi=x=>x.toLocaleString('tr-TR')+' psi',owrNow=p=>`${Math.round(p.owr*100)}/${100-Math.round(p.owr*100)}`;
+const tell=(k,b,b0)=>{const p=props(s.a),x=spp(s),dn=`SPP ${psi(x)}`;if(!s.spud)return;
+ if(k==='hv')say(p.thick<1?`Hi-vis kuyuda, elekte kesinti artacak. ${dn}.`:p.thick<8?`Bir hi-vis daha girdi, çamur kalınlaştı. ${dn}, normali ${psi(sppRef(s))}.`:`Hi-vis üst üste bindi! ${dn}, ECD ${ecd(s).toFixed(2)}. Sınır ${form(s).fg} ppg.`);
+ else if(b?.thick>1){if(k==='o')say(`Dizel inceltti, ${dn}. Ama OWR ${owrNow(p)}, ağırlık ${p.mw.toFixed(2)} oldu.`);
+  if(k==='cen')say(`Santrifüj ince katıyı aldı, ${dn}. Biraz barit gitti, ağırlık ${p.mw.toFixed(2)}.`);
+  if(k==='tr')say(`Yeni çamur reolojiyi düşürdü, ${dn}. Ağırlık da ${p.mw.toFixed(2)} ppg’ye indi.`)}
+ if(k==='flow')say(s.flow===0?`Debi düştü, ${dn}. Ama kesinti zor çıkar, hızlı gidersek pack-off olur.`:x>b0?`Debi arttı, temizlik iyileşir. ${dn}, ECD ${ecd(s).toFixed(2)}.`:`Debi normale indi, ${dn}.`)};
+const doTreat=k=>{const b=props(s.a);treat(s,k);const pc=pumpCheck(s);play(k,k==='hv'?6:k==='sh'||k==='cen'?3:2.2);msg=pc||(k==='hv'?s.log.find(l=>l.x.startsWith('Hi-vis'))?.x:A[k].n+': uygulandı.'+(k==='bar'?' Barit ES\'i düşürür; testle kontrol et.':''));tell(k,b);beep(190,.12,'sine',.12);after()};
+const unpack=k=>{if(!fix(s,k)){msg='Organofilik kil stoğu yetersiz: hi-vis için 20 çuval gerekli.'}else{play(k,k==='hv'?6:4);msg=s.log[0].x;beep(s.stuck?120:700,.4,'sawtooth')}after()};
+$('shear').onclick=()=>{if(s.stuck==='pack')unpack('circ');else if(can(s,'sh'))doTreat('sh')};
+$('hivis').onclick=()=>{if(s.stuck==='pack')unpack('hv');else if(can(s,'hv'))doTreat('hv')};
+$('add').onclick=e=>addChem(e.target.closest('button')?.dataset.k);
+const addChem=k=>{if(!k||!can(s,k))return;
  const R=why(s,k),p=REPS[s.ri].p*(s.ri===1&&!['bar','p','s','g','c','cen'].includes(k)?0:1);
  if(!R||Math.random()>=p){doTreat(k);return}
  const opts=R.map(r=>[r,Math.random()]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
  ask(REPS[s.ri].n+' soruyor',`<p>“${A[k].n} eklemek istiyorsun. Gerekçen ne?”</p>`,[...opts.map(([t,ok])=>[t,()=>{if(ok){s.trust=Math.min(100,s.trust+4);note(s,'Temsilci onayladı: '+A[k].n+'.');doTreat(k)}else{s.trust=Math.max(0,s.trust-10);spend(s,'Problem ve arıza',1500);pass(s,.5);msg='Temsilci ikna olmadı. İlave yapılmadı, 30 dakika kaybettin.';note(s,msg,true);after()}}]),['Vazgeç, ekleme',null,'go']])};
+$('chem').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.buy){const[k,v]=b.dataset.buy.split(':');const ok=buy(s,k,+v);msg=ok?`${STK[k].n}: ${VEH[v].n} yola çıktı, 5 saniyede gelir.`:s.jobs.some(j=>j.k==='c_'+k)?'Bu kimyasalın siparişi zaten yolda.':'Kimyasal sahasında yer yok.';beep(260,.15,'sine',.08);after()}else addChem(b.dataset.k)};
 $('tact').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(!k)return;
- const ok={die:()=>order(s,'die'),brine:()=>order(s,'brine'),mix:()=>prepare(s),tr:()=>transfer(s)}[k]();if(ok&&s.phase!=='collapsed'&&(k==='mix'||k==='tr'))play(k,3);
- msg=ok?{die:'Dizel siparişi verildi, 30 saniyede gelir.',brine:'Brine siparişi verildi, 20 saniyede gelir.',mix:'150 bbl yedek çamur hazırlanıyor, 15 saniye sürer.',tr:'Yedek çamur aktife aktarıldı.'}[k]:s.frozen&&(k==='mix'||k==='tr')?'Hatlar donuk: önce makinist hatları açmalı.':k==='mix'?'Hazırlanamıyor: dizel/brine yetersiz, yedek tank dolu ya da hazırlık sürüyor.':k==='tr'?'Aktarılamıyor: yedek çamur yok ya da aktif tank dolu.':'Sipariş zaten yolda.';after()};
-$('emer').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k==='thaw'){doThaw();return}if(FIX[k]){if(!fix(s,k)){msg='Spot pill için tankta 30 bbl dizel gerekli.'}else{play(k,3);msg=s.log[0].x;beep(s.stuck?120:700,.4,'sawtooth')}}else if(k==='shut'){shutIn(s);play('shut',1.5);msg=`Kuyu kapalı. MW en az ${killMW(s)} ppg olunca "Kuyuyu öldür"e bas.`}else if(k==='kill'){const ok=kill(s);if(ok)play('kill',4);msg=ok?'Kuyu kontrol altında.':`Önce MW'yi ${killMW(s)} ppg'ye çıkar.`}else return;after()};
+ const ok={die:()=>order(s,'die'),brine:()=>order(s,'brine'),mix:()=>prepare(s),tr:()=>{const b=props(s.a),o=transfer(s);if(o)tell('tr',b);return o}}[k]();if(ok&&s.phase!=='collapsed'&&(k==='mix'||k==='tr'))play(k,3);
+ msg=ok?{die:'Dizel siparişi verildi, 30 saniyede gelir.',brine:'Brine siparişi verildi, 20 saniyede gelir.',mix:MIXV+' bbl yedek çamur hazırlanıyor, 15 saniye sürer.',tr:'Yedek çamur aktife aktarıldı.'}[k]:s.frozen&&(k==='mix'||k==='tr')?'Hatlar donuk: önce makinist hatları açmalı.':k==='mix'?(mixLack(s).length?'Hazırlanamıyor, yetersiz: '+mixLack(s).join(', ')+'.':'Hazırlık zaten sürüyor.'):k==='tr'?'Aktarılamıyor: yedek çamur yok.':'Sipariş zaten yolda.';after()};
+$('emer').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k==='thaw'){doThaw();return}if(FIX[k]){if(!fix(s,k)){msg=k==='hv'?'Hi-vis için 20 çuval organofilik kil gerekli.':'Spot pill için tankta 30 bbl dizel gerekli.'}else{play(k,k==='hv'?6:3);msg=s.log[0].x;beep(s.stuck?120:700,.4,'sawtooth')}}else if(k==='shut'){shutIn(s);play('shut',1.5);msg=s.log[0].x}else if(KILL[k]){const ok=kill(s,k);if(ok)play('kill',4);msg=ok?s.log[0].x:`Önce ağırlığı ${killMW(s)} ppg'ye çıkar: barit ekle.`}else return;after()};
 const gauge=(n,v,cls='')=>`<div class="s ${cls}"><b>${v}</b>${n}</div>`;
 const jobText=j=>j.k==='mix'&&s.frozen?'hat dondu, bekliyor':`${j.k==='mix'?'hazırlanıyor':j.k==='thaw'?'makinist çalışıyor':'yolda'} · ${Math.ceil(j.left??10)} sn`;
-// geri sayım; sondaj durmuşsa beklerken kule saati de işler
-const jobTick=()=>{if(!s||s.over||(s.phase==='collapsed'&&!s.jobs.some(j=>j.k==='thaw'))||!s.jobs.length||document.hidden||$('game').hidden||$('dlg').open)return;
- const kicked=s.kick;if(!running&&!s.jobs.some(j=>j.k==='thaw'))pass(s,.1);const done=wait(s,1);
- if(done)msg=s.log[0].x;
- budgetBar();setTimeout(budgetCheck,0);
- if(done||s.alarm||s.phase==='collapsed'||s.over||kicked!==s.kick){if(done)beep(660,.2,'triangle',.08);after();return}
- for(const j of s.jobs){const e=document.querySelector(`[data-job="${j.k}"]`);if(e)e.textContent=jobText(j)}};let jobTimer=setInterval(jobTick,1000);
 const budgetBar=()=>{const F=FIELDS[s.fi],L=limit(s),B=planned(s),over=s.cost>B,left=L-s.cost;
- $('budget').innerHTML=`<div class="${over?'over':''}"><div class="bb"><div>Bütçe (AFE)<br><b>${money(B)}</b>${s.extra?`<br>+ ${money(s.extra)} ek`:''}</div><div>Gerçekleşen<br><b>${money(s.cost)}</b><br>%${Math.round(s.cost/B*100)}</div><div class="left">${left<0?'Aşım':'Kalan'}<br><b>${money(Math.abs(left))}</b></div><div>Süre: plan / gerçek<br><b>${planDays(s)} / ${(s.t/24).toFixed(1)} gün</b></div></div><div class="bar"><i style="width:${lim(s.cost/L*100,0,100)}%"></i></div></div>`};
-const ui=()=>{budgetBar();const p=props(s.a),f=form(s),F=FIELDS[s.fi],R=prog(s),w=R.mw,r=s.read,old=!r||s.t-r.t>2||s.d-r.d>60;
+ $('budget').innerHTML=`<div class="${over?'over':''}"><div class="bb"><div>Bütçe <b>${money(B)}</b>${s.extra?' +ek':''}</div><div>Harcanan <b>${money(s.cost)}</b></div><div class="left">${left<0?'Aşım':'Kalan'} <b>${money(Math.abs(left))}</b></div><div>Gün <b>${(s.t/24).toFixed(1).replace('.',',')} / ${planDays(s)}</b></div></div><div class="bar"><i style="width:${lim(s.cost/L*100,0,100)}%"></i></div></div>`};
+// içerik değişmediyse DOM'a dokunma: tıklama ve kaydırma bozulmaz
+const P=new Proxy({},{set:(_,k,v)=>{put(k,v);return true}});
+// kimyasal kartları bir kez kurulur, sonra yalnız sayılar değişir
+let chemWell=null;const chemUI=()=>{if(chemWell!==s){chemWell=s;$('chem').innerHTML=Object.entries(STK).map(([k,x])=>`<div class="ch" data-c="${k}"><b><i style="background:${CHC[k]}"></i>${x.n}</b><div class="lv"><i></i></div><span class="q"></span><button data-k="${k}">Ekle ${x.u} ${x.b}</button><div class="v">${VEH.map((v,i)=>`<button data-buy="${k}:${i}">+${x.pack[i]}<small>${v.n}</small><small>${money(buyCost(k,i))}</small></button>`).join('')}</div></div>`).join('')}
+ for(const el of $('chem').children){const k=el.dataset.c,x=STK[k],q=s.stk[k],j=s.jobs.find(j=>j.k==='c_'+k);el.querySelector('.lv i').style.width=q/x.max*100+'%';el.classList.toggle('low',q<x.u*2);el.querySelector('.q').textContent=j?`Stok ${Math.floor(q)} ${x.b} · ${VEH[j.v].n} ${Math.ceil(j.left)} sn`:`Stok ${Math.floor(q)} ${x.b}`;
+  el.querySelector('[data-k]').disabled=!can(s,k);el.querySelectorAll('[data-buy]').forEach((b,i)=>b.disabled=!!s.over||!!j||q+x.pack[i]>x.max)}};
+const ui=()=>{budgetBar();const p=props(s.a),f=form(s),F=FIELDS[s.fi],R=prog(s),w=R.mw,r=s.read,old=!r||s.t-r.t>12||s.d-r.d>60;
  $('title').textContent=`${F.n} · ${Math.round(s.d)} / ${F.f.at(-1).to} m`+(s.dir?` · MD ${Math.round(s.md)} m`:'');
- $('test').disabled=!!s.over;$('shear').disabled=!can(s,'sh');$('steer').hidden=!s.dir;$('steer').disabled=!canSteer(s);
+ $('test').disabled=!!s.over;P.test=`Çamur testi<small>${s.spud&&!s.tested?'Bugün yapılmadı!':'ES, OWR, YP · 15 dk'}</small>`;$('test').classList.toggle('due',!!s.spud&&!s.tested&&!s.over);$('bop').hidden=!canBop(s);$('shear').disabled=!can(s,'sh');$('hivis').disabled=!can(s,'hv')&&!(s.stuck==='pack'&&s.stk.g>=20);P.hivis=`Hi-vis pili bas<small>${s.stk.g<20?'Organofilik kil yok':'Kesintiyi süpür · 30 dk'}</small>`;$('steer').hidden=!s.dir;$('steer').disabled=!canSteer(s);
  const nx=F.f[F.f.findIndex(x=>x.to===f.to)+1];
- $('form').innerHTML=`<b>${f.n}</b> · ${hard(f)}, ${f.rop} m/sa · ${inch(dia(s))} · aralık ${R.from} – ${R.to} m · dip ${bht(s)} °C${F.wild?R.revised?' · program revize':' · tahmini program':''}<br><small>Hedef: ${s.tgt?s.tgt+' m doğuda':'kuyunun altında'}${F.wild?' (tahmini)':''} · ${s.dir?`${DIRC[s.dir].n}, açı ${deg(place(s).inc)}°, yatay ${Math.round(place(s).x)} m`:s.d<F.kop||s.phase==='dir'?`yön seçimi ${F.kop} m’de`:'dik kuyu'}</small>${nx?`<br><small>Sıradaki (${f.to} m): ${nx.n}</small>`:''}`;
- const chk=(n,want,have,ok,stale)=>`<tr><td>${n}</td><td><b>${want}</b></td><td style="color:${ok===null?'#777':ok?'#0a7a3d':'#c40f27'};font-weight:700">${have}${ok===null?'':ok?' ✓':' ✗'}${stale?' (eski)':''}</td></tr>`;
+ P.form=`<b>${f.n}</b> · ${hard(f)}, ort. ${ropNet(s,f).toFixed(1).replace('.',',')} m/sa · ${inch(dia(s))} · aralık ${R.from} – ${R.to} m · dip ${bht(s)} °C${F.wild?R.revised?' · program revize':' · tahmini program':''} · <small>Hedef: ${s.tgt?s.tgt+' m doğuda':'kuyunun altında'}${F.wild?' (tahmini)':''} · ${s.dir?`${DIRC[s.dir].n}, açı ${deg(place(s).inc)}°, yatay ${Math.round(place(s).x)} m`:s.d<F.kop||s.phase==='dir'?`yön seçimi ${F.kop} m’de`:'dik kuyu'}</small>${nx?`<small> · Sıradaki (${f.to} m): ${nx.n}</small>`:''}`;
+ const chk=(n,want,have,ok,stale)=>`<div class="${ok===null?'':ok?'ok':'no'}">${n}<b>${want}</b>Şimdi: <strong>${have}${ok===null?'':ok?' ✓':' ✗'}</strong>${stale?' (eski)':''}</div>`;
  const got=r?{es:r.es,owr:r.owr,mw:p.mw}:p,ck=inSpec(got,R);
- $('prog').innerHTML=`<h3>Çamur programı${F.wild?R.revised?' (revize)':' (tahmin)':''} · ${R.from} – ${R.to} m · ${inch(R.hole)}</h3><table class="pg"><tr><td></td><td>İstenen</td><td>Mevcut</td></tr>${chk('MW, ppg',w[0]+' – '+w[1],p.mw.toFixed(2),inSpec(p,R).mw)}${chk('ES, V','en az '+R.es,r?r.es:'test yap',r?ck.es:null,r&&old)}${chk('OWR',owrTxt(R.owr),r?`${Math.round(r.owr*100)}/${100-Math.round(r.owr*100)}`:'test yap',r?ck.owr:null,r&&old)}</table><p><small>Program uyumu: %${compliance(s)}</small></p>`;
- $('all').innerHTML=`<table class="pg"><tr><td>Aralık</td><td>MW</td><td>ES ≥</td><td>OWR</td></tr>${programs[s.fi].map(x=>revise(s,x)).map(x=>`<tr${x.from===R.from?' style="background:#ffe9d9;font-weight:700"':''}><td>${x.from}–${x.to} m<br><small>${inch(x.hole)}</small></td><td>${x.mw[0]}–${x.mw[1]}</td><td>${x.es}</td><td>${owrTxt(x.owr)}</td></tr>`).join('')}</table>`;
- $('drill').textContent=running?'Durdur':'Sondaja başla';$('drill').disabled=s.kick||!!s.stuck||!!s.over||!!s.phase||s.jobs.some(j=>j.k==='thaw');
+ P.prog=`<h3>Çamur programı${F.wild?R.revised?' (revize)':' (tahmin)':''} · ${R.from} – ${R.to} m · ${inch(R.hole)} <small>uyum %${compliance(s)}</small></h3><div class="pr">${chk('MW, ppg',w[0]+' – '+w[1],p.mw.toFixed(2),inSpec(p,R).mw)}${chk('ES, V','en az '+R.es,r?r.es:'test yap',r?ck.es:null,r&&old)}${chk('OWR',owrTxt(R.owr),r?`${Math.round(r.owr*100)}/${100-Math.round(r.owr*100)}`:'test yap',r?ck.owr:null,r&&old)}</div>`;
+ P.all=`<table class="pg"><tr><td>Aralık</td><td>MW</td><td>ES ≥</td><td>OWR</td></tr>${programs[s.fi].map(x=>revise(s,x)).map(x=>`<tr${x.from===R.from?' style="background:#ffe0bd;font-weight:700"':''}><td>${x.from}–${x.to} m<br><small>${inch(x.hole)}</small></td><td>${x.mw[0]}–${x.mw[1]}</td><td>${x.es}</td><td>${owrTxt(x.owr)}</td></tr>`).join('')}</table>`;
+ $('drill').textContent=running?'Durdur':s.spud?'Sondaja başla':'Spud iste';$('drill').disabled=s.kick||!!s.stuck||!!s.over||!!s.phase||s.jobs.some(j=>j.k==='thaw');
+ $('wait').textContent=!s.spud?'Kira ve gün sayacı spud ile başlar. Yarıdan fazla dolmalı: '+(tanksOf(s).filter(x=>x[1]<=x[2]/2).map(x=>x[0]).join(', ')||'hepsi hazır'):!running&&isIdle(s)?`Kule duruyor, NPT işliyor: ${nptH(s)} saat · ${money(s.parts.NPT||0)}`:'';
  const ready=s.phase&&!s.over&&!s.kick&&!s.stuck,sec=FIELDS[s.fi].sec.find(x=>s.cased<x[0]),name=sec?CSG[sec[1]]:'';
- const dn=s.phase==='collapsed'?canRescue(s)?['Kuyuyu kurtar','Kuyu çöktü · 3 yöntem']:['Sidetrack ya da terk','Kurtarılamadı, karar ver']:s.phase==='dir'?['Kuyu yönünü seç','Dik, eğimli ya da yatay']:s.phase==='perf'?['Perforasyon yap','Üretim zonunu del · $60.000']:s.phase==='prod'?['Üretime al','Kuyuyu tamamla · $45.000']:sec?[`${name} casing indir`,ready?'Koruma borusu + çimento':`${sec[0]} m’de açılır · ${Math.max(0,Math.round(sec[0]-s.d))} m kaldı`]:null;
- $('done').innerHTML=dn&&!s.over?`<button ${ready?'class="ready"':'disabled'}>${dn[0]}<small>${dn[1]}</small></button>`:'';
- $('cbtn').hidden=!ready||anim?.k==='collapse';const lft=s.phase==='perf'||s.phase==='prod';$('cbtn').style.left=lft?'8px':'auto';$('cbtn').style.right=lft?'auto':'8px';$('cbtn').textContent=ready?(s.phase==='dir'||s.phase==='collapsed'?'↪ ':'⬇ ')+dn[0]:'';const thawing=s.jobs.some(j=>j.k==='thaw'),cold=s.frozen&&!s.over&&!(s.kick&&!s.shut);if(!ready&&cold&&!thawing){$('cbtn').hidden=false;$('cbtn').textContent='❄ Makinist çağır, hatları aç'}
- $('flow').innerHTML=`Debi: ${FN[s.flow]}<small>${FLOW[dia(s)][s.flow]} gpm · değiştir</small>`;$('ream').innerHTML=rigOf(s).td?'Geri tarama<small>Tork düşür · 2 saat</small>':'Kısa manevra<small>Backream yok · 5 saat</small>';$('ream').disabled=s.kick||!!s.stuck||!!s.over||s.phase==='perf'||s.phase==='prod'||s.phase==='collapsed';
- $('rop').innerHTML=`İlerleme: ${['Yavaş','Normal','Hızlı'][s.rop]}<small>değiştir</small>`;
- $('emer').innerHTML=(cold?`<button class="alarm" data-k="thaw" ${thawing?'disabled':''}>Donan hatları aç<small>${thawing?`<span data-job="thaw">${jobText(s.jobs.find(j=>j.k==='thaw'))}</span>`:`Makinist · ${THAW.h} saat · ${money(THAW.c)}`}</small></button>`:'')+(s.kick?(s.shut?`<button class="alarm" data-k="kill">Kuyuyu öldür<small>MW ≥ ${killMW(s)} ppg · 6 saat</small></button>`:'<button class="alarm" data-k="shut">KUYUYU KAPAT</button>'):s.stuck?Object.entries(FIX).map(([k,x])=>`<button class="alarm" data-k="${k}">${x.n}<small>${x.h} saat · ${money(x.c)}</small></button>`).join('')+`<p style="grid-column:1/-1;margin:0"><b>${STUCK[s.stuck]}</b> · deneme ${s.tries}/4</p>`:'');
+ const dn=s.phase==='collapsed'?canRescue(s)?['Kuyuyu kurtar','Kuyu çöktü · 3 yöntem']:['Sidetrack ya da terk','Kurtarılamadı, karar ver']:s.phase==='dir'?['Kuyu yönünü seç','Dik, eğimli ya da yatay']:s.phase==='perf'?['Perforasyon yap','Üretim zonunu del · $60.000']:s.phase==='prod'?['Üretime al','Kuyuyu tamamla · $45.000']:s.phase==='casing'&&s.reamAll?['Baştan sona reaming yap',`Boru söküldü · ${reamAllH(s)} saat, sonra casing`]:sec?[`${name} casing indir`,ready?prepLeft(s)?'Önce '+prepCount(s):casingRisk(s)?'Kuyu temizliği şüpheli':'Koruma borusu + çimento':`${sec[0]} m’de açılır · ${Math.max(0,Math.round(sec[0]-s.d))} m kaldı`]:null;
+ P.done=dn&&!s.over?`<button ${ready?'class="ready"':'disabled'}>${dn[0]}<small>${dn[1]}</small></button>`:'';
+ $('cbtn').hidden=!ready||['collapse','cseat','rall'].includes(anim?.k);const lft=s.phase==='perf'||s.phase==='prod';$('cbtn').style.left=lft?'8px':'auto';$('cbtn').style.right=lft?'auto':'8px';$('cbtn').textContent=ready?s.reamAll&&s.phase==='casing'?'↕ '+dn[0]:prepLeft(s)?'Kuyuyu hazırla: '+prepCount(s):(s.phase==='dir'||s.phase==='collapsed'?'↪ ':'⬇ ')+dn[0]:'';{const l=!s.kick&&!s.stuck&&prepLeft(s);$('shear').classList.toggle('due',!!l&&l.sh>0);$('ream').classList.toggle('due',!!l&&l.rm>0||(s.phase==='casing'&&!!s.reamAll))}const thawing=s.jobs.some(j=>j.k==='thaw'),cold=s.frozen&&!s.over&&!(s.kick&&s.bop&&!s.shut);if(!ready&&cold&&!thawing){$('cbtn').hidden=false;$('cbtn').textContent='❄ Makinist çağır, hatları aç'}
+ P.flow=`Debi: ${FN[s.flow]}<small>${FLOW[dia(s)][s.flow]} gpm · değiştir</small>`;P.ream=rigOf(s).td?'Geri tarama<small>Tork düşür · 2 saat</small>':'Kısa manevra<small>Backream yok · 5 saat</small>';$('ream').disabled=s.kick||!!s.stuck||!!s.over||s.phase==='perf'||s.phase==='prod'||s.phase==='collapsed';
+ P.rop=`İlerleme: ${['Yavaş','Normal','Hızlı'][s.rop]}<small>değiştir</small>`;
+ P.emer=(cold?`<button class="alarm" data-k="thaw" ${thawing?'disabled':''}>Donan hatları aç<small>${thawing?'<span data-job="thaw"></span>':`Makinist · ${THAW.h} saat · ${money(THAW.c)}`}</small></button>`:'')+(s.kick?`<p style="grid-column:1/-1;margin:0"><b>${s.shut?`Kuyu kapalı · ${pressTxt(s)}`:`GELİŞ VAR · tank artışı +${Math.round(s.gain)} bbl (90 bbl'de blowout) · gereken MW ${killMW(s)} ppg`}</b></p>`+(s.bop&&!s.shut?'<button class="alarm" data-k="shut">KUYUYU KAPAT<small>BOP</small></button>':'')+killSet(s).map(k=>{const x=KILL[k],ok=canKill(s,k);return`<button class="alarm" data-k="${k}" ${ok?'':'disabled'}>${x.n}<small>${ok?x.d:`önce MW ≥ ${killMW(s)} ppg`} · ${x.h} saat</small></button>`}).join(''):s.stuck?Object.entries(FIX).map(([k,x])=>`<button class="alarm" data-k="${k}">${x.n}<small>${x.h} saat · ${money(x.c)}</small></button>`).join('')+`<p style="grid-column:1/-1;margin:0"><b>${STUCK[s.stuck]}</b> · deneme ${s.tries}/4</p>`:'');
  $('msg').textContent=msg;
- $('stats').innerHTML=gauge('MW, ppg',p.mw.toFixed(2),p.mw<w[0]||p.mw>w[1]?'bad':'ok')+gauge('ECD, ppg',ecd(s).toFixed(2),ecd(s)>f.fg||ecd(s)<f.pp?'bad':'')+gauge('ES, V (test)',r?r.es:'?',(r&&r.es<F.es?'bad':'')+(old?' old':''))+gauge('OWR (test)',r?`${Math.round(r.owr*100)}/${100-Math.round(r.owr*100)}`:'?',old?'old':'')+gauge('YP (test)',r?Math.round(r.yp):'?',(r&&r.yp<14?'bad':'')+(old?' old':''))+gauge('Kesinti birikimi',Math.round(s.cut)+'%',s.cut>35?'bad':'')+gauge('Tork / sürtünme',Math.round(s.drag)+'%',s.drag>65?'bad':'')+(s.dir?gauge('Plandan sapma',Math.round(s.dev)+'%',s.dev>40?'bad':''):'')+(s.low>0?gauge('Düşük ağırlık süresi',`${s.low.toFixed(1)}/${LOWMAX} sa`,'bad'):'')+gauge('Kuyu sağlığı',Math.round(s.health)+'%',s.health<60?'bad':'')+gauge('Operatör güveni',s.trust+'%',s.trust<40?'bad':'')+gauge('Maliyet',money(s.cost),s.cost>limit(s)?'bad':'')+gauge(clock(s.t+8),Math.round(s.t)+' sa');
- $('add').innerHTML=Object.entries(A).filter(([k])=>k!=='sh').map(([k,a])=>`<button data-k="${k}" ${can(s,k)?'':'disabled'}>${a.n}<small>${a.q}${a.c?' · '+money(a.c):''}</small></button>`).join('');
+ P.stats=gauge('MW, ppg',p.mw.toFixed(2),p.mw<w[0]||p.mw>w[1]?'bad':'ok')+gauge('ECD, ppg',ecd(s).toFixed(2),ecd(s)>f.fg||ecd(s)<f.pp?'bad':'')+(()=>{const x=spp(s),n=sppRef(s);return gauge(x?`SPP, psi<br><small>normali ${n.toLocaleString('tr-TR')}</small>`:'SPP, psi',x?x.toLocaleString('tr-TR'):'0',x>n*1.12||x>rigOf(s).psi*.95?'bad':'')})()+gauge('ES, V (test)',r?r.es:'?',(r&&r.es<F.es?'bad':'')+(old?' old':''))+gauge('OWR (test)',r?`${Math.round(r.owr*100)}/${100-Math.round(r.owr*100)}`:'?',old?'old':'')+gauge('YP (test)',r?Math.round(r.yp):'?',(r&&r.yp<14?'bad':'')+(old?' old':''))+gauge('Kesinti birikimi',Math.round(s.cut)+'%',s.cut>35?'bad':'')+gauge('Tork / sürtünme',Math.round(s.drag)+'%',s.drag>65?'bad':'')+(s.dir?gauge('Plandan sapma',Math.round(s.dev)+'%',s.dev>40?'bad':''):'')+(s.low>0?gauge('Düşük ağırlık süresi',`${s.low.toFixed(1)}/${LOWMAX} sa`,'bad'):'')+gauge('Kuyu sağlığı',Math.round(s.health)+'%',s.health<60?'bad':'')+gauge('Operatör güveni',s.trust+'%',s.trust<40?'bad':'')+gauge('NPT',nptH(s)+' sa',s.npt>24?'bad':'')+gauge('BOP',s.bop?(s.shut?'Kapalı':'Takılı'):'Yok',s.cased&&!s.bop?'bad':'')+(s.kick?gauge('Tank artışı','+'+Math.round(s.gain)+' bbl','bad'):'');
+ P.add=Object.entries(A).filter(([k])=>k==='o'||k==='w'||k==='cen').map(([k,a])=>`<button data-k="${k}" ${can(s,k)?'':'disabled'}>${a.n}<small>${a.q}${a.c?' · '+money(a.c):''}</small></button>`).join('');
  const bar=(n,v,max,label,min)=>`<div class="tk">${n}<span><i style="width:${lim(v/max*100,0,100)}%"></i>${min?`<em style="left:${min/max*100}%"></em>`:''}</span>${label}</div>`,rv=s.res?vol(s.res):0;
- $('tanks').innerHTML=bar('Aktif tank',p.V,CAP,Math.round(p.V)+' bbl',MIN)+bar('Yedek çamur',rv,CAP,Math.round(rv)+' bbl'+(s.res?` · ${props(s.res).mw.toFixed(1)} ppg`:''))+bar('Dizel',s.die,600,Math.round(s.die)+' bbl')+bar('Brine',s.brine,250,Math.round(s.brine)+' bbl');
- const busy=k=>{const j=s.jobs.find(x=>x.k===k);return j?`<span data-job="${k}">${jobText(j)}</span>`:null},off=s.over?'disabled':'';
- $('tact').innerHTML=`<button data-k="mix" ${off}>Yedek çamur hazırla<small>${busy('mix')||(s.frozen?'hat dondu':'150 bbl · dizel + brine')}</small></button><button data-k="tr" ${off}>Aktife aktar<small>${s.frozen?'hat dondu':'100 bbl yedek çamur'}</small></button><button data-k="die" ${off}>Dizel sipariş et<small>${busy('die')||'+300 bbl · $42.000'}</small></button><button data-k="brine" ${off}>Brine sipariş et<small>${busy('brine')||'+100 bbl · $6.000'}</small></button>`;
- $('log').innerHTML=s.log.map(l=>`<p class="${l.r?'r':''}">${l.d} m · ${clock(l.t+8)} — ${l.x}</p>`).join('');if(still.matches)draw(0)};
+ P.tanks=bar('Aktif tank',p.V,CAP,Math.round(p.V)+' bbl',MIN)+bar('Yedek çamur',rv,CAP,Math.round(rv)+' bbl'+(s.res?` · ${props(s.res).mw.toFixed(1)} ppg`:''))+bar('Dizel',s.die,600,Math.round(s.die)+' bbl')+bar('Brine',s.brine,250,Math.round(s.brine)+' bbl');
+ const busy=k=>{const j=s.jobs.find(x=>x.k===k);return j?`<span data-job="${k}"></span>`:null},off=s.over?'disabled':'';
+ P.tact=`<button data-k="mix" ${off}>Yedek çamur hazırla<small>${busy('mix')||(s.frozen?'hat dondu':''+MIXV+' bbl · stoktan')}</small></button><button data-k="tr" ${off}>Aktife aktar<small>${s.frozen?'hat dondu':'100 bbl · boş yer '+Math.max(0,Math.round(CAP-p.V))}</small></button><button data-k="die" ${off}>Dizel sipariş et<small>${busy('die')||'+300 bbl · boş yer '+Math.round(600-s.die)+' · $42.000'}</small></button><button data-k="brine" ${off}>Brine sipariş et<small>${busy('brine')||'+100 bbl · boş yer '+Math.round(250-s.brine)+' · $6.000'}</small></button>`;
+ chemUI();P.last=s.log[0]?`${s.log[0].d} m · ${s.log[0].x}`:'';for(const j of s.jobs){const el=document.querySelector(`[data-job="${j.k}"]`);if(el)el.textContent=jobText(j)}
+ P.log=s.log.map(l=>`<p class="${l.r?'r':''}">${l.d} m · ${clock(l.t+8)} — ${l.x}</p>`).join('');if(still.matches)draw(0)};
 const report=()=>{if($('dlg').open&&shown)return;shown=true;stopDrill();const F=FIELDS[s.fi],n=stars(s),td=s.over==='td';
  try{const b=JSON.parse(localStorage.es2best||'{}');b[s.fi]=Math.max(b[s.fi]||0,n);localStorage.es2best=JSON.stringify(b);localStorage.removeItem('es2')}catch{}
- const e=s.ev,verdict=!td?(s.over==='blowout'?'Kuyu kontrolü kaybedildi.':s.over==='abandoned'?'Kuyu çöktü, tapalanıp terk edildi.':'Kuyu çöktü ve terk edildi.'):s.health>=90?'Çok sağlıklı bir kuyu: cidar temiz, muhafaza sorunsuz.':s.health>=75?'Sağlıklı kuyu, küçük sorunlarla tamamlandı.':s.health>=45?'Sorunlu kuyu: cidarda genişleme var, çimento kalitesi şüpheli.':'Ağır hasarlı kuyu: tamamlama öncesi onarım gerekir.';
+ const e=s.ev,verdict=!td?(s.over==='blowout'?'Blowout: kuyu kontrolü kaybedildi.':s.over==='abandoned'?'Kuyu çöktü, tapalanıp terk edildi.':'Kuyu çöktü ve terk edildi.'):s.health>=90?'Çok sağlıklı bir kuyu: cidar temiz, muhafaza sorunsuz.':s.health>=75?'Sağlıklı kuyu, küçük sorunlarla tamamlandı.':s.health>=45?'Sorunlu kuyu: cidarda genişleme var, çimento kalitesi şüpheli.':'Ağır hasarlı kuyu: tamamlama öncesi onarım gerekir.';
  const row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
- ask(td?'Kuyu sonu raporu '+'★'.repeat(n)+'☆'.repeat(3-n):'Kuyu kaybedildi',`<p><b>${verdict}</b></p><table>${row('Saha / temsilci',F.n+' / '+REPS[s.ri].n)}${row('Kule',rigOf(s).n+', '+rigType(rigOf(s)))}${row('Derinlik',Math.round(s.d)+' m'+(s.dir?` (MD ${Math.round(s.md)} m)`:''))+row('Kuyu tipi',s.dir?`${DIRC[s.dir].n}, ${deg(place(s).inc)}°`:'Dik'+(td&&missed(s)?', hedef ıskalandı':''))+(td?row('İlk üretim',s.found?s.rate0+' bbl/gün':'Kuru kuyu'):'')}${row('Süre',(s.t/24).toFixed(1)+' gün')}${row('Kuyu sağlığı',Math.round(s.health)+'%')+row('Çamur programı uyumu','%'+compliance(s))}${row('Operatör güveni',s.trust+'%')+row('Ek ödenek talebi',(s.asks||0)+' kez')}${row('Çökme / kurtarma / sidetrack',(e.collapse||0)+' / '+(e.rescued||0)+' / '+(s.holes||[]).length)+row('Kick / sıkışma / balık',(e.kick||0)+' / '+(e.stuck||0)+' / '+(e.fish||0))}${row('Kaçaklı / düşük ES’li aralık',(e.loss||0)*10+' m / '+(e.lowes||0)*10+' m')}</table><h3>Maliyet dökümü</h3><table>${Object.entries(s.parts).map(([k,v])=>row(k,money(v))).join('')}${row('<b>Toplam kuyu maliyeti</b>','<b>'+money(s.cost)+'</b>')}${row('Metre maliyeti',money(s.cost/Math.max(1,s.d))+' /m')}${row('Bütçe (AFE)',money(planned(s)))}${s.extra?row('Ek ödenek',money(s.extra)):''}${row(s.cost>planned(s)?'Bütçe aşımı':'Bütçeden tasarruf',money(Math.abs(s.cost-planned(s))))}${row('Plan / gerçek süre',planDays(s)+' / '+(s.t/24).toFixed(1)+' gün')}</table><p><small>Yıldızlar: hedef derinlik, kuyu sağlığı en az %75 ile program uyumu en az %70 ve hedefi tutturmak, bütçe içinde kalmak.</small></p>`,[['Yeni kuyu',()=>{shown=false;s=null;picks();show(false)},'go'],['Kuyuyu incele',()=>{shown=false}]]);
+ ask(td?'Kuyu sonu raporu '+'★'.repeat(n)+'☆'.repeat(3-n):'Kuyu kaybedildi',`<p><b>${verdict}</b></p><table>${row('Saha / temsilci',F.n+' / '+REPS[s.ri].n)}${row('Kule',rigOf(s).n+', '+rigType(rigOf(s)))}${row('Derinlik',Math.round(s.d)+' m'+(s.dir?` (MD ${Math.round(s.md)} m)`:''))+row('Kuyu tipi',s.dir?`${DIRC[s.dir].n}, ${deg(place(s).inc)}°`:'Dik'+(td&&missed(s)?', hedef ıskalandı':''))+(td?row('İlk üretim',s.found?s.rate0+' bbl/gün':'Kuru kuyu'):'')}${row('Süre',(s.t/24).toFixed(1)+' gün')}${row('NPT',nptH(s)+' saat')+row('BOP / çevre kazası / testsiz gün',(s.bop?'takılı':'yok')+' / '+(e.spill||0)+' / '+(e.notest||0))}${row('Kuyu sağlığı',Math.round(s.health)+'%')+row('Çamur programı uyumu','%'+compliance(s))}${row('Operatör güveni',s.trust+'%')+row('Ek ödenek talebi',(s.asks||0)+' kez')}${row('Çökme / kurtarma / sidetrack',(e.collapse||0)+' / '+(e.rescued||0)+' / '+(s.holes||[]).length)+row('Kick / sıkışma / Fishing',(e.kick||0)+' / '+(e.stuck||0)+' / '+(e.fish||0))}${row('Kaçaklı / düşük ES’li aralık',Math.round((e.loss||0)*10)+' m / '+Math.round((e.lowes||0)*10)+' m')}</table><h3>Maliyet dökümü</h3><table>${Object.entries(s.parts).map(([k,v])=>row(k,money(v))).join('')}${row('<b>Toplam kuyu maliyeti</b>','<b>'+money(s.cost)+'</b>')}${row('Metre maliyeti',money(s.cost/Math.max(1,s.d))+' /m')}${row('Bütçe (AFE)',money(planned(s)))}${s.extra?row('Ek ödenek',money(s.extra)):''}${row(s.cost>planned(s)?'Bütçe aşımı':'Bütçeden tasarruf',money(Math.abs(s.cost-planned(s))))}${row('Plan / gerçek süre',planDays(s)+' / '+(s.t/24).toFixed(1)+' gün')}</table><p><small>Yıldızlar: hedef derinlik, kuyu sağlığı en az %75 ile program uyumu en az %70 ve hedefi tutturmak, bütçe içinde kalmak.</small></p>`,[['Yeni kuyu',()=>{shown=false;s=null;picks();show(false)},'go'],['Kuyuyu incele',()=>{shown=false}]]);
  [520,660,880].forEach((f,i)=>setTimeout(()=>beep(td?f:100,.3,'triangle',.1),i*150))};
 // Sahne
 const cv=$('cv');let g=cv.getContext('2d'),W=0,H=0,t0=0,T=0,view=0;
@@ -706,6 +943,8 @@ const ROCK={sand:'#d9b36c',csand:'#bd9265',clay:'#a8744f',shale:'#6d5f66',lime:'
 const size=()=>{const r=cv.getBoundingClientRect(),p=Math.min(2,devicePixelRatio||1);if(!r.width)return;W=r.width;H=r.height;cv.width=W*p;cv.height=H*p;g.setTransform(p,0,0,p,0,0);draw(0)};
 const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
 const dot=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+const nptH=s=>((s.parts.NPT||0)/NPTC).toFixed(1).replace('.0','').replace('.',',');
+const pill=(t,x,y,c='#b00d22')=>{g.font='700 12px Barlow,sans-serif';const w=g.measureText(t).width+12,X=Math.max(4,Math.min(W-w-4,x-w/2));g.fillStyle='#fff';g.beginPath();g.roundRect(X,y-13,w,18,5);g.fill();g.strokeStyle=c;g.lineWidth=1.5;g.stroke();g.fillStyle=c;g.textAlign='center';g.fillText(t,X+w/2,y)};
 const txt=(t,x,y,c='#1f0f09',a='left',b=600)=>{g.font=`${b} 12px Barlow,sans-serif`;g.textAlign=a;g.fillStyle=c;g.fillText(t,x,y)};
 let rot=0,flow=0;
 const line=(pts,c,w=2)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()};
@@ -727,6 +966,7 @@ const bit=(x,y,R,rock,turning,pumping,inc=0)=>{g.save();g.beginPath();g.arc(x,y,
  g.restore();g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(x,y,R,0,7);g.stroke();
  txt(inc>.02?`Matkap açısı ${deg(inc)}°`:turning?'PDC matkap · dönüyor':'PDC matkap',x,y+R+13,'#fff','center',700)};
 // dizel ve brine tankerleri: geri sayımla yaklaşır, boşaltır, döner
+const CHC={bar:'#b79a78',p:'#f2b705',s:'#e0559a',l:'#f3f1ea',g:'#7d9a62',c:'#c9843a'};
 const RIG={die:{n:'DİZEL',c:'#e3b341',dur:30,side:-1,lane:0},brine:{n:'BRINE',c:'#4fd0ea',dur:20,side:1,lane:24}};
 let trucks={},truckWell=null;
 const truck=(x,y,c,dir,label)=>{g.save();g.translate(x,y);
@@ -734,24 +974,26 @@ const truck=(x,y,c,dir,label)=>{g.save();g.translate(x,y);
  g.fillStyle=c;g.strokeStyle='#1f0f09';g.lineWidth=1.5;g.beginPath();g.roundRect(-33,-23,44,15,7);g.fill();g.stroke();
  for(const a of[-24,-11,21]){dot(a,-3,4.5,'#111');const r=x*.22*dir;dot(a+Math.cos(r)*2,-3+Math.sin(r)*2,1.2,'#ddd')}g.restore();
  txt(label,-11*dir,-12,'#1f0f09','center',700);g.restore()};
-const tankers=(dt,sy,lx,th2)=>{if(truckWell!==s){trucks={};truckWell=s}
- for(const[k,r]of Object.entries(RIG)){const j=s.jobs.find(x=>x.k===k),stop=lx+(k==='die'?18:62),off=r.side<0?-45:W+45;
-  let t=trucks[k];if(!j&&!t)continue;t??=trucks[k]={x:off};
+const tankers=(dt,sy,lx,th2,yardX)=>{if(truckWell!==s){trucks={};truckWell=s}
+ const list=[...Object.entries(RIG)];Object.keys(STK).forEach((k,i)=>list.push(['c_'+k,{n:STK[k].n.split(' ')[0].toUpperCase(),c:CHC[k],dur:5,side:1,lane:[0,13,26][i%3],chem:true}]));
+ for(const[k,r]of list){const j=s.jobs.find(x=>x.k===k),stop=r.chem?yardX:lx+(k==='die'?18:62),off=r.side<0?-45:W+45;
+  let t=trucks[k];if(!j&&!t)continue;t??=trucks[k]={x:off,v:j.v};if(j)t.v=j.v;
   const q=j?Math.min(1,(1-j.left/r.dur)/.7+.12):0,target=j?off+(stop-off)*q:off;
-  if(still.matches||!dt)t.x=target;else if(j)t.x+=(target-t.x)*Math.min(1,dt*2.5);else t.x+=r.side*W*.45*dt;
+  if(still.matches||!dt)t.x=target;else if(j)t.x+=(target-t.x)*Math.min(1,dt*(r.chem?5:2.5));else t.x+=r.side*W*.45*dt;
   if(!j&&(still.matches||(t.x-off)*r.side>=0)){delete trucks[k];continue}
   const y=sy+r.lane;if(r.lane)rect(0,y-1,W,3,'#4b2f1b');
+  if(r.chem){cargo(t.x,y,r.c,j?-1:1,t.v,!!j);continue}
   // tanka boşaltma hortumu
   if(j&&Math.abs(t.x-stop)<6){const pts=[[t.x,y-22],[t.x,sy-th2*.8-16],[stop,sy-th2*.8-16],[stop,sy-th2*.8+4]];line(pts,'#333',5);g.setLineDash([6,6]);g.lineDashOffset=-T*40;line(pts,r.c,3);g.setLineDash([])}
   truck(t.x,y,r.c,j?-r.side:r.side,r.n)}};
-let crewDraw2;const draw=dt=>{if(!W||!s||$('game').hidden)return;T+=dt;const F=FIELDS[s.fi],TD=F.f.at(-1).to,p=props(s.a),small=H<400;g.save();if(anim?.k==='collapse'&&anim.t<2.6)g.translate(Math.sin(T*47)*3,Math.cos(T*39)*2);
+let crewDraw2,ramPos=0;const draw=dt=>{if(!W||!s||$('game').hidden)return;T+=dt;const F=FIELDS[s.fi],TD=F.f.at(-1).to,p=props(s.a),small=H<400;g.save();if(anim?.k==='collapse'&&anim.t<2.6)g.translate(Math.sin(T*47)*3,Math.cos(T*39)*2);
  if(anim){anim.t+=dt;if(anim.t>=anim.dur)anim=null}
  const ak=anim?.k,k=anim?anim.t/anim.dur:0;
  const done=s.over==='td'||s.phase==='prod',producing=s.over==='td';
- const turning=!still.matches&&(running||(ak==='ream'&&rigOf(s).td));
+ const turning=!still.matches&&(running||ak==='rall'||(ak==='ream'&&rigOf(s).td));
  // sondaj dursa da pompa açık: sirkülasyon sürer
- const pumping=!still.matches&&s.phase!=='collapsed'&&!s.shut&&!s.over&&s.phase!=='perf'&&s.phase!=='prod'&&ak!=='casing';
- rot+=dt*(turning?7:0);flow+=dt*(pumping?[.5,.9,1.5][s.flow]*(ak==='sh'||ak==='circ'?2.2:1):0);
+ const pumping=!still.matches&&s.phase!=='collapsed'&&!s.shut&&!s.over&&s.phase!=='perf'&&s.phase!=='prod'&&ak!=='casing'&&!(s.stuck==='pack'&&ak!=='circ'&&ak!=='hv');
+ rot+=dt*(turning?7:0);flow+=dt*(pumping?[.5,.9,1.5][s.flow]*(ak==='sh'||ak==='circ'||ak==='hv'?2.2:1):0);
  const sy=small?118:190,bot=H-(small?14:26),Y=d=>sy+d/TD*(bot-sy),cx=W*.42;
  const base=sy-(small?44:70)*.8-17;sky(sy,dt);campNight(s.fi,sy,base,cx);crewDraw2=()=>crewDraw(dt,sy,base,cx,small);let top=0;
  F.f.forEach((f,i)=>{const a=Y(top),b=i===F.f.length-1?H:Y(f.to);
@@ -802,14 +1044,22 @@ let crewDraw2;const draw=dt=>{if(!W||!s||$('game').hidden)return;T+=dt;const F=F
  const f=form(s),w=wOf(dia(s)),B=path.at(Lt),dy=B.y,inc=place(s).inc;
  if(s.caving>10)for(let i=0;i<s.caving/6;i++){const l=Lt-((i*23)%Math.min(90,Lt)),o=i%2?1:-1,q=path.side(l,o*(w/2+2));g.fillStyle=ROCK[f.t];g.strokeStyle='#1f0f09';g.lineWidth=1;g.beginPath();g.arc(q[0],q[1],5,0,7);g.fill();g.stroke();const r=path.side(Math.max(0,l-30+(T*40+i*31)%60),o*(w/2-4));rect(r[0]-2,r[1]-2,5,4,ROCK[f.t])}
  // dizi ve matkap
- const casingRun=ak==='casing'&&k<.65,strung=!done&&!casingRun;
- const shake=ak==='resc'?Math.sin(anim.t*24)*4:ak==='jar'?Math.sin(anim.t*28)*5*(1-k):0,lift=ak==='ream'?Math.sin(anim.t*5)*(rigOf(s).td?12:26):0,Lb=Math.max(1,Lt-Math.abs(lift)+shake),bp=path.at(Lb),bd=bp.y;
+ const casingRun=(ak==='casing'&&k<.65)||ak==='cseat',strung=!done&&!casingRun;
+ const shake=ak==='resc'?Math.sin(anim.t*24)*4:ak==='jar'?Math.sin(anim.t*28)*5*(1-k):0,lift=ak==='rall'?(1-Math.cos(k*Math.PI*2))/2*Math.max(0,Lt-14)*.92:ak==='wiper'?(1-Math.cos(anim.t*2.285))/2*Math.min(Lt*.7,small?70:190):ak==='ream'?Math.sin(anim.t*5)*12:0,Lb=Math.max(1,Lt-Math.abs(lift)+shake),bp=path.at(Lb),bd=bp.y;
  if(strung){rect(cx-2.5,sy-60,5,60,'#cfd4d8');line(path.seg(0,Math.max(1,Lb-6)),'#cfd4d8',5);
   for(let l=8;l<Lb-10;l+=26){line([path.side(l+shake,-3.5),path.side(l+shake,3.5)],'#8b949b',4);if(turning){const o=(rot*4+l)%10;line([path.side(l+8+o,-2.5),path.side(l+4+o,2.5)],'#495057',1.5)}}
   g.save();g.translate(bp.x,bp.y-2);g.rotate(Math.atan2(-bp.tx,bp.ty));const bw=w/2-1;poly([[-4,-10],[4,-10],[bw,-4],[bw-1,1],[0,6],[-bw+1,1],[-bw,-4]],'#48545c','#111');for(let i=0;i<4;i++){const th=rot+i*Math.PI/2;if(Math.cos(th)>0)line([[bw*Math.sin(th),-5],[bw*.45*Math.sin(th),5]],'#ffd23e',2.5)}g.restore();
   // yönlü motor: bükük gövde ve yön oku
   if(s.dir&&Lt>30){line(path.seg(Math.max(0,Lb-26),Lb-9),'#0a9bc4',7);if(running){const q=6+Math.sin(T*6)*4,x=bp.x+bp.tx*(12+q),y=bp.y+bp.ty*(12+q),n=[bp.ty,-bp.tx];poly([[x+bp.tx*9,y+bp.ty*9],[x+n[0]*5,y+n[1]*5],[x-n[0]*5,y-n[1]*5]],'#ffd23e','#1f0f09')}}
   if(ak==='ream')for(let i=0;i<12;i++){const l=Lb-10-((i*17+anim.t*90)%Math.min(120,Lt)),o=i%2?1:-1;if(l>0)line([path.side(l,o*(w/2-2)),path.side(l-4,o*(w/2+4+i%3*2))],'#ffe27a',2)}}
+ // baştan sona reaming: matkap dönerek bütün kuyuyu çıkar ve iner
+ if(ak==='rall'){for(let i=0;i<14;i++){const l=Lb-4+((i*13+anim.t*80)%34),o=i%2?1:-1;if(l<Lt)line([path.side(l,o*(w/2-2)),path.side(l-4,o*(w/2+4+i%3*2))],'#ffe27a',2)}pill('REAMING '+(k<.5?'↑':'↓'),cx+w/2+62,Math.max(sy+34,bd),'#005c78')}
+ // casing yarı yolda oturur, sökülüp geri çekilir
+ if(ak==='cseat'){const st=path.lenAt(s.cased)+(Lt-path.lenAt(s.cased))*.6,jam=k>.34&&k<.56,l=k<.34?st*k/.34:jam?st+Math.sin(anim.t*26)*2.5:st*(1-(k-.56)/.44);
+  if(l>2){line(path.seg(0,Math.max(1,l)),'#1f0f09',w-1);line(path.seg(0,Math.max(1,l)),'#f4f4f4',w-3);line(path.seg(0,Math.max(1,l)),'#8a5a35',Math.max(2,w-9));for(let z=l-26;z>0;z-=26)line([path.side(z,-(w/2-1)),path.side(z,w/2-1)],'#555',2)}
+  for(let i=0;i<12;i++)on(Math.min(Lt-2,st+3+(i*5)%16),((i*29)%21/10-1)*(w/2-3),2.6,i%2?'#2a160c':'#6b4a35');
+  const e=path.at(Math.max(1,l));if(jam){g.strokeStyle='#d3122a';g.lineWidth=4;g.beginPath();g.arc(e.x,e.y,w/2+7+2*Math.sin(T*10),0,7);g.stroke()}
+  pill(k<.34?'CASING İNİYOR ↓':jam?'CASING OTURDU!':'BORU SÖKÜLÜYOR ↑',cx+w/2+78,Math.max(sy+34,Math.min(e.y,Lt+sy-10)),jam?'#b00d22':'#1f0f09')}
  // çökme: cidar parçaları düşer, kuyu dipten yukarı dolar
  if(s.phase==='collapsed'||s.over==='abandoned'||(ak==='resc'&&anim.c)){const clr=ak==='resc'&&anim.c?1-k:1;const kk=ak==='collapse'?k:1,openL=Lt-path.lenAt(s.cased),fill=Math.min(openL,Math.max(26,openL*.75))*Math.min(1,kk*1.25)*clr,n=Math.ceil(fill/4);
   line(path.seg(Math.max(0,Lt-fill),Lt),ROCK[f.t],w+8);
@@ -822,7 +1072,16 @@ let crewDraw2;const draw=dt=>{if(!W||!s||$('game').hidden)return;T+=dt;const F=F
  if(strung&&!s.over&&Lt>6){const slug=ak==='pill'?'#ffd23e':ak==='kill'?'#2b1208':null;
   for(let i=0,n=Math.ceil(Lt/22);i<n;i++){const o=(i*22+flow*70)%Lt,h=s.cut>30;on(o,0,1.6,'#8a4a1d');on(Lt-o,w/2-3,2,'#e59a50');on(Lt-(o+11)%Lt,-(w/2-3),h?3.5:2,h?'#2a160c':'#e59a50')}
   if(slug){const q=k*2;if(q<1)line(path.seg(Math.max(0,Lt*q-20),Math.min(Lt,Lt*q+6)),slug,6);else{const a=Lt*(2-q);for(const o of[-1,1])line([0,7,14,21,28].map(z=>path.side(Math.min(Lt,a+z),o*(w/2-4))),slug,4)}}}
+ // hi-vis pili: dizi içinden iner, matkaptan döner, anülüsü doldurup kesintiyi önüne katar
+ if(ak==='hv'&&strung&&Lt>6){const len=Math.max(46,Lt*.38),hd=k*(2*Lt+len),an=(w/2+1.5)/2,aw2=Math.max(3,w/2-3),sl=(a,b,o,wd)=>{if(b-a<1)return;const pts=[];for(let i=0;i<=16;i++)pts.push(path.side(a+(b-a)*i/16,o));line(pts,'#0e5c2a',wd+2);line(pts,'#4fe06a',wd)};
+  const a=Math.max(0,hd-len),b=Math.min(Lt-4,hd);sl(a,b,0,5);
+  if(hd>Lt){const u=Math.max(0,2*Lt-hd),d=Math.min(Lt-3,2*Lt-hd+len);for(const o of[-1,1])sl(u,d,o*an,aw2);
+   for(let i=0;i<Math.max(0,(d-u)/7);i++)on(u+(i*7+T*18)%Math.max(1,d-u),(i%2?1:-1)*(an+(i%3-1)*1.5),1.3,'#d9ffe0');
+   for(let i=0;i<12;i++)on(Math.max(0,u-2-(i*5)%16),(i%2?1:-1)*(an+(i%3-1)*2),2.2,'#2a160c')}
+  const up=hd>Lt+len*.4,lq=path.at(Math.max(4,Math.min(Lt,up?2*Lt-hd+len/2:hd-len/2)));pill(up?'HI-VIS ↑':'HI-VIS ↓',Math.min(W-50,lq.x+w/2+48),Math.max(sy+20,lq.y),'#0e6b2f')}
  if(s.cut>30&&!done)for(let i=0;i<s.cut/8;i++)on(Math.max(0,Lt-9-(i*7)%40),(i%2?1:-1)*(w/2-4),3,'#2a160c');
+ // pack-off: dizinin etrafını saran kesinti tıkacı
+ if(s.stuck==='pack'&&strung)for(let i=0;i<44;i++){const q=path.side(Math.max(1,Lt-10-(i*7)%48),((i*29)%21/10-1)*(w/2-2));if(Math.abs(((i*29)%21/10-1)*(w/2-2))>2.5)dot(q[0],q[1],2.5+i%3*.8,i%3?'#2a160c':'#6b4a35')}
  if(s.gas||s.kick)for(let i=0;i<(s.kick?28:10);i++)on(Lt-((T*(s.kick?110:55)+i*Lt/11)%Lt),(i%2?1:-1)*(w/2-4),2+i%3,'#fff');
  if(s.loss>3)for(let i=0;i<16;i++){const q=(T*.7+i/16)%1;on(Math.max(0,Lt-10-(i*5)%35),(i%2?1:-1)*(w/2+q*55),3*(1-q)+1,'#a9551f')}
  // perforasyon ve üretim
@@ -840,16 +1099,17 @@ let crewDraw2;const draw=dt=>{if(!W||!s||$('game').hidden)return;T+=dt;const F=F
   line([[cx+14,sy-27],[cx+52,sy-27],[cx+52,sy-18]],'#555',4)}
  else{const bx=cx,rig=rigOf(s),th=mastH(sy);g.strokeStyle=STEEL;g.lineWidth=2.5;g.beginPath();g.moveTo(bx-34,sy-8);g.lineTo(bx-9,sy-th);g.lineTo(bx+9,sy-th);g.lineTo(bx+34,sy-8);
   for(let i=0;i<4;i++){const a=i/4,b=(i+1)/4,xa=34-25*a,xb=34-25*b,ya=sy-8-(th-8)*a,yb=sy-8-(th-8)*b;g.moveTo(bx-xa,ya);g.lineTo(bx+xb,yb);g.moveTo(bx+xa,ya);g.lineTo(bx-xb,yb)}g.stroke();
-  const hook=sy-th+14+(running&&!still.matches?(T*18*rig.v)%(th-45):18+lift+shake);hoist(bx,sy,th,hook,rig,turning);rect(bx-40,sy-9,80,9,RIGCOL[rigIdx(s)])}
+  const hook=sy-th+14+(running&&!still.matches?(T*18*rig.v)%(th-45):ak==='rall'||ak==='cseat'?(th-45)*(.5+.5*Math.cos(anim.t*5)):ak==='wiper'?(th-45)*(1-lift/Math.min(Lt*.7,small?70:190)):18+lift+shake);hoist(bx,sy,th,hook,rig,turning,ak==='wiper');rect(bx-40,sy-9,80,9,RIGCOL[rigIdx(s)])}
  rect(0,sy,cx-20,3,'#4b2f1b');rect(cx+20,sy,W,3,'#4b2f1b');
  // BOP
- if(!producing){const shut=s.shut;rect(cx-12,sy+3,24,14,'#2f3b44');const gap=shut?0:ak==='shut'?7*(1-k):6;rect(cx-16,sy+6,16-gap,8,shut?'#d3122a':'#8b949b');rect(cx+gap,sy+6,16-gap,8,shut?'#d3122a':'#8b949b')}
+ if(!producing&&!s.bop)rect(cx-9,sy+3,18,6,'#6b747b');
+ if(!producing&&s.bop)bopDraw(cx,sy,ramPos=still.matches?+s.shut:lim(ramPos+Math.sign(+s.shut-ramPos)*Math.min(dt*.6,Math.abs(+s.shut-ramPos)),0,1),small,ak==='bop'?k:null);if(ak==='bop'&&k>.7)pill('BOP TAKILDI',cx,sy+bopH(small)+20,'#0a6b35');
  // tanklar
  const tank=(x,wd,hh,v,max,c,n,min)=>{rect(x,sy-hh,wd,hh,'#eee');const l=hh*lim(v/max,0,1);rect(x,sy-l,wd,l,c);if(pumping&&l>4&&!s.frozen){const pts=[];for(let i=0;i<=wd;i+=6)pts.push([x+i,sy-l+Math.sin(i*.3+flow*9)*1.4]);line(pts,'#fff8',1.5)}g.strokeStyle='#1f0f09';g.lineWidth=2;g.strokeRect(x,sy-hh,wd,hh);if(min){const y=sy-hh*min/max;g.setLineDash([4,3]);line([[x,y],[x+wd,y]],'#d3122a');g.setLineDash([])}txt(n,x+wd/2,sy-hh-4,x<cx&&s.fi===6&&DARK<.7?'#1f0f09':SKYINK,'center')};
- const th2=small?44:70,ax=cx+46,aw=Math.min(90,W-ax-52),rx=ax+aw+8,lx=Math.max(4,cx-46-84);
- tank(ax,aw,th2,p.V,CAP,'#94501f',`Aktif ${Math.round(p.V)}`,MIN);tank(rx,38,th2*.8,s.res?vol(s.res):0,CAP,'#b56b30','Yedek');
+ const th2=small?44:70,ax=cx+46,aw=small?Math.min(58,(W-ax)*.34):Math.min(90,(W-ax)*.36),rx=ax+aw+8,rw=small?30:38,yx=rx+rw+12,yw=Math.min(104,W-yx-9),lx=Math.max(4,cx-46-84);yard(yx,yw,sy,th2);
+ tank(ax,aw,th2,p.V,CAP,'#94501f',`Aktif ${Math.round(p.V)}`,MIN);tank(rx,rw,th2*.8,s.res?vol(s.res):0,CAP,'#b56b30','Yedek');
  tank(lx,36,th2*.8,s.die,600,'#e3b341','Dizel');tank(lx+44,36,th2*.8,s.brine,250,'#4fd0ea','Brine');
- lines(dt,sy,lx,ax,aw,rx,th2,small);
+ lines(dt,sy,lx,ax,aw,rx,th2,small,rw);
  // tuş animasyonları
  if(anim){const mx=ax+aw/2,my=sy-th2;
   const powder={bar:'#eee6da',l:'#fff',g:'#7d9a62',c:'#c9a15a'}[ak],drum={p:'#ffd23e',s:'#ff6fa3'}[ak];
@@ -860,19 +1120,21 @@ let crewDraw2;const draw=dt=>{if(!W||!s||$('game').hidden)return;T+=dt;const F=F
   if(ak==='sh'){const y=sy-14;line([[mx,my-12],[mx,y]],'#555',3);const sp=Math.cos(anim.t*14)*aw*.3;line([[mx-sp,y],[mx+sp,y]],'#ddd',5);for(let i=0;i<8;i++)dot(mx+Math.cos(anim.t*9+i)*aw*.32,y+Math.sin(anim.t*9+i)*7,2,'#ffd9b0')}
   if(ak==='cen'){const x=mx,y=my-20;rect(x-22,y-10,44,20,'#aeb6bc');g.save();g.beginPath();g.rect(x-20,y-8,40,16);g.clip();for(let i=-30;i<30;i+=8){const o=(anim.t*60)%8;line([[x+i+o,y-8],[x+i+o+8,y+8]],'#495057',3)}g.restore();for(let i=0;i<8;i++){const q=(anim.t*1.5+i/8)%1;dot(x+24+q*14,y+q*30,2.5,'#6b4a35')}txt('Santrifüj',x,y-15,SKYINK,'center',700)}
   if(ak==='test'){const x=mx,y=my-24+Math.sin(Math.min(1,k*2)*1.57)*14;rect(x-9,y-22,18,26,'#ffd23e');rect(x-6,y-18,12,8,'#b9cdb0');line([[x-4,y+4],[x-4,y+24]],'#555',3);line([[x+4,y+4],[x+4,y+24]],'#555',3);if(k>.55){line([[x-4,y+20],[x-1,y+17],[x+1,y+23],[x+4,y+20]],'#fff',2);txt((s.read?.es??'')+' V',x+20,y-6,SKYINK,'left',700)}}
-  if(ak==='mix'){const x=rx+19,y=sy-12;line([[x,sy-th2*.8-12],[x,y]],'#555',3);const sp=Math.cos(anim.t*12)*13;line([[x-sp,y],[x+sp,y]],'#eee',4)}
+  if(ak==='mix'){const x=rx+rw/2,y=sy-12;line([[x,sy-th2*.8-12],[x,y]],'#555',3);const sp=Math.cos(anim.t*12)*13;line([[x-sp,y],[x+sp,y]],'#eee',4)}
   if(ak==='tr'){const pts=[[rx+10,sy-8],[rx+10,my-18],[mx,my-18],[mx,sy-12]];line(pts,'#555',7);g.setLineDash([10,8]);g.lineDashOffset=-anim.t*70;line(pts,'#e59a50',4);g.setLineDash([])}
 }
+ if(s.kick&&!s.shut)gush(cx,sy,ak==='blow'?Math.min(1,k*3):s.over==='blowout'?1:0);if(ak==='spill')spillScene(anim,k,sy,{ 'Aktif tank':[ax,aw,th2],'Yedek tank':[rx,rw,th2*.8],'Dizel tankı':[lx,36,th2*.8],'Brine tankı':[lx+44,36,th2*.8]}[anim.c.name],small);
  rigLights(cx,sy);weather(sy);skyClock();crewDraw2();
- tankers(dt,sy,lx,th2);
+ tankers(dt,sy,lx,th2,yx+yw/2);
  // uyarılar
- if(s.kick){g.fillStyle=`rgba(211,18,42,${.13+.12*Math.sin(T*9)})`;g.fillRect(0,0,W,H);txt(s.shut?'KUYU KAPALI':'KICK!',cx,sy+34,'#fff','center',700)}
- else if(s.stuck){g.strokeStyle='#d3122a';g.lineWidth=4;g.beginPath();g.arc(B.x,dy-14*Math.cos(inc),w/2+6+2*Math.sin(T*10),0,7);g.stroke();txt('SIKIŞTI',B.x-w/2-12,dy-14,'#fff','right',700)}
+ if(s.kick){g.fillStyle=`rgba(211,18,42,${.13+.12*Math.sin(T*9)})`;g.fillRect(0,0,W,H);pill(s.shut?'KUYU KAPALI · BOP':s.over==='blowout'?'BLOWOUT!':'KICK!',cx,sy+(s.bop?bopH(small)+20:36))}
+ else if(s.stuck){g.strokeStyle='#d3122a';g.lineWidth=4;g.beginPath();g.arc(B.x,dy-14*Math.cos(inc),w/2+6+2*Math.sin(T*10),0,7);g.stroke();txt(s.stuck==='pack'?'PACK-OFF':'SIKIŞTI',B.x-w/2-12,dy-14,'#fff','right',700)}
  else if(s.drag>65)txt('TORK ↑',B.x-w/2-12,dy-14,'#fff','right',700);
  else if(ak==='side')txt('SIDETRACK',B.x+w/2+14,dy+4,'#fff','left',700);
  else if(s.phase==='collapsed'||s.over);
  else if(s.caving>25)txt('YIKINTI',B.x-w/2-12,dy-14,'#fff','right',700);else if(s.gas)txt('GAZ',B.x-w/2-12,dy-14,'#fff','right',700);
- if(ak==='ream')txt(rigOf(s).td?'GERİ TARAMA ↻':'KISA MANEVRA ↕',B.x+w/2+12,Math.max(sy+32,bd-18),'#fff','left',700);
+ if(ak==='wiper')pill(Math.sin(anim.t*2.285)>0?'KISA MANEVRA · YUKARI ↑':'KISA MANEVRA · AŞAĞI ↓',cx,sy+(s.bop?bopH(small)+20:36),'#1f0f09');
+ if(ak==='ream')txt('GERİ TARAMA ↻',B.x+w/2+12,Math.max(sy+32,bd-18),'#fff','left',700);
  if(ak==='jar')txt('JAR!',B.x+w/2+12,bd-18,'#fff','left',700);
  if(s.loss>3)txt('KAÇAK',B.x+40,dy+12,'#fff','left',700);
  if(!done){txt(s.dir?`${Math.round(s.d)} m · ${deg(inc)}°`:Math.round(s.d)+' m',B.x-w/2-8,Math.max(sy+28,dy+(inc>.5?22:4)),inc>.5?'#fff':'#1f0f09','right',700)}
@@ -883,4 +1145,158 @@ new ResizeObserver(size).observe(cv);requestAnimationFrame(loop);
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden){if(running){stopDrill();ui()}save()}});
 picks();$('menu').hidden=true;
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// açılış animasyonu: Güneydoğu bozkırında kurgusal bir kara kulesi.
+// Gece vardiyası, yönlü sondaj, göçük ve takım sıkışması, çamur kaçağı, blowout, BOP kapanışı, şafak: 31 saniye.
+// Dünya birimleri: yer yüzeyi y=0, kule tabanı y=-66. Kuyu y=430'dan sonra kıvrılıp y=730'da yatay gider.
+const introTpl=document.getElementById('intro').cloneNode(true);
+// zorla: oyuncu introyu kendisi istedi, hareket azaltma ayarı açık olsa da oynar
+const playIntro=zorla=>{
+let box0=document.getElementById('intro');if(zorla){box0?.remove();box0=introTpl.cloneNode(true);document.body.prepend(box0)}
+const still={matches:!zorla&&matchMedia('(prefers-reduced-motion:reduce)').matches};
+const cv=document.getElementById('icv'),c=cv.getContext('2d'),skip=document.getElementById('iskip'),ttl=document.getElementById('ittl');
+const TAU=Math.PI*2,END=31,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),sm=(t,a,b)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
+const CAM=[[0,0,-150,.78,0],[3.2,0,-120,.94,0],[5.3,45,570,1.5,0],[8,235,690,2,-.07],[10,375,712,2.1,0],[11.1,290,700,2.5,.05],[13.5,284,700,2.75,.08],[14.4,440,715,1.9,0],[16.2,535,720,1.9,-.05],[17.6,680,722,2.3,0],[18.7,665,718,1.9,.03],[20.2,170,560,1.05,0],[21.5,0,-140,.86,0],[24.2,0,-150,.82,0],[25.2,0,-34,2.7,0],[27,0,-34,2.9,0],[28.6,0,-165,.84,0],[31,0,-178,.78,0]];
+const cam=t=>{let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;const a=CAM[i],b=CAM[i+1],k=sm(t,a[0],b[0]);return[1,2,3,4].map(j=>mix(a[j],b[j],k))};
+// kuyu yolu: s ölçülen derinlik; düşey, 300 birim yarıçaplı kıvrım, yatay
+const KO=508,RD=300,ARC=RD*Math.PI/2,path=s=>{if(s<KO)return[0,s-78,0];if(s<KO+ARC){const a=(s-KO)/RD;return[RD-RD*Math.cos(a),430+RD*Math.sin(a),a]}return[RD+s-KO-ARC,730,Math.PI/2]};
+const off=(s,d)=>{const[x,y,a]=path(s);return[x+Math.cos(a)*d,y-Math.sin(a)*d]};
+const pipe=(a,b,col,w,d=0)=>{if(b<=a)return;const p=[];for(let s=a;s<b;s+=14)p.push(off(s,d));p.push(off(b,d));c.lineJoin='round';L(p,col,w)};
+const bitAt=t=>t<5.3?700:t<10.2?mix(700,1085,sm(t,4.8,10.6)):t<13.7?1083:mix(1083,1380,sm(t,13.7,17.5));
+const rnd=i=>{const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x)};
+let W,H,S,t=still.matches?END:0,last=0,done=false,cue=0;
+const size=()=>{const p=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*p;cv.height=H*p;c.setTransform(p,0,0,p,0,0);S=Math.max(H/620,Math.min(W/430,H/440))};
+const R=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,y,w,h)},D=(x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()};
+const L=(p,f,w)=>{c.strokeStyle=f;c.lineWidth=w;c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()};
+const poly=(p,f)=>{c.fillStyle=f;c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()};
+const rgb=(a,b,k)=>`rgb(${a.map((v,i)=>Math.round(mix(v,b[i],k))).join()})`;
+const soft={};const puff=(x,y,r,col)=>{let s2=soft[col];if(!s2){s2=soft[col]=document.createElement('canvas');s2.width=s2.height=64;const q=s2.getContext('2d'),g=q.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,`rgba(${col},1)`);g.addColorStop(.45,`rgba(${col},.55)`);g.addColorStop(1,`rgba(${col},0)`);q.fillStyle=g;q.fillRect(0,0,64,64)}c.drawImage(s2,x-r,y-r,r*2,r*2)};
+const metal=(x,w,a,b,d)=>{const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,a);g.addColorStop(.35,b);g.addColorStop(1,d);return g};
+
+const sky=(T,dawn,fire,cy,z)=>{const hz=H/2-cy*z*S,g=c.createLinearGradient(0,Math.min(0,hz-H),0,Math.max(hz,1));
+ g.addColorStop(0,rgb([5,10,24],[38,72,120],dawn));g.addColorStop(.65,rgb([14,26,48],[214,126,92],dawn));g.addColorStop(1,rgb([30,46,68],[255,205,138],dawn));R(0,0,W,H,g);
+ if(hz<-20)return;
+ for(let i=0;i<70;i++){const y=rnd(i+9)*hz*.8;c.globalAlpha=(1-dawn)*(.25+.5*rnd(i))*(.7+.3*Math.sin(T*1.5+i));D(rnd(i*3)*W,y,.6+rnd(i+4),'#dfe9ff')}c.globalAlpha=1;
+ if(dawn>.02){const sy=hz+50-dawn*95,g2=c.createRadialGradient(W*.74,sy,4,W*.74,sy,H*.5);g2.addColorStop(0,'#fff3cfee');g2.addColorStop(.14,'#ffd58a99');g2.addColorStop(1,'#ffb46a00');c.globalAlpha=dawn;R(0,0,W,hz+4,g2);D(W*.74,sy,26*S,'#fff4d6');c.globalAlpha=1}
+ for(let i=0;i<9;i++){const x=((rnd(i+40)*1.5+T*.006*(1+i%3))%1.5-.25)*W,y=hz*(.12+rnd(i+60)*.5),r=(34+rnd(i+70)*40)*S;for(const[a,b,q]of[[0,0,1],[.9,.16,.8],[-.95,.2,.75],[1.8,.3,.5],[-1.7,.34,.45]])for(const[col,al]of[['24,34,54',1-dawn],['236,158,132',dawn]]){c.globalAlpha=.6*al;puff(x+a*r,y+b*r*.6,r*q*1.15,col)}c.globalAlpha=1}
+ 
+ for(const[o,h,n,a,b]of[[3,92,.010,[20,30,50],[150,104,112]],[7,58,.017,[15,24,38],[128,92,78]],[11,30,.028,[12,18,26],[104,82,52]]]){c.fillStyle=rgb(a,b,dawn);c.beginPath();c.moveTo(-5,hz+3);for(let x=-5;x<=W+8;x+=8){const u=(x-W/2)/S;c.lineTo(x,hz-S*h*z*(.55+.3*Math.sin(u*n+o)+.17*Math.sin(u*n*2.7+o*2)+.05*Math.sin(u*n*7+o)))}c.lineTo(W+5,hz+3);c.fill()}
+ for(let i=0;i<26;i++){const x=W*(.1+.17*rnd(i+80)),y=hz-S*z*(10+rnd(i+90)*20);c.globalAlpha=(1-dawn)*(.5+.4*Math.sin(T*2+i));D(x,y,1.1*S**.5,'#ffd48a')}c.globalAlpha=1;
+ if(fire>0){const g3=c.createRadialGradient(W/2,hz-150*S,10,W/2,hz-150*S,H*.75);g3.addColorStop(0,`rgba(255,120,30,${.5*fire})`);g3.addColorStop(1,'rgba(255,80,0,0)');R(0,0,W,H,g3)}};
+
+// kara kulesi, kamp, tanklar ve flare
+const emb=new Image();emb.src=EMBLEM;
+const lamp=(x,y,r,col,a)=>{c.globalAlpha=a;puff(x,y,r,col);c.globalAlpha=1};
+const rig=(T,fire,dawn)=>{const nt=1-dawn*.9,win=dawn>.6?'#9fc3d6':'#ffd97a';
+ // kamp barakaları
+ for(const[x,w,col]of[[-400,66,'#d9dfe2'],[-326,66,'#e7ebed'],[-252,60,'#d9dfe2']]){R(x,-34,w,28,metal(x,w,'#8d989f',col,'#77838b'));R(x-3,-38,w+6,5,'#e8641b');R(x,-14,w,3,'#e8641b');for(const d of[10,w-24])R(x+d,-29,13,9,win);R(x+w/2-4,-26,9,20,'#5b6a73');R(x+5,-6,8,6,'#333');R(x+w-13,-6,8,6,'#333');if(nt>.2)lamp(x+w/2,-38,26,'255,222,150',.5*nt)}
+ // jeneratör ve pompalar
+ for(const x of[-176,-142]){R(x,-26,30,22,metal(x,30,'#173f4d','#3b8b9b','#102f3a'));R(x+4,-40,4,14,'#555');R(x,-5,30,5,'#222')}
+ // çamur tankları, elek, silo
+ R(136,-40,26,6,'#7b868d');for(const[x,w]of[[136,60],[200,60],[264,50]]){R(x,-34,w,32,metal(x,w,'#5b2a12','#a8602f','#4a210e'));for(let i=8;i<w;i+=11)R(x+i,-34,2,32,'#0003');R(x-1,-37,w+2,4,'#f2b705');R(x,-3,w,3,'#222')}L([[138,-50],[312,-50]],'#f2b705',1.6);for(let x=138;x<=312;x+=29)L([[x,-50],[x,-36]],'#f2b705',1.4);
+ for(const x of[336,362]){R(x,-78,20,54,metal(x,20,'#8f9aa1','#eef2f3','#7b878e'));poly([[x,-24],[x+20,-24],[x+13,-10],[x+7,-10]],'#98a3a9');L([[x+2,-24],[x+2,0]],'#444',2);L([[x+18,-24],[x+18,0]],'#444',2)}
+ // flare hattı
+ L([[420,0],[420,-92]],'#6b767d',3);L([[420,-60],[400,0]],'#6b767d',1);L([[420,-60],[440,0]],'#6b767d',1);for(let i=0;i<8;i++){const q=(T*1.3+i/8)%1;c.globalAlpha=(1-q)*.8;puff(420+q*12+Math.sin(T*6+i)*2,-94-q*26,11*(1-q*.5),q<.4?'255,214,120':'255,120,40')}c.globalAlpha=1;
+ // alt yapı: ortası açık, BOP görünür
+ for(const d of[-1,1]){for(const x of[92,56]){R(d*x-4,-66,8,66,metal(d*x-4,8,'#9a3d10','#f07a35','#7e300c'))}L([[d*92,-64],[d*56,-2]],'#c9530f',3);L([[d*56,-64],[d*92,-2]],'#c9530f',3);R(d>0?50:-98,-4,48,4,'#2b3439')}
+ R(-102,-78,204,13,metal(-102,204,'#22323d','#61798a','#18242c'));R(-102,-67,204,2.5,'#f2b705');
+ L([[-102,-92],[102,-92]],'#f2b705',1.5);for(let x=-102;x<=102;x+=17)L([[x,-92],[x,-78]],'#f2b705',1.3);
+ R(-96,-112,44,34,metal(-96,44,'#8d9ba3','#e9eef0','#788790'));R(-99,-116,50,5,'#e8641b');for(const x of[-91,-76,-64])R(x,-106,10,10,win);
+ L([[102,-74],[134,-4]],'#8b979e',5);R(132,-8,1,8,'#555');L([[-102,-74],[-126,0]],'#8b979e',3);
+ // mast
+ const top=-300,X=(y,d)=>d*mix(36,10,(-78-y)/(-78-top)),st=rgb([232,100,27],[240,120,50],dawn);
+ for(const d of[-1,1])L([[X(-78,d),-78],[X(top,d),top]],st,4);for(let i=0;i<8;i++){const a=-78+(top+78)*i/8,b=-78+(top+78)*(i+1)/8;L([[X(a,-1),a],[X(b,1),b]],st,1.7);L([[X(a,1),a],[X(b,-1),b]],st,1.7);L([[X(b,-1),b],[X(b,1),b]],st,1.7)}
+ R(-14,top-8,28,8,'#333');R(-34,-196,26,3,'#f2b705');for(let i=0;i<6;i++)L([[-31+i*3.4,-196],[-24+i*3.4,-79]],'#aeb8be',1);
+ if(fire<.05){const hy=-190+Math.sin(T*.8)*30;L([[-2,top],[-2,hy]],'#cfd4d8',1);L([[2,top],[2,hy]],'#cfd4d8',1);R(-9,hy,18,14,'#d3122a');R(-2.5,hy+14,5,-78-hy-14,'#cfd4d8')}
+ for(const[x,y]of[[-34,-94],[34,-94],[-20,-196],[20,-250],[168,-52],[290,-52],[-98,-94]])lamp(x,y,24,'255,232,170',.9*nt);if(Math.sin(T*3)>0)lamp(0,top-12,16,'255,70,60',1);
+ // simge: vardiya kabininin yanında, META-1 tabelasında
+ if(emb.complete&&emb.naturalWidth){c.save();c.beginPath();c.roundRect(-97,-82,18,18,4);c.clip();c.drawImage(emb,-97,-82,18,18);c.restore()}
+ // kule tabanındaki META-1 tabelası, korkuluktaki iki spot aydınlatır
+ const sx=72,sl=1-dawn*.75;R(sx-27,-82,54,18,'#0d2a38');R(sx-25.5,-80.5,51,15,rgb([24,74,96],[30,84,106],dawn));
+ const sg=c.createLinearGradient(0,-82,0,-64);sg.addColorStop(0,`rgba(255,240,196,${.8*sl})`);sg.addColorStop(1,`rgba(255,226,160,${.12*sl})`);
+ for(const d of[-1,1])poly([[sx+d*13-3,-97],[sx+d*13+3,-97],[sx+d*13+14,-64],[sx+d*13-14,-64]],sg);
+ c.font='700 16px "Barlow Condensed",sans-serif';c.textAlign='center';c.fillStyle='#fff';c.shadowColor='#ffe9b0';c.shadowBlur=7*sl*S;c.fillText('META-1',sx,-67.4);c.shadowBlur=0;
+ for(const d of[-1,1]){const x=sx+d*13;L([[x,-91],[x,-98]],'#2a333b',1.6);poly([[x-2.5,-101],[x+2.5,-101],[x+4.5,-96.5],[x-4.5,-96.5]],'#2a333b');R(x-4,-96.8,8,1.4,'#fff6d8');lamp(x,-96,15,'255,240,196',.85*sl)}
+ if(fire>0){const al=.5+.5*Math.sin(T*TAU);for(const[x,y]of[[-74,-118],[230,-50],[-292,-40]])lamp(x,y,40,'255,40,30',.85*al*fire)}
+ // vardiyaya gelen kamyon: önce farlar
+ if(t<4.2){const x=-470+Math.min(1,t/3.2)*(1-Math.pow(1-Math.min(1,t/3.2),2))*260;c.globalAlpha=.3;poly([[x+28,-12],[x+150,-26],[x+150,0]],'#ffeeb0');c.globalAlpha=1;R(x-34,-22,40,16,'#3b6a4a');R(x+8,-20,20,15,'#e8641b');R(x+18,-17,7,7,'#cdeeff');for(const w of[-24,-10,18])D(x+w,-4,5,'#111');lamp(x+28,-12,14,'255,240,180',1)}};
+
+// kuyu: kademeli casing, açık kuyu, matkap; BOP yerüstünde, alt yapının içinde
+const JAR=[12.5,13.4],mixc=k=>rgb([186,92,36],[233,196,110],k);
+const well=(T,front,shut)=>{const bs=bitAt(t),spin=t<10.4||t>13.7&&t<17.7,jam=sm(t,10.3,11.5)*(1-sm(t,13.5,13.9));
+ pipe(KO-40,bs+5,'#2a1d14',29);pipe(KO-40,bs+4,'#4a2c17',22);pipe(KO-40,bs,'#5d3519',13);
+ R(-26,0,52,120,'#a7a49c');R(-21,0,42,120,'#4e4a45');R(-19,0,38,330,'#9aa5ab');R(-15,0,30,330,'#57514b');pipe(78,570,'#b4bec3',26);pipe(78,574,'#1b0f0a',19);pipe(78,572,'#4a2c17',16);for(const d of[-1,1])poly([[d*19,322],[d*27,334],[d*19,334]],'#2f3b44');
+ // çamur akışı: dizi içinden aşağı, anülüsten yukarı
+ if(t<17.8)for(let i=0;i<150;i++){const s=bs-((T*(spin?58:10)+i*bs/150)%bs);if(s<80)continue;const d=(i%2?-1:1)*(5.5+rnd(i)*3);const[x,y]=off(s,d);D(x,y,.8+rnd(i+5)*1.2,i%3?'#c98a4d':'#8d5a31')}
+ pipe(0,bs-34,'#8b969d',5);pipe(0,bs-34,'#d6dde0',2.2);for(let s=40;s<bs-60;s+=46)pipe(s,s+6,'#aab5bb',8);
+ // BHA: stabilizer, motor, matkap
+ pipe(bs-150,bs-34,'#6d7a82',8);for(const o of[150,92])pipe(bs-o,bs-o+12,'#3f8b9b',14);pipe(bs-34,bs-8,'#e8641b',10);
+ const[bx,by,ba]=path(bs);c.save();c.translate(bx,by);c.rotate(-ba);R(-7,-10,14,8,'#3d4a52');const ph=spin?T*9:0;for(let i=0;i<5;i++){const a=Math.sin(ph+i*TAU/5)*7.5;D(a,0,3.2,i%2?'#f2b705':'#38464e');D(a*.8,3.4,1.5,'#111')}c.restore();
+ if(spin&&t>4){for(let i=0;i<16;i++){const q=(T*2+rnd(i))%1,a=ba+(rnd(i+4)-.5)*2.6;c.globalAlpha=1-q;D(bx+Math.sin(a)*(6+q*20)*(i%2?1:-.3),by+Math.cos(a)*(6+q*18),1.5*(1-q)+.5,i%3?'#ffd98a':'#b07a45')}c.globalAlpha=1}
+ // gaz
+ if(front!=null)for(let i=0;i<190;i++){const q=(i/190+T*.5)%1,s=1380*(1-q);if(s<front||(shut>.95&&s<78))continue;const ex=mix(1.5,4.4,q*q),[x,y]=off(s,(rnd(i)-.5)*(s<78?8:14));c.globalAlpha=.9;D(x,y,ex*(.6+rnd(i+2)*.6),i%3?'#ffe9b8':'#ffb35c')}c.globalAlpha=1;
+ // göçük: tavandan kopan şeyl takımı gömer, jar darbesiyle dağılır
+ const cave=sm(t,9.9,11.3);if(cave>0&&t<17){const go=sm(t,13.5,14.3);c.fillStyle='#15100e';c.beginPath();for(let i=0;i<=16;i++){const s=880+i*9,d=10+cave*(10+rnd(i+60)*15)*Math.sin(Math.PI*i/16),p=off(s,d);i?c.lineTo(...p):c.moveTo(...p)}for(let i=16;i>=0;i--)c.lineTo(...off(880+i*9,9));c.fill();
+  for(let i=0;i<46;i++){const q=sm(t,10+rnd(i)*1.1,10.7+rnd(i)*1.1);if(q<=0)continue;const s=886+rnd(i+11)*132,[x0,y0]=off(s,24),[x1,y1]=off(s+(rnd(i+3)-.5)*10,(rnd(i+21)-.5)*19),e=go*(40+rnd(i+9)*90);const x=mix(x0,x1,q*q)-e*.9,y=mix(y0,y1,q*q)-Math.sin(go*3)*6*rnd(i),z=2.6+rnd(i+31)*4.2;c.globalAlpha=1-go;c.save();c.translate(x,y);c.rotate(rnd(i)*6+q*3+go*4);poly([[-z,-z*.5],[0,-z*.9],[z,-z*.2],[z*.6,z*.8],[-z*.7,z*.6]],['#6d6470','#524b58','#8a7f88'][i%3]);c.restore()}c.globalAlpha=1;
+  if(jam>0){const p=.5+.5*Math.sin(t*7);c.globalCompositeOperation='lighter';c.globalAlpha=jam*(.35+.3*p);puff(...off(945,0),75,'255,45,25');c.globalCompositeOperation='source-over';c.globalAlpha=jam*(.55+.45*p);pipe(880,1020,'#ff5a3c',5);c.globalAlpha=1}
+  for(const h of JAR){const q=(t-h)/.55;if(q>0&&q<1){c.globalCompositeOperation='lighter';c.globalAlpha=1-q;const[x,y]=off(945,0);c.strokeStyle='#ffd9a0';c.lineWidth=5*(1-q);c.beginPath();c.ellipse(x,y,20+q*95,12+q*62,0,0,TAU);c.stroke();for(let i=0;i<26;i++){const a=rnd(i+h*9)*TAU,d=q*(40+rnd(i+2)*70);D(x+Math.cos(a)*d,y+Math.sin(a)*d*.7,1.8*(1-q),'#ffc46a')}c.globalCompositeOperation='source-over';c.globalAlpha=1}}}
+ // kaçak: çatlaklar açılır, çamur formasyona gider, LCM tıkar
+ const lo=sm(t,14.6,15.5);if(lo>0&&t<20){const seal=sm(t,16.3,17.1);for(let f=0;f<5;f++){const s0=1180+f*17,dir=f%2?1:-1;let[x,y]=off(s0,dir*9);const pts=[[x,y]];for(let j=0;j<9;j++){x+=(rnd(f*9+j)-.45)*15;y+=-dir*(7+rnd(f*5+j)*7);pts.push([x,y])}const n=lo*9,vis=pts.slice(0,Math.ceil(n)+1);L(vis,'#120a06',6);L(vis,mixc(seal),3.2);
+   for(let i=0;i<9;i++){const q=(T*.8+rnd(i+f*7))%1*n,j=Math.min(pts.length-2,Math.floor(q));if(seal>.6||j+1>=vis.length)continue;const k=q-j;D(mix(pts[j][0],pts[j+1][0],k),mix(pts[j][1],pts[j+1][1],k),1.7,'#ffb36b')}}}
+ c.save();c.translate(0,-522);
+ const rd=metal(-26,52,'#6d0f19','#d2383f','#560a13'),gy=metal(-32,64,'#39444b','#aeb8be','#2a3339');
+ R(-9,460,18,12,gy);R(-28,472,56,4,gy);c.fillStyle=rd;c.beginPath();c.roundRect(-22,476,44,15,5);c.fill();R(-26,491,52,3,gy);
+ for(const y of[494,506]){R(-22,y,44,10,rd);for(const d of[-1,1]){const a=mix(46,37,shut);R(d>0?22:-36,y+1.5,14,7,gy);R(d>0?36:-a,y+4,a-36,2,'#e5ebee')}}R(-28,517,56,5,gy);
+ for(const d of[-1,1]){for(const y of[474,492.5,519])for(const x of[10,18,25])D(d*x,y,1,'#1f0f09')}
+ R(-7,464,14,58,'#0e0907');R(-2,460,4,62,'#c3cace');for(const d of[-1,1]){const a=4.4*shut;poly([[d*7,478],[d*(6.5-a),481],[d*(6.5-a),487],[d*7,490]],'#3f86a8');for(const y of[496,508]){const w=mix(.8,5,shut);R(d>0?7-w:-7,y,w,6,'#ffc933')}}
+ if(front!=null&&shut<.9)for(let i=0;i<10;i++)D((rnd(i+5)-.5)*9,522-((T*90+i*6)%58),1.5,'#ffe2a0');c.restore()};
+
+const flame=(T,k)=>{if(k<=0)return;c.globalCompositeOperation='lighter';for(let i=0;i<130;i++){const q=(T*(.75+rnd(i)*.5)+rnd(i+7))%1,h=330*k*(.55+.45*rnd(i+3)),x=(rnd(i+11)-.5)*(18+66*q)+Math.sin(T*3+i)*9*q+q*q*34,y=-78-h*q,r=(13+22*Math.sin(Math.PI*Math.min(1,q*1.15)))*(1-q*.55)*mix(.5,1,k);c.globalAlpha=.42*(1-q)*k;puff(x,y,r*1.7,q<.16?'255,226,140':q<.5?'255,138,36':'214,48,20')}c.globalCompositeOperation='source-over';c.globalAlpha=1;
+ for(let i=0;i<40;i++){const q=(T*.9+rnd(i+20))%1,a=(rnd(i+30)-.5)*2;c.globalAlpha=(1-q)*k;D(a*150*q,-90-330*k*(rnd(i+33)+.4)*(q*1.9-q*q*1.1),1.5,'#ffd27a')}c.globalAlpha=1};
+const smoke=(T,k,y0)=>{for(let i=0;i<34;i++){const q=(T*.16+rnd(i+50))%1;c.globalAlpha=.5*k*Math.sin(Math.PI*q);puff(14+q*210+(rnd(i)-.5)*60*q,y0-q*330,26+84*q,i%2?'18,18,22':'44,42,48')}c.globalAlpha=1};
+
+let T=0;const grain=document.createElement('canvas');grain.width=grain.height=160;{const q=grain.getContext('2d'),d=q.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=26}q.putImageData(d,0,0)}
+const LAY=[[0,70,[74,52,34],[186,138,82]],[70,110,[62,46,38],[150,108,72]],[180,150,[88,80,68],[168,154,126]],[330,130,[48,44,52],[92,84,98]],[460,140,[76,54,40],[142,102,72]],[600,96,[58,50,62],[78,74,88]],[696,74,[112,96,68],[176,160,124]],[770,560,[52,48,54],[92,84,98]]];
+const draw=()=>{const dawn=sm(t,27.1,29.5),fire=sm(t,21.4,22.2)*(1-sm(t,26,27.7)),shut=sm(t,25.1,26.1),front=t>17.5&&t<28?mix(1380,0,sm(t,17.5,21.6)):null;
+ const[cx,cy,z,roll]=cam(t),deep=sm(cy,60,300);let jolt=0;for(const h of JAR)if(t>h&&t<h+.5)jolt=(1-(t-h)*2)*9;const k=z*S,sh=(fire*3+jolt+(t>10.3&&t<11.4?2.5:0))*S;c.save();sky(T,dawn,fire,cy,z);
+ c.translate(W/2+Math.sin(T*31)*sh*.5,H/2+Math.cos(T*27)*sh*.5);c.rotate(roll);c.scale(k,k);c.translate(-cx,-cy);const hw=W/2/k+20+H*.12/k,hh=H/2/k+20+W*.1/k,x0=cx-hw,x1=cx+hw;
+ smoke(T,Math.max(fire,.55*sm(t,26.5,27.5)*(1-sm(t,28.7,30.8)*.75)),-130);
+ // zemin ve formasyonlar
+ for(const[y,h,f,f2]of LAY)R(x0,y,hw*2,h+1,rgb(f,f2,Math.max(dawn*.8,deep*.16)));
+ const cw=44,ch=17;for(let i=Math.floor(x0/cw);i<=x1/cw;i++)for(let j=Math.max(1,Math.floor((cy-hh)/ch));j<=(cy+hh)/ch;j++){const n=i*37+j*101,y=j*ch,x=i*cw,lime=(y>180&&y<330)||(y>696&&y<770);if(lime){R(x+(j%2)*22,y,cw,1,'#0003');R(x+(j%2)*22,y,1,ch,'#0003')}else if(rnd(n)>.45)R(x+rnd(n+1)*30,y+rnd(n+2)*9,8+rnd(n+3)*16,1.3,rnd(n)>.8?'#fff1':'#0003')}
+ // petrollü zon
+ if(deep>0){const g=c.createLinearGradient(430,0,900,0);g.addColorStop(0,'#120a0600');g.addColorStop(.35,'#1a0e07cc');g.addColorStop(1,'#1a0e07ee');c.fillStyle=g;c.beginPath();c.ellipse(760,733,330,31,0,0,TAU);c.fill();for(let i=0;i<60;i++){const x=520+rnd(i+70)*460,y=712+rnd(i+90)*42;c.globalAlpha=.5;D(x,y,1.2+rnd(i)*1.6,'#c77a2c')}c.globalAlpha=1}
+ if(t>17&&t<20.5){const p=.5+.5*Math.sin(T*4);c.globalCompositeOperation='lighter';c.globalAlpha=sm(t,17,17.8)*(.55+.35*p);puff(712,730,120,'255,130,40');c.globalCompositeOperation='source-over';c.globalAlpha=1}
+ // yol, taşlar, kuru ot
+ R(x0,-1,hw*2,6,rgb([104,78,50],[214,168,104],dawn));
+ well(T,front,shut);
+ // matkap başında sinema ışığı
+ if(deep>0&&t<19){const[x,y]=t>10.3&&t<13.9?off(945,0):path(bitAt(t));c.globalCompositeOperation='lighter';c.globalAlpha=.24*deep;puff(x,y,130,'255,176,96');c.globalAlpha=.06*deep;puff(x-60,y-40,120,'90,170,210');c.globalCompositeOperation='source-over';c.globalAlpha=1}
+ if(cy<320){rig(T,fire,dawn);flame(T,fire);
+ for(let i=0;i<120;i++){const x=(rnd(i+700)-.5)*hw*2.1;if(Math.abs(x)<104)continue;const h=4+rnd(i+20)*9,b=Math.sin(T*1.6+x*.03)*2.2;L([[x,3],[x+b,3-h]],rgb([92,78,44],[232,190,104],dawn),1.1)}
+ if(fire>0){c.globalAlpha=.5*fire;c.save();c.scale(1,.12);puff(0,10,330,'255,140,50');c.restore();c.globalCompositeOperation='lighter';
+  // anamorfik mercek parlaması
+  c.globalAlpha=.42*fire*(.85+.15*Math.sin(T*7));c.save();c.translate(0,-120);c.scale(1,.022);puff(0,0,620,'120,170,255');c.restore();c.globalCompositeOperation='source-over';c.globalAlpha=1}}
+ c.restore();
+ // rüzgârla savrulan toz
+ const dust=1-sm(cy,40,160);if(t>10.2&&t<12.2){for(let i=0;i<22;i++){c.globalAlpha=.2*Math.sin(Math.PI*cl((t-10.2)/2));puff(W/2+(rnd(i)-.5)*W*.9+(t-10.2)*30*(rnd(i+2)-.5),H/2+(rnd(i+5)-.5)*H*.5,(40+rnd(i+6)*70)*S,'150,132,120')}c.globalAlpha=1}
+ if(dust>0){for(let i=0;i<36;i++){const x=(rnd(i)*W*1.3+T*(26+rnd(i+2)*40))%(W*1.3)-W*.15,y=H/2-cy*z*S-rnd(i+8)*70*S*z;c.globalAlpha=.1*dust*(.4+rnd(i+4));puff(x,y,(10+rnd(i+6)*24)*S,dawn>.4?'255,222,170':'150,130,110')}c.globalAlpha=1}
+ // vinyet, film greni, sinema bantları, geçiş
+ const post=1-sm(t,28.1,29.4),vg=c.createRadialGradient(W/2,H/2,Math.min(W,H)*.22,W/2,H/2,Math.hypot(W,H)*.56);vg.addColorStop(0,'rgba(4,5,12,0)');vg.addColorStop(1,`rgba(4,5,12,${.22+.66*Math.max(deep,.3)*post})`);R(0,0,W,H,vg);
+ if(post>0){c.globalAlpha=.42*post;const ox=-Math.random()*160,oy=-Math.random()*160;for(let x=ox;x<W;x+=160)for(let y=oy;y<H;y+=160)c.drawImage(grain,x,y);c.globalAlpha=1}
+ for(const h of[...JAR,21.45]){const q=(t-h)/.35;if(q>0&&q<1){c.globalAlpha=.32*(1-q);R(0,0,W,H,'#ffe2b8');c.globalAlpha=1}}
+ const bar=H*.09*post;R(0,0,W,bar,'#000');R(0,H-bar,W,bar,'#000');if(t<1){c.globalAlpha=1-t;R(0,0,W,H,'#000');c.globalAlpha=1}
+ const e=sm(t,28.4,29.5);ttl.style.opacity=e;ttl.style.transform=`translateY(${(1-e)*18}px)`;if(t>28.4)ttl.hidden=false;if(t>=END&&skip.textContent!=='Oyuna gir'){skip.textContent='Oyuna gir';box0.classList.add('end')}};
+// ses yalnız kullanıcı ekrana dokunduysa çalar (tarayıcı kuralı)
+const alarm=()=>beep(620,.35,'square',.05),thud=()=>{beep(52,.5,'sawtooth',.16);beep(190,.18,'triangle',.1)};
+const CUE=[[4.2,()=>beep(58,2.6,'sawtooth',.04)],[7,()=>beep(62,2.6,'sawtooth',.04)],[10.4,()=>beep(40,1.1,'sawtooth',.12)],[11.4,()=>beep(330,.5,'square',.04)],[12.5,thud],[13.4,thud],[14.8,()=>beep(95,1.4,'sine',.1)],[17.6,()=>beep(70,1.2,'sine',.14)],[21.45,()=>beep(46,1.8,'sawtooth',.14)],[22.2,alarm],[23.2,alarm],[24.2,alarm],[26,()=>beep(110,.4,'triangle',.15)],[28.5,()=>{[392,494,587].forEach((f,i)=>setTimeout(()=>beep(f,.6,'triangle',.08),i*170))}]];
+// ağır çekim: göçükte, jar darbesinde ve patlama anında parçacıklar yavaşlar
+const slow=t=>t>11&&t<13.9?.35:t>21.5&&t<22.7?.4:1;
+const loop=now=>{if(done)return;const dt=Math.min(.1,(now-last)/1000||0);last=now;T+=dt*slow(t);if(!still.matches)t=Math.min(END,t+dt);while(cue<CUE.length&&t>=CUE[cue][0]){if(navigator.userActivation?.hasBeenActive)CUE[cue][1]();cue++}draw();requestAnimationFrame(loop)};
+const close=()=>{if(done)return;done=true;if(zorla)document.getElementById('replay').focus({preventScroll:true});removeEventListener('resize',size);removeEventListener('keydown',key);document.documentElement.classList.remove('intro');box0.classList.add('out');setTimeout(()=>box0.remove(),still.matches?0:450)};
+const key=e=>{if(e.key==='Escape'){e.preventDefault();close()}};
+skip.onclick=close;addEventListener('keydown',key);addEventListener('resize',size);document.documentElement.classList.add('intro');size();skip.focus({preventScroll:true});requestAnimationFrame(loop);
+window.introAt=v=>{t=v;cue=CUE.length};
+};
+if(location.hash==='#atla')document.getElementById('intro').remove();else playIntro(false);
+document.getElementById('replay').onclick=()=>playIntro(true);
 </script></body></html>

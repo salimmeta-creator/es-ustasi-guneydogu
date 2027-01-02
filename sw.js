@@ -1,5 +1,5 @@
 // Çevrimdışı çalışma: önce önbellek, arka planda güncelleme.
-const NAME='es-guneydogu-v1';
+const NAME='es-guneydogu-v3';
 const FILES=[
  "./",
  "manifest.webmanifest",
