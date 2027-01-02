@@ -16,8 +16,44 @@ const sky=(sy,dt)=>{if(envWell!==s){envWell=s;tv=s.t;crewReset()}tv=still.matche
  if(grey){g.fillStyle=wx==='toz'?`rgba(214,160,90,${grey})`:wx==='kar'||wx==='sis'||wx==='don'?`rgba(${DARK>.5?'70,82,110':'214,224,232'},${grey})`:`rgba(${DARK>.5?'32,40,62':'122,138,152'},${grey})`;g.fillRect(0,0,W,sy)}
  const n=wx==='acik'?2:wx==='toz'?0:wx==='don'?1:6,k=H<400?.65:1.1,cc=mixc(wx==='yagmur'||wx==='firtina'?'#8a97a5':'#ffffff','#3a4664',DARK*.85);
  for(let i=0;i<n;i++){g.globalAlpha=wx==='acik'?.75:.95*v;cloud((i*W/n*1.07+T*(6+i%3*3))%(W+80)-60,sy*(.1+(i*37%20)/100),k*(.8+i%3*.2),cc)}g.globalAlpha=1;
+ if(s.fi===1)nemrut(sy,W*.42,wx,v,dusk);
  // etiket rengi: arkadaki gökyüzü koyuysa beyaz
  const night=DARK>.5||(wx==='firtina'&&DARK>.3);SKYINK=night?'#ffffff':'#1f0f09';STEEL=mixc('#1f0f09','#b9c6d6',DARK)};
+// Adıyaman: arkada Nemrut Dağı. Tümülüs konisi, doğu terasında başsız oturan heykeller ve önlerinde yere düşmüş dev başlar
+const HEADS=[
+ // aslan
+ [[-9,0],[-9,-5],[-6,-11],[-7,-17],[-4,-22],[1,-24],[6,-21],[9,-17],[8,-14],[5,-13],[6,-7],[9,-2],[9,0]],
+ // Antiokhos: dilimli sivri başlık
+ [[-7,0],[-8,-7],[-7,-14],[-9,-16],[-9,-25],[-6,-22],[-4,-28],[-1.5,-24],[0,-31],[1.5,-24],[4,-28],[6,-22],[9,-25],[9,-16],[7,-14],[8,-7],[6,0]],
+ // Tykhe: meyve sepetli başlık
+ [[-7,0],[-9,-5],[-8,-13],[-6,-19],[-7,-25],[-3,-27],[0,-26],[3,-28],[7,-25],[6,-19],[8,-13],[9,-5],[7,0]],
+ // Zeus: sakallı, konik külah
+ [[-6,0],[-9,-5],[-8,-14],[-7,-18],[-4,-28],[1,-33],[4,-30],[7,-18],[8,-14],[9,-5],[5,1],[0,3]],
+ // Herakles: sakallı, geriye kıvrık külah
+ [[-5,0],[-9,-5],[-8,-14],[-7,-18],[-5,-25],[-1,-30],[5,-30],[3,-26],[7,-18],[8,-14],[9,-5],[5,0],[0,2]],
+ // kartal
+ [[-8,0],[-9,-10],[-6,-17],[-6,-23],[-2,-27],[3,-27],[6,-24],[11,-21],[9,-18],[5,-19],[7,-13],[9,-7],[8,0]]];
+const nemrut=(sy,cx,wx,v,dusk)=>{const u=Math.min(sy/190,(W-cx-50)/226),x0=cx+46,mid=x0+97*u,ty=sy*(H<400?.5:.49),top=sy*.13,warm=dusk*.3,ch=(c,i)=>parseInt(c.substr(i,2),16),tint=(a,b)=>'rgb('+[1,3,5].map((i,j)=>Math.round((ch(a,i)*(1-DARK)+ch(b,i)*DARK)*(1-warm)+[255,140,70][j]*warm))+')';
+ const fog=wx==='sis'?.45*v:wx==='toz'?.35*v:0,snow=wx==='kar'||wx==='don';g.save();g.globalAlpha=1-fog;
+ const shape=(c,pts)=>{g.fillStyle=c;g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(const p of pts.slice(1))p.length>2?g.quadraticCurveTo(...p):g.lineTo(...p);g.closePath();g.fill()};
+ // uzak sıradağ
+ shape(tint('#b9c3d6','#25335c'),[[0,sy],[0,sy*.62],[W*.1,sy*.44,W*.2,sy*.56],[W*.3,sy*.4,W*.42,sy*.58],[W*.8,sy*.5,W*.88,sy*.5],[W*.95,sy*.4,W,sy*.48],[W,sy]]);
+ // ana kütle ve tümülüs konisi
+ const body=g.createLinearGradient(0,top,0,sy);body.addColorStop(0,tint('#a69bb0','#202c52'));body.addColorStop(1,tint('#c3b3b4','#1a2443'));
+ const edge=[[mid-70*u,ty-6*u],[mid-54*u,ty-15*u],[mid-6*u,top+3*u],[mid,top-1*u,mid+6*u,top+3*u],[mid+54*u,ty-15*u],[mid+72*u,ty-6*u]];
+ shape(body,[[0,sy],[0,sy*.8],[cx*.55,sy*.72,mid-118*u,ty+5*u],...edge,[mid+125*u,ty+2*u],[W*.97,sy*.66,W,sy*.7],[W,sy]]);
+ // koninin gölgeli yüzü
+ shape(tint('#8f849e','#182244'),[[mid,top],[mid+6*u,top+3*u],[mid+54*u,ty-15*u],[mid+72*u,ty-6*u],[mid+20*u,ty-6*u],[mid+14*u,(top+ty)/2]]);
+ if(snow)shape(tint('#f6f9fc','#8fa0c6'),[[mid-6*u,top+3*u],[mid,top-1*u,mid+6*u,top+3*u],[mid+27*u,(top+ty-15*u)/2],[mid+15*u,(top+ty-15*u)/2-3*u],[mid+6*u,(top+ty-15*u)/2+4*u],[mid-5*u,(top+ty-15*u)/2-4*u],[mid-15*u,(top+ty-15*u)/2+3*u],[mid-26*u,(top+ty-15*u)/2]]);
+ // teras, tahtlarında başsız heykeller
+ const st=tint('#8d819e','#162040'),sd=tint('#776b8a','#101831'),hd=tint('#5f5473','#0b1229'),hl=tint('#9d92ab','#25325a');
+ shape(st,[[x0-10*u,ty+7*u],[x0-3*u,ty-3*u],[x0+196*u,ty-3*u],[x0+206*u,ty+7*u]]);
+ for(let i=0;i<5;i++){const x=x0+(33+i*33)*u,y=ty-4*u,p=(a,b)=>[x+a*u,y+b*u];shape(st,[p(-12,0),p(-11,-22),p(-8,-23),p(-8,-29),p(-6,-34),p(-2.5,-36),p(2.5,-36),p(6,-34),p(8,-29),p(8,-23),p(11,-22),p(12,0)]);
+  shape(sd,[p(-2,-35),p(2,-35),p(1,-23),p(-1,-23)]);if(snow)line([p(-6,-34),p(-2.5,-36),p(2.5,-36),p(6,-34)],hl,1.6)}
+ // dev başlar
+ HEADS.forEach((P,i)=>{const x=x0+(12+i*36)*u,k=u*(i%5?1.02:.9),y=ty+8*u;shape(hd,P.map(([a,b])=>[x+a*k,y+b*k]));
+  if(i>0&&i<5){for(const o of[-3.2,3.2])line([[x+(o-1.6)*k,y-12*k],[x+(o+1.6)*k,y-12*k]],hl,Math.max(.8,1.5*k));line([[x,y-11*k],[x,y-7*k]],hl,Math.max(.7,1.2*k));line([[x-2.4*k,y-4.4*k],[x+2.4*k,y-4.4*k]],hl,Math.max(.7,1.1*k))}else dot(x+3*k,y-(i?23:18)*k,Math.max(.7,1.1*k),hl)});
+ g.restore()};
 // ön plandaki yağış ve kamp ışıkları
 const weather=sy=>{const h=hourOf(tv),wx=wxOf(s,tv),v=smooth(h,0,1.5)*(1-smooth(h,22.5,24));if(v<=0)return;g.save();g.beginPath();g.rect(0,0,W,sy);g.clip();
  if(wx==='yagmur'||wx==='firtina'){const n=wx==='firtina'?90:55,sl=wx==='firtina'?7:3;g.strokeStyle=DARK>.5?'#a9c6e8':'#3f6f9c';g.globalAlpha=.6*v;g.lineWidth=1.2;g.beginPath();for(let i=0;i<n;i++){const y=(i*61.7+T*330)%(sy+20)-10,x=(i*83.1-y*sl/11+W*2)%W;g.moveTo(x,y);g.lineTo(x-sl,y+11)}g.stroke();

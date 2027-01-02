@@ -150,5 +150,9 @@ const key=e=>{if(e.key==='Escape'){e.preventDefault();close()}};
 skip.onclick=close;addEventListener('keydown',key);addEventListener('resize',size);document.documentElement.classList.add('intro');size();skip.focus({preventScroll:true});requestAnimationFrame(loop);
 window.introAt=v=>{t=v;cue=CUE.length};
 };
-if(location.hash==='#atla')document.getElementById('intro').remove();else playIntro(false);
+if(location.hash==='#atla')document.getElementById('intro').remove();else{
+ // telefon dik tutuluyorsa önce yatay çevirme uyarısı; çevirince ya da geçilince intro başlar
+ const rot=document.getElementById('rot'),dik=matchMedia('(orientation:portrait) and (max-width:599px) and (pointer:coarse)');
+ if(!dik.matches)playIntro(false);else{rot.hidden=false;const go=()=>{if(rot.hidden)return;rot.hidden=true;dik.removeEventListener('change',go);playIntro(false)};dik.addEventListener('change',go);document.getElementById('rskip').onclick=go}
+}
 document.getElementById('replay').onclick=()=>playIntro(true);

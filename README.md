@@ -24,6 +24,7 @@ sh build.sh             # index.html dosyasını üretir
 node test/bot.js v      # otomatik oyuncu: v dik, s eğimli, h yatay
 node test/hivis.js      # SPP, hi-vis, kaçak ve pack-off zinciri (hivis-ui.js: tarayıcıda)
 node test/hazirlik.js   # casing öncesi kuyu hazırlığı
+node test/dondur.js     # telefonda "yatay çevir" uyarısı
 node test/kule.js       # tarayıcı testi (Playwright gerekir)
 ```
 
